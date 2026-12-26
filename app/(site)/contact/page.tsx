@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
 import { ContactForm } from "@/components/site/ContactForm";
 import { emailSettings } from "@/lib/contact";
+import { meta } from "@/lib/meta";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Ask a question about Crescent, or suggest a component.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = meta("/contact", "Contact", "Ask a question about Crescent, or suggest a component.");
 
 /** Looks at the email settings on each visit, so adding them needs no new build. */
 export const dynamic = "force-dynamic";

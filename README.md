@@ -5,7 +5,7 @@
 
 # Crescent
 
-React and Tailwind CSS components that become code in your own project. There are 67, from buttons and forms to data tables and animated text, in light and dark.
+React and Tailwind CSS components that become code in your own project. There are 68, from buttons and forms to data tables and animated text, in light and dark.
 
 [See them all](https://crescent.10xshubh.dev/components) · [Read the guide](https://crescent.10xshubh.dev/docs)
 

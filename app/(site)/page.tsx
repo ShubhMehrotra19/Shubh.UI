@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Code } from "@/components/site/Code";
+import { Command } from "@/components/site/Command";
 import { CopyPage } from "@/components/site/CopyButton";
 import { Frame } from "@/components/site/Frame";
 import { BigToggle } from "@/components/site/ModeControl";
@@ -14,11 +15,19 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 /** The part of the theme a brand would change first. */
 const brand = theme.split("\n").filter((line) => /--cr-(primary|on-primary|soft|gold|radius):/.test(line));
 
+const questions = [
+  { ask: "Is it free?", answer: "Yes, for work too. Crescent is MIT licensed. The components under Motion use GSAP, which is free but has a license of its own." },
+  { ask: "Do I need shadcn/ui?", answer: "No. Crescent borrows its command to copy files into your project. Nothing else comes along." },
+  { ask: "Will an update break my changes?", answer: "Nothing updates by itself, because the files are yours. Run a command again to get the newest version, and it asks before replacing a file." },
+  { ask: "Which frameworks does it work with?", answer: "It is written for React 19 and Tailwind CSS 4, and tested in Next.js." },
+  { ask: "Can everyone use it?", answer: "That is the aim. Every component works from the keyboard, passes automatic accessibility checks in light and dark, and keeps still for people who ask for less motion." },
+];
+
 export default function HomePage() {
   const guidance = describe(findComponent("select")!, site.url).trim();
   return (
     <>
-      <section className="grid items-center gap-x-16 gap-y-12 pt-10 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
+      <section className="grid items-center gap-x-16 gap-y-12 pt-10 sm:pt-16 lg:grid-cols-2 lg:pt-20">
         <div>
           <h1 className="text-display text-balance">
             <span className="site-line">Components</span>{" "}
@@ -60,7 +69,7 @@ export default function HomePage() {
         <h2 id="blocks" className="text-title">{components.length} components</h2>
         <Rise className="mt-10 flex flex-col gap-10">
           {groups.map((group) => (
-            <div key={group} className="grid gap-x-8 gap-y-2 md:grid-cols-[10rem_minmax(0,1fr)] md:items-baseline">
+            <div key={group} className="grid gap-x-14 gap-y-2 md:grid-cols-[10rem_minmax(0,1fr)] md:items-baseline">
               <dt className="text-small text-site-quiet">{group}</dt>
               <dd>
                 <ul className="flex flex-wrap gap-x-7 gap-y-1 text-title">
@@ -74,7 +83,7 @@ export default function HomePage() {
         </Rise>
       </section>
 
-      <section aria-labelledby="ai" className="grid gap-x-16 gap-y-10 pt-28 sm:pt-36 lg:grid-cols-[1fr_1.3fr]">
+      <section aria-labelledby="ai" className="grid gap-x-16 gap-y-10 pt-28 sm:pt-36 lg:grid-cols-2">
         <div>
           <h2 id="ai" className="text-title text-balance">Written for people, and for their AI</h2>
           <p className="mt-5 text-site-quiet">
@@ -90,8 +99,8 @@ export default function HomePage() {
         <Code title="select.md" code={guidance} lang="md" />
       </section>
 
-      <section aria-labelledby="yours" className="grid gap-x-16 gap-y-10 pt-28 sm:pt-36 lg:grid-cols-[1.3fr_1fr]">
-        <div className="lg:order-last">
+      <section aria-labelledby="yours" className="grid gap-x-16 gap-y-10 pt-28 sm:pt-36 lg:grid-cols-2">
+        <div>
           <h2 id="yours" className="text-title text-balance">Your colors, in one file</h2>
           <p className="mt-5 text-site-quiet">
             Every component takes its colors and corners from the theme. Change these few lines and
@@ -104,6 +113,33 @@ export default function HomePage() {
           lang="css"
           code={`:root {\n${brand.slice(0, 5).join("\n")}\n}\n\n.dark {\n${brand.slice(5).join("\n")}\n}`}
         />
+      </section>
+
+      <section aria-labelledby="start" className="grid gap-x-16 gap-y-10 pt-28 sm:pt-36 lg:grid-cols-2">
+        <div>
+          <h2 id="start" className="text-title text-balance">In your project in two commands</h2>
+          <p className="mt-5 text-site-quiet">
+            The theme goes in once and holds every color. After that, each component is one command, and it brings
+            whatever it needs.
+          </p>
+          <a href="/docs#start" className="site-focus site-link mt-7 inline-block text-small">All the steps</a>
+        </div>
+        <ol className="flex min-w-0 flex-col gap-6">
+          <li><p className="mb-2 text-small">First, the theme</p><Command name="theme" fallback={site.url} /></li>
+          <li><p className="mb-2 text-small">Then a component, such as the button</p><Command name="button" fallback={site.url} /></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="questions" className="pt-28 sm:pt-36">
+        <h2 id="questions" className="text-title">Questions</h2>
+        <dl className="mt-10 border-t border-site-line">
+          {questions.map(({ ask, answer }) => (
+            <div key={ask} className="grid gap-x-16 gap-y-2 border-b border-site-line py-6 lg:grid-cols-2">
+              <dt className="text-heading">{ask}</dt>
+              <dd className="text-site-quiet">{answer}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
     </>
   );

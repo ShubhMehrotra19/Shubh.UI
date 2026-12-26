@@ -39,7 +39,7 @@ export function Browser({ items }: { items: Item[] }) {
   }
 
   return (
-    <div className="mt-10 grid gap-x-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+    <div className="mt-10 grid gap-x-16 lg:grid-cols-2">
       <div>
         <label htmlFor="search" className="text-small">Search</label>
         <input

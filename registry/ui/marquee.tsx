@@ -41,7 +41,7 @@ export function Marquee({ "aria-label": name, children, speed = 40, reverse = fa
 
   return (
     <section aria-label={name} className={cn("flex w-full min-w-0 items-center gap-2", className)}>
-      <div ref={window_} className="min-w-0 flex-1 overflow-x-clip motion-reduce:overflow-x-auto">
+      <div ref={window_} className="min-w-0 flex-1 overflow-x-clip motion-safe:cr-fade-ends motion-reduce:overflow-x-auto">
         <div ref={row} className="flex w-max">
           {Array.from({ length: copies }, (_, index) => (
             <div key={index} aria-hidden={index > 0 || undefined} inert={index > 0} className={cn("flex shrink-0 items-center gap-8 pe-8", index > 0 && "motion-reduce:hidden")}>{children}</div>

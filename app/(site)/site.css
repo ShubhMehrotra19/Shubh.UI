@@ -71,6 +71,11 @@ body {
   overflow-x: clip;
 }
 
+/* No single word left on the last line. */
+p {
+  text-wrap: pretty;
+}
+
 /* Light and dark trade places in a circle from the top right corner. The page can be used meanwhile. */
 ::view-transition {
   pointer-events: none;
@@ -95,13 +100,11 @@ body {
   }
 }
 
-/* The moon in an empty sample. It comes up only if the wait is long enough to notice. */
+/* The shape of a sample that hasn't loaded. It shows only if the wait is long enough to notice, and fades as one. */
 @utility site-waiting {
-  color: var(--site-quiet);
   animation: site-waiting 0.9s ease-in-out 0.4s infinite alternate backwards;
   @media (prefers-reduced-motion: reduce) {
     animation: none;
-    opacity: 0.4;
   }
 }
 
@@ -110,7 +113,7 @@ body {
     opacity: 0;
   }
   to {
-    opacity: 0.6;
+    opacity: 1;
   }
 }
 

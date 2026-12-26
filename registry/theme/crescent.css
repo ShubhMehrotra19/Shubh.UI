@@ -1,6 +1,7 @@
 /*
  * Crescent's theme. Change these values to match a brand: every component reads
- * its colors, corners and shadow from here and nowhere else.
+ * its colors, corners and shadow from here and nowhere else. There are three hues,
+ * purple 293, gold 85 and red 27, and every shade of one keeps its number.
  */
 .light,
 :root {
@@ -15,17 +16,17 @@
   --cr-primary: oklch(0.43 0.205 293);
   --cr-primary-hover: oklch(0.36 0.18 293);
   --cr-on-primary: oklch(1 0 0);
-  --cr-soft: oklch(0.905 0.05 300);
-  --cr-soft-hover: oklch(0.865 0.075 300);
+  --cr-soft: oklch(0.905 0.05 293);
+  --cr-soft-hover: oklch(0.865 0.075 293);
   --cr-on-soft: oklch(0.36 0.18 293);
   --cr-gold: oklch(0.82 0.145 85);
-  --cr-gold-hover: oklch(0.76 0.145 82);
+  --cr-gold-hover: oklch(0.76 0.145 85);
   --cr-on-gold: oklch(0.2 0.04 85);
   --cr-danger: oklch(0.5 0.185 27);
   --cr-on-danger: oklch(1 0 0);
   --cr-focus: oklch(0.5 0.22 293);
-  --cr-veil: oklch(0.17 0.012 300 / 0.5);
-  --cr-shadow: oklch(0.25 0.06 295 / 0.22);
+  --cr-veil: oklch(0.17 0.012 293 / 0.5);
+  --cr-shadow: oklch(0.25 0.06 293 / 0.22);
   --cr-radius: 0.375rem;
 }
 
@@ -43,15 +44,15 @@
   --cr-on-primary: oklch(1 0 0);
   --cr-soft: oklch(0.3 0.1 293);
   --cr-soft-hover: oklch(0.36 0.125 293);
-  --cr-on-soft: oklch(0.9 0.055 300);
+  --cr-on-soft: oklch(0.9 0.055 293);
   --cr-gold: oklch(0.82 0.145 85);
-  --cr-gold-hover: oklch(0.88 0.13 88);
+  --cr-gold-hover: oklch(0.88 0.13 85);
   --cr-on-gold: oklch(0.2 0.04 85);
-  --cr-danger: oklch(0.74 0.15 25);
-  --cr-on-danger: oklch(0.2 0.05 25);
+  --cr-danger: oklch(0.74 0.15 27);
+  --cr-on-danger: oklch(0.2 0.05 27);
   --cr-focus: oklch(0.82 0.145 85);
-  --cr-veil: oklch(0 0 0 / 0.7);
-  --cr-shadow: oklch(0 0 0 / 0.7);
+  --cr-veil: oklch(0.08 0.02 293 / 0.7);
+  --cr-shadow: oklch(0.08 0.03 293 / 0.7);
 }
 
 /* The sun and moon in the theme toggle. The same in both modes. */
@@ -118,4 +119,21 @@
     outline: 2px solid var(--cr-focus);
     outline-offset: 2px;
   }
+}
+
+/* Fades both ends of a row, on a curve: a straight fade shows a line where it starts. */
+@utility cr-fade-ends {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    rgb(0 0 0 / 0.1) 0.75rem,
+    rgb(0 0 0 / 0.35) 1.5rem,
+    rgb(0 0 0 / 0.75) 2.5rem,
+    black 4rem,
+    black calc(100% - 4rem),
+    rgb(0 0 0 / 0.75) calc(100% - 2.5rem),
+    rgb(0 0 0 / 0.35) calc(100% - 1.5rem),
+    rgb(0 0 0 / 0.1) calc(100% - 0.75rem),
+    transparent
+  );
 }

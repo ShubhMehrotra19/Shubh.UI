@@ -25,7 +25,7 @@ export function CodeBlock({ code, title, lineNumbers = false, children, classNam
         <CopyButton text={text} variant="ghost" />
       </figcaption>
       <ScrollArea fit label={title} className="max-h-112">
-        <div className="flex p-4 font-mono text-[0.8125rem] leading-relaxed">
+        <div className="flex p-4 font-mono text-[0.8125rem] leading-relaxed slashed-zero">
           {lineNumbers && (
             <pre aria-hidden className="pe-4 text-end text-cr-muted select-none">{text.split("\n").map((_, index) => index + 1).join("\n")}</pre>
           )}

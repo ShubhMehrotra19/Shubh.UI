@@ -7,8 +7,8 @@ import type { Meta } from "@/registry/meta/types";
 
 const names = readdirSync("registry/ui").map((file) => file.replace(".tsx", ""));
 
-test("there are 67 components", () => {
-  expect(names).toHaveLength(67);
+test("there are 68 components", () => {
+  expect(names).toHaveLength(68);
 });
 
 describe.each(names)("%s", (name) => {
