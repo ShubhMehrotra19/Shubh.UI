@@ -1,4 +1,5 @@
 "use client";
+import "@/app/legacy.css";
 import React, { use, useState, type JSX } from "react";
 import Footer from "@/components/LandingPageComponents/footer/Footer";
 import Navbar from "@/components/navbar/Navbar";

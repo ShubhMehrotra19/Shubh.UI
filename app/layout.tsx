@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+/** Basic Latin only, to keep pages light. Other letters use the system font. */
+const schibsted = localFont({
+  src: "./fonts/schibsted-grotesk.woff2",
+  weight: "400 700",
+  variable: "--font-schibsted",
+});
 
 export const metadata: Metadata = {
   title: "Shubh.UI",
-  description: "UI Library, Shubh Merhrotra's Ui library, React, Next.js, TailwindCSS, open for all, all components, reguarly updated",
+  description: "React and Tailwind CSS components you can copy into your project.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html style={{scrollbarWidth: 'none'}} lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="en" className={schibsted.variable} suppressHydrationWarning>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }

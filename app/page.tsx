@@ -1,4 +1,5 @@
 "use client"
+import "@/app/legacy.css";
 import LandingPage from '@/components/LandingPageComponents/LandingPage/LandingPage'
 import React from 'react'
 

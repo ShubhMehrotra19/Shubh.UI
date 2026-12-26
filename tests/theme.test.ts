@@ -32,7 +32,7 @@ const pairs: [string, string, number][] = [
   ["control", "surface", 3],
   // The switch knob on its track, on and off.
   ["moon", "primary", 3],
-  ["surface", "control", 3],
+  ["on-primary", "control", 3],
 ];
 
 test("contrast helper matches known values", () => {

@@ -1,1 +1,17 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@import "../registry/theme/crescent.css";
+
+@source "../registry";
+@source "./preview";
+@source "./loading.tsx";
+@source "./not-found.tsx";
+@source "../components/brand";
+
+@theme inline {
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body {
+  overflow-x: clip;
+}

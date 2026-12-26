@@ -1,16 +1,16 @@
-import React from 'react'
+import Link from "next/link";
 
-interface Props {}
-
-function Page(props: Props) {
-    const {} = props
-
-    return (
-        <section className='h-screen max-w-7xl mx-auto flex flex-col justify-center items-center gap-5'>
-            <h1 className='font-bold text-9xl'>Not Found</h1>
-            <p className='text-slate-500 text-base font-semibold'>Looks like you Navigated to the wrong route 😅</p> 
-        </section>
-    )
+export default function NotFound() {
+  return (
+    <main className="grid min-h-svh place-content-center justify-items-start gap-4 bg-cr-canvas px-5 text-cr-ink">
+      <h1 className="text-3xl font-semibold tracking-[-0.02em]">This page doesn&rsquo;t exist</h1>
+      <p className="max-w-prose text-cr-muted">The link may be old, or the address may have a typo.</p>
+      <Link
+        href="/"
+        className="cr-focus mt-2 inline-flex h-10 items-center rounded-cr bg-cr-primary px-4 text-sm font-semibold text-cr-on-primary hover:bg-cr-primary-hover pointer-coarse:h-11"
+      >
+        Go to the home page
+      </Link>
+    </main>
+  );
 }
-
-export default Page

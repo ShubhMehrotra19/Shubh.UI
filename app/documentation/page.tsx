@@ -1,4 +1,5 @@
 "use client"
+import "@/app/legacy.css";
 import Navbar from "@/components/navbar/Navbar";
 import React, { useEffect } from "react";
 import Content from "./components/Content";

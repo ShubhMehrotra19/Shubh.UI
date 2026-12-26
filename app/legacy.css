@@ -1,0 +1,9 @@
+/* Styles for the old Shubh.UI pages only. Delete together with them. */
+@import "tailwindcss" source(none);
+
+@source "./page.tsx";
+@source "./componentsPage";
+@source "./documentation";
+@source "../components/LandingPageComponents";
+@source "../components/navbar";
+@source "../componentLibrary";
