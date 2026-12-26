@@ -5,16 +5,16 @@
 .light,
 :root {
   color-scheme: light;
-  --cr-canvas: oklch(0.972 0.013 90);
-  --cr-surface: oklch(0.994 0.005 90);
-  --cr-subtle: oklch(0.938 0.016 90);
-  --cr-line: oklch(0.88 0.02 90);
-  --cr-control: oklch(0.58 0.02 90);
-  --cr-ink: oklch(0.17 0.012 300);
-  --cr-muted: oklch(0.46 0.018 90);
+  --cr-canvas: oklch(1 0 0);
+  --cr-surface: oklch(1 0 0);
+  --cr-subtle: oklch(0.957 0.006 293);
+  --cr-line: oklch(0.9 0.01 293);
+  --cr-control: oklch(0.58 0.02 293);
+  --cr-ink: oklch(0.19 0.02 293);
+  --cr-muted: oklch(0.47 0.02 293);
   --cr-primary: oklch(0.43 0.205 293);
   --cr-primary-hover: oklch(0.36 0.18 293);
-  --cr-on-primary: oklch(0.994 0.005 90);
+  --cr-on-primary: oklch(1 0 0);
   --cr-soft: oklch(0.905 0.05 300);
   --cr-soft-hover: oklch(0.865 0.075 300);
   --cr-on-soft: oklch(0.36 0.18 293);
@@ -22,26 +22,25 @@
   --cr-gold-hover: oklch(0.76 0.145 82);
   --cr-on-gold: oklch(0.2 0.04 85);
   --cr-danger: oklch(0.5 0.185 27);
-  --cr-on-danger: oklch(0.994 0.005 90);
+  --cr-on-danger: oklch(1 0 0);
   --cr-focus: oklch(0.5 0.22 293);
   --cr-veil: oklch(0.17 0.012 300 / 0.5);
   --cr-shadow: oklch(0.25 0.06 295 / 0.22);
   --cr-radius: 0.375rem;
 }
 
-/* Near black (#0a0a0a), with #a5a5a5 for quieter text. */
 .dark {
   color-scheme: dark;
-  --cr-canvas: oklch(0.145 0 0);
-  --cr-surface: oklch(0.2 0 0);
-  --cr-subtle: oklch(0.255 0 0);
-  --cr-line: oklch(0.33 0 0);
-  --cr-control: oklch(0.58 0 0);
-  --cr-ink: oklch(0.972 0.013 90);
-  --cr-muted: oklch(0.722 0 0);
+  --cr-canvas: oklch(0.185 0.008 293);
+  --cr-surface: oklch(0.225 0.01 293);
+  --cr-subtle: oklch(0.28 0.012 293);
+  --cr-line: oklch(0.35 0.014 293);
+  --cr-control: oklch(0.6 0.015 293);
+  --cr-ink: oklch(0.98 0.003 293);
+  --cr-muted: oklch(0.75 0.012 293);
   --cr-primary: oklch(0.5 0.24 293);
   --cr-primary-hover: oklch(0.56 0.22 293);
-  --cr-on-primary: oklch(0.994 0.005 90);
+  --cr-on-primary: oklch(1 0 0);
   --cr-soft: oklch(0.3 0.1 293);
   --cr-soft-hover: oklch(0.36 0.125 293);
   --cr-on-soft: oklch(0.9 0.055 300);
@@ -53,6 +52,24 @@
   --cr-focus: oklch(0.82 0.145 85);
   --cr-veil: oklch(0 0 0 / 0.7);
   --cr-shadow: oklch(0 0 0 / 0.7);
+}
+
+/* The sun and moon in the theme toggle. The same in both modes. */
+:root {
+  --cr-day: oklch(1 0 0);
+  --cr-night: oklch(0.145 0 0);
+  --cr-sun: oklch(0.87 0.17 92);
+  --cr-sun-glow: oklch(0.94 0.12 100);
+  --cr-sun-shade: oklch(0.78 0.165 75);
+  --cr-cloud: oklch(0.925 0.006 250);
+  --cr-cloud-shade: oklch(0.86 0.01 250);
+  --cr-star: oklch(0.98 0 0);
+  --cr-moon: oklch(0.79 0 0);
+  --cr-moon-glow: oklch(0.9 0 0);
+  --cr-moon-shade: oklch(0.69 0 0);
+  --cr-moon-dark: oklch(0.23 0 0);
+  --cr-crater: oklch(0.53 0 0);
+  --cr-crater-floor: oklch(0.63 0 0);
 }
 
 @theme inline {
@@ -72,6 +89,20 @@
   --color-cr-gold: var(--cr-gold);
   --color-cr-gold-hover: var(--cr-gold-hover);
   --color-cr-on-gold: var(--cr-on-gold);
+  --color-cr-day: var(--cr-day);
+  --color-cr-night: var(--cr-night);
+  --color-cr-sun: var(--cr-sun);
+  --color-cr-sun-glow: var(--cr-sun-glow);
+  --color-cr-sun-shade: var(--cr-sun-shade);
+  --color-cr-cloud: var(--cr-cloud);
+  --color-cr-cloud-shade: var(--cr-cloud-shade);
+  --color-cr-star: var(--cr-star);
+  --color-cr-moon: var(--cr-moon);
+  --color-cr-moon-glow: var(--cr-moon-glow);
+  --color-cr-moon-shade: var(--cr-moon-shade);
+  --color-cr-moon-dark: var(--cr-moon-dark);
+  --color-cr-crater: var(--cr-crater);
+  --color-cr-crater-floor: var(--cr-crater-floor);
   --color-cr-danger: var(--cr-danger);
   --color-cr-on-danger: var(--cr-on-danger);
   --color-cr-focus: var(--cr-focus);

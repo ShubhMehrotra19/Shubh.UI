@@ -7,6 +7,7 @@ import { Button } from "@/registry/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/registry/ui/dialog";
 import { Input } from "@/registry/ui/input";
 import { Switch } from "@/registry/ui/switch";
+import { ThemeToggle } from "@/registry/ui/theme-toggle";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/registry/ui/tabs";
 
 afterEach(cleanup);
@@ -128,4 +129,15 @@ test("components follow the .dark class, not Tailwind's dark variant", () => {
   const offenders = readdirSync("registry/ui")
     .filter((file) => /\bdark:/.test(readFileSync(`registry/ui/${file}`, "utf8")));
   expect(offenders).toEqual([]);
+});
+
+test("ThemeToggle reports the new mode and is named", async () => {
+  const onCheckedChange = vi.fn();
+  render(<ThemeToggle checked={false} onCheckedChange={onCheckedChange} />);
+  const toggle = screen.getByRole("switch", { name: "Dark mode" });
+  expect(toggle.getAttribute("aria-checked")).toBe("false");
+  toggle.focus();
+  await userEvent.keyboard("{Enter}");
+  expect(onCheckedChange).toHaveBeenCalledWith(true);
+  expect(await violations()).toEqual([]);
 });

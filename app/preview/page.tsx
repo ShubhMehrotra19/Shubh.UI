@@ -1,62 +1,76 @@
 import { Logo, Wordmark } from "@/components/brand/Logo";
-import { ThemeToggle } from "@/components/site/ThemeToggle";
+import { ModeControl } from "@/components/site/ModeControl";
 import { LazySpecimens } from "./LazySpecimens";
 
-const colors: { name: string; use: string; className: string }[] = [
-  { name: "Royal purple", use: "The main button", className: "bg-cr-primary text-cr-on-primary" },
-  { name: "Gold", use: "Highlights and offers", className: "bg-cr-gold text-cr-on-gold" },
-  { name: "Soft purple", use: "Other buttons", className: "bg-cr-soft text-cr-on-soft" },
-  { name: "Ink", use: "Text", className: "bg-cr-ink text-cr-canvas" },
-  { name: "Surface", use: "Fields and dialogs", className: "bg-cr-surface text-cr-ink" },
-  { name: "Danger", use: "Errors and deleting", className: "bg-cr-danger text-cr-on-danger" },
+const styles = [
+  { name: "Display", className: "text-display", sample: "Made to be used", detail: "Medium, line height 0.98, tracking -5%" },
+  { name: "Title", className: "text-title", sample: "Parts that fit your project", detail: "Medium, line height 1.1, tracking -3%" },
+  { name: "Heading", className: "text-heading", sample: "Copy it, change it, keep it", detail: "Semibold, line height 1.35, tracking -1.2%" },
+  { name: "Body", className: "text-body", sample: "Each component arrives as code in your own project, so you can read it and change anything.", detail: "Regular, line height 1.6, no tracking" },
+  { name: "Small", className: "text-small", sample: "Labels, captions and links", detail: "Medium, line height 1.5, tracking 0.5%" },
 ];
 
-const heading = "text-2xl font-semibold tracking-[-0.02em] sm:text-3xl";
+const colors = [
+  { name: "Page", className: "bg-site-page" },
+  { name: "Raised", className: "bg-site-raised" },
+  { name: "Line", className: "bg-site-line" },
+  { name: "Quiet", className: "bg-site-quiet" },
+  { name: "Ink", className: "bg-site-ink" },
+];
 
 export default function PreviewPage() {
   return (
-    <main className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
+    <main className="mx-auto max-w-6xl px-5 pb-28 text-body sm:px-8">
       <header className="flex flex-wrap items-center justify-between gap-4 py-6">
         <Wordmark />
-        <ThemeToggle />
+        <ModeControl />
       </header>
 
-      <section aria-labelledby="logo" className="pt-12 sm:pt-16">
-        <h1 id="logo" className={heading}>The logo</h1>
-        <div className="mt-8 grid overflow-hidden rounded-cr md:grid-cols-[2fr_1fr]">
-          <div className="grid min-h-72 place-items-center bg-cr-primary p-8 text-cr-on-primary">
-            <Wordmark className="text-6xl sm:text-8xl" />
+      <section aria-labelledby="site" className="pt-16 sm:pt-24">
+        <h1 id="site" className="text-display">The website</h1>
+        <p className="mt-6 max-w-[34rem] text-site-quiet">
+          Black, gray and ivory, with square corners and one typeface. It stays quiet so the
+          components bring the color.
+        </p>
+
+        <div className="mt-14 grid gap-px bg-site-line sm:grid-cols-[2fr_1fr]">
+          <div className="grid min-h-64 place-items-center bg-site-ink p-8 text-site-page">
+            <Wordmark className="text-5xl sm:text-7xl" />
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-1">
-            <div className="grid min-h-36 place-items-center bg-cr-gold text-cr-on-gold">
-              <Logo className="size-16" />
-            </div>
-            <div className="flex min-h-36 items-center justify-center gap-5 bg-cr-ink text-cr-canvas">
-              <Logo className="size-10" />
-              <Logo className="size-6" />
-              <Logo className="size-4" />
-            </div>
+          <div className="flex min-h-40 items-center justify-center gap-6 bg-site-raised">
+            <Logo className="size-14" />
+            <Logo className="size-7" />
+            <Logo className="size-4" />
           </div>
         </div>
-      </section>
 
-      <section aria-labelledby="colors" className="pt-24">
-        <h2 id="colors" className={heading}>Colors</h2>
-        <ul className="mt-8 grid grid-cols-2 overflow-hidden rounded-cr sm:grid-cols-3 lg:grid-cols-6">
-          {colors.map(({ name, use, className }) => (
-            <li key={name} className={`flex h-36 flex-col justify-end p-4 ${className}`}>
-              <span className="font-semibold">{name}</span>
-              <span className="text-sm">{use}</span>
+        <ul className="mt-14 grid grid-cols-5 gap-3">
+          {colors.map(({ name, className }) => (
+            <li key={name} className="min-w-0 text-small">
+              <div className={`h-20 border border-site-line ${className}`} />
+              <span className="mt-2 block">{name}</span>
             </li>
           ))}
         </ul>
+
+        <dl className="mt-16 flex flex-col gap-12">
+          {styles.map(({ name, className, sample, detail }) => (
+            <div key={name} className="grid gap-3 md:grid-cols-[14rem_1fr] md:items-baseline md:gap-8">
+              <dt>
+                <span className="block text-small">{name}</span>
+                <span className="block text-small text-site-quiet">{detail}</span>
+              </dt>
+              <dd className={`min-w-0 wrap-anywhere ${className}`}>{sample}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      <section aria-labelledby="components" className="pt-24">
-        <h2 id="components" className={heading}>The first five components</h2>
-        <p className="mt-3 max-w-prose text-cr-muted">
-          Button, input, switch, tabs and dialog. Try them with a mouse, by touch and with the
-          keyboard.
+      <section aria-labelledby="components" className="pt-32">
+        <h2 id="components" className="text-display">The components</h2>
+        <p className="mt-6 max-w-[34rem] text-site-quiet">
+          These keep their own colors, corners and spacing, and use a plain system font, just as
+          they would in a new project.
         </p>
         <LazySpecimens />
       </section>

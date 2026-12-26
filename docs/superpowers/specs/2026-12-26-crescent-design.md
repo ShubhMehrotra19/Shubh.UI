@@ -18,7 +18,7 @@ Shubh has almost a year of professional experience, and the current library no l
 
 ## Goals
 
-1. 44 components that take real props and work by keyboard, on phones, and in light and dark mode.
+1. 45 components that take real props and work by keyboard, on phones, and in light and dark mode.
 2. `npx crescent-ui init` and `npx crescent-ui add <name>` put the code and the AI skill in the user's project.
 3. An AI tool with the skill picks the right component, uses only props that exist, and follows the design rules.
 4. A site that shows each component live, with the exact source people install.
@@ -62,14 +62,16 @@ The components are also published in shadcn's registry format, so that route wor
 
 ## Look
 
-- **Color, chosen by Shubh:** royal purple for the brand and actions, gold for highlights and rare offers, ivory (light) or near black `#0A0A0A` (dark) for backgrounds, and `#A5A5A5` for quieter text on black. Red is only for errors and destructive actions. Purple is always solid, never a gradient or a glow.
+**Two separate designs, decided by Shubh.** The website is black, gray and ivory with square corners and its own type system, so the components bring the color. The components keep their own palette on plain white or near black, and look the same on the site as in a user's project. `DESIGN.md` describes both, and a test keeps them apart. The rest of this section is about the components unless it says otherwise.
+
+- **Color, chosen by Shubh:** royal purple for the brand and actions, gold for highlights and rare offers, plain white (light) or near black (dark) for backgrounds. The website uses ivory, `#0A0A0A` and `#A5A5A5`. Red is only for errors and destructive actions. Purple is always solid, never a gradient or a glow.
 - **Buttons are colorful:** primary is purple, gold stands out from it, secondary is a soft purple. Quiet gray buttons are not a variant; `ghost` has no background.
 - **Surfaces:** flat, with crisp small corners (about 6px). Only things that float (menus, dialogs, toasts) have a shadow, tinted purple in light mode.
 - **Type:** Schibsted Grotesk for the site, and a monospaced font with slashed zeros for code *(call)*. Installed components inherit the project's own font.
-- **Modes:** light, dark and system, set before first paint. The switch is a small sky: a sun and clouds by day, a cratered crescent among stars by night, with "Match system" beside it.
+- **Modes:** light, dark and system, set before first paint. The switch is a small sky: a yellow sun on white by day, a gray cratered crescent and stars on black by night, in colors of its own. It ships as the `theme-toggle` component; the site adds "Match system" beside it.
 - **Theming:** every color, the corner size and the fonts are CSS variables under Tailwind 4's `@theme`. Rebranding means changing those few values. Components never contain raw color values.
 - **Living beside other themes** *(call)*: Crescent's variables and classes carry a `cr-` prefix, and files go in `components/crescent/`. Existing themes and shadcn components stay untouched, and a Crescent component never imports someone else's button. The theming docs show how to point Crescent's colors at an existing brand.
-- **Dark mode for users** *(call)*: installed components follow a `.dark` class, as most projects do. The theme switch and its first-paint script belong to the site; the docs give the few lines to copy.
+- **Dark mode for users** *(call)*: installed components follow a `.dark` class, as most projects do. `theme-toggle` ships as a component. Storing the choice and the first-paint script belong to the site; the docs give the few lines to copy.
 
 ## Design rules (written to `DESIGN.md` and used by the skill)
 
@@ -92,7 +94,7 @@ Carried over from Devlink's work:
 
 Behavior comes from Base UI where it has the part. Otherwise use native HTML elements.
 
-**Building blocks (24):** button, input, textarea, select, combobox, checkbox, radio-group, switch, slider, otp-input, date-picker, file-drop, dialog, drawer, menu, popover, tooltip, tabs, accordion, toast, command-menu, data-table, skeleton, badge.
+**Building blocks (25):** button, input, textarea, select, combobox, checkbox, radio-group, switch, slider, otp-input, date-picker, file-drop, dialog, drawer, menu, popover, tooltip, tabs, accordion, toast, command-menu, data-table, skeleton, badge, theme-toggle.
 
 **AI chat (6):** prompt-box, message, reasoning, tool-call, sources, code-block. These only display: they take data and callbacks, and call no AI service.
 

@@ -8,18 +8,66 @@
 @source "../components/brand";
 @source "../components/site";
 
+/*
+ * The website's own design: black, gray and ivory, square corners and one
+ * typeface. See DESIGN.md. Components bring their own look from crescent.css,
+ * and the two never share a value.
+ */
+:root {
+  --site-page: oklch(0.963 0.016 90);
+  --site-raised: oklch(0.985 0.009 90);
+  --site-line: oklch(0.87 0.02 90);
+  --site-ink: oklch(0.145 0 0);
+  --site-quiet: oklch(0.45 0.012 90);
+}
+
+/* #0a0a0a, with #a5a5a5 for quieter text. */
+.dark {
+  --site-page: oklch(0.145 0 0);
+  --site-raised: oklch(0.19 0 0);
+  --site-line: oklch(0.3 0 0);
+  --site-ink: oklch(0.963 0.016 90);
+  --site-quiet: oklch(0.722 0 0);
+}
+
 @theme inline {
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  /* Components inherit their project's font, so samples don't use the site's. */
+  --font-sample: ui-sans-serif, system-ui, sans-serif;
 
-  /* The light and dark switch: a small sky. */
-  --color-sky-day: oklch(0.78 0.09 285);
-  --color-sky-night: oklch(0.21 0.08 290);
-  --color-cloud: oklch(0.985 0.008 90);
-  --color-sun: oklch(0.82 0.16 80);
-  --color-sun-glow: oklch(0.89 0.14 92);
-  --color-moon: oklch(0.93 0.025 90);
-  --color-moon-shade: oklch(0.28 0.07 290);
-  --color-moon-crater: oklch(0.79 0.03 88);
+  --color-site-page: var(--site-page);
+  --color-site-raised: var(--site-raised);
+  --color-site-line: var(--site-line);
+  --color-site-ink: var(--site-ink);
+  --color-site-quiet: var(--site-quiet);
+
+  --text-display: clamp(2.75rem, 7vw, 5.5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.05em;
+  --text-display--font-weight: 500;
+  --text-title: clamp(1.75rem, 3vw, 2.5rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.03em;
+  --text-title--font-weight: 500;
+  --text-heading: 1.1875rem;
+  --text-heading--line-height: 1.35;
+  --text-heading--letter-spacing: -0.012em;
+  --text-heading--font-weight: 600;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: 0em;
+  --text-body--font-weight: 400;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-small--letter-spacing: 0.005em;
+  --text-small--font-weight: 500;
+}
+
+@utility site-focus {
+  &:focus-visible {
+    outline: 2px solid var(--site-ink);
+    outline-offset: 3px;
+  }
 }
 
 html,

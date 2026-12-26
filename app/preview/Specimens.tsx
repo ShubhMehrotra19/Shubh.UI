@@ -1,5 +1,6 @@
 "use client";
 
+import { ComponentColors } from "./ComponentColors";
 import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/registry/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/registry/ui/dialog";
@@ -9,10 +10,13 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from "@/registry/ui/tabs";
 
 export default function BothModes() {
   return (
-    <div className="mt-8 grid gap-4 lg:grid-cols-2">
-      <Specimens mode="light" />
-      <Specimens mode="dark" />
-    </div>
+    <>
+      <ComponentColors />
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+        <Specimens mode="light" />
+        <Specimens mode="dark" />
+      </div>
+    </>
   );
 }
 
@@ -35,7 +39,7 @@ function Specimens({ mode }: { mode: "light" | "dark" }) {
     <section
       ref={section}
       aria-label={`Components in ${mode} mode`}
-      className={`${mode} min-w-0 rounded-cr bg-cr-canvas p-5 text-cr-ink sm:p-8`}
+      className={`${mode} min-w-0 rounded-cr bg-cr-canvas p-5 font-sample text-cr-ink sm:p-8`}
     >
       <Tabs defaultValue="project">
         <TabsList aria-label="Settings" className="-mx-4">

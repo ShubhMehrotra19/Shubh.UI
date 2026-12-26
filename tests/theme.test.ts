@@ -1,16 +1,17 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { contrast } from "./contrast";
 
-const css = readFileSync("registry/theme/crescent.css", "utf8");
+const components = readFileSync("registry/theme/crescent.css", "utf8");
+const site = readFileSync("app/globals.css", "utf8");
 
 /** The colors one mode defines, by name without the prefix. */
-function colors(selector: string) {
+function colors(selector: string, css = components) {
   const start = css.indexOf(`${selector} {`);
   expect(start, `${selector} block`).toBeGreaterThan(-1);
   const block = css.slice(start, css.indexOf("}", start));
   return Object.fromEntries(
-    [...block.matchAll(/--cr-([\w-]+):\s*(oklch\([^)/]+\));/g)].map((m) => [m[1], m[2]])
+    [...block.matchAll(/--(?:cr|site)-([\w-]+):\s*(oklch\([^)/]+\));/g)].map((m) => [m[1], m[2]])
   );
 }
 
@@ -54,4 +55,44 @@ describe.each([":root", ".dark"])("%s", (selector) => {
 
 test("both modes define the same colors", () => {
   expect(Object.keys(colors(".dark")).sort()).toEqual(Object.keys(colors(":root")).sort());
+});
+
+describe.each([":root", ".dark"])("site %s", (selector) => {
+  test.each([
+    ["ink", "page", 4.5],
+    ["ink", "raised", 4.5],
+    ["quiet", "page", 4.5],
+    ["quiet", "raised", 4.5],
+  ] as const)("%s on %s is at least %s to 1", (text, background, minimum) => {
+    const mode = colors(selector, site);
+    expect(contrast(mode[text], mode[background])).toBeGreaterThanOrEqual(minimum);
+  });
+});
+
+describe("the site and the components keep separate designs", () => {
+  const read = (path: string) => readFileSync(path, "utf8");
+  const under = (folder: string) => readdirSync(folder).map((file) => `${folder}/${file}`);
+
+  test("the site's own files never use component styles", () => {
+    const files = [
+      ...under("components/site"),
+      ...under("components/brand"),
+      "app/preview/page.tsx",
+      "app/preview/layout.tsx",
+      "app/loading.tsx",
+      "app/not-found.tsx",
+    ];
+    expect(files.filter((file) => /\bcr-/.test(read(file)))).toEqual([]);
+  });
+
+  test("components never use site styles", () => {
+    const files = [...under("registry/ui"), "registry/theme/crescent.css"];
+    expect(files.filter((file) => /\bsite-/.test(read(file)))).toEqual([]);
+  });
+
+  test("the backgrounds differ in both modes", () => {
+    for (const mode of [":root", ".dark"]) {
+      expect(colors(mode).canvas).not.toBe(colors(mode, site).page);
+    }
+  });
 });

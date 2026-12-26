@@ -11,7 +11,7 @@ export default function PreviewLayout({ children }: { children: React.ReactNode 
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      <div className="min-h-svh bg-cr-canvas text-cr-ink">{children}</div>
+      <div className="min-h-svh bg-site-page text-site-ink">{children}</div>
     </>
   );
 }

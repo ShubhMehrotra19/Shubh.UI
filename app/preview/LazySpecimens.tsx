@@ -22,10 +22,10 @@ export function LazySpecimens() {
   }, []);
 
   const outline = (
-    <div role="status" className="mt-8 grid gap-4 lg:grid-cols-2">
+    <div role="status" className="mt-14 grid gap-4 lg:grid-cols-2">
       <span className="sr-only">Loading the components</span>
-      <div className="h-[40rem] rounded-cr bg-cr-subtle" />
-      <div className="h-[40rem] rounded-cr bg-cr-subtle" />
+      <div className="h-[50rem] bg-site-raised" />
+      <div className="h-[50rem] bg-site-raised" />
     </div>
   );
 

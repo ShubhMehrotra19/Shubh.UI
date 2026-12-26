@@ -2,7 +2,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axe from "axe-core";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { ThemeToggle } from "@/components/site/ThemeToggle";
+import { ModeControl } from "@/components/site/ModeControl";
 
 const isDark = () => document.documentElement.classList.contains("dark");
 const sky = () => screen.getByRole("switch", { name: "Dark mode" });
@@ -20,14 +20,14 @@ beforeEach(() => {
 afterEach(cleanup);
 
 test("follows the system until someone chooses", () => {
-  render(<ThemeToggle />);
+  render(<ModeControl />);
   expect(system().getAttribute("aria-pressed")).toBe("true");
   expect(sky().getAttribute("aria-checked")).toBe("true");
   expect(isDark()).toBe(true);
 });
 
 test("the sky switches mode with the keyboard and remembers it", async () => {
-  render(<ThemeToggle />);
+  render(<ModeControl />);
   sky().focus();
   await userEvent.keyboard(" ");
   expect(isDark()).toBe(false);
@@ -38,7 +38,7 @@ test("the sky switches mode with the keyboard and remembers it", async () => {
 
 test("goes back to the system's mode", async () => {
   localStorage.setItem("crescent-theme", "light");
-  render(<ThemeToggle />);
+  render(<ModeControl />);
   expect(isDark()).toBe(false);
   await userEvent.click(system());
   expect(isDark()).toBe(true);
@@ -46,7 +46,7 @@ test("goes back to the system's mode", async () => {
 });
 
 test("has no accessibility problems", async () => {
-  const { container } = render(<ThemeToggle />);
+  const { container } = render(<ModeControl />);
   const result = await axe.run(container, { rules: { "color-contrast": { enabled: false } } });
   expect(result.violations).toEqual([]);
 });
