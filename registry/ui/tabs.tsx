@@ -8,7 +8,8 @@ type Styled<T extends React.ElementType> = Omit<ComponentProps<T>, "className"> 
   className?: string;
 };
 
-export function Tabs({ className, ...props }: Styled<typeof Base.Root>) {
+/** A row of tabs. There is no vertical layout. */
+export function Tabs({ className, ...props }: Omit<Styled<typeof Base.Root>, "orientation">) {
   return <Base.Root {...props} className={cn("min-w-0", className)} />;
 }
 
@@ -27,7 +28,7 @@ export function TabsTab({ className, ...props }: Styled<typeof Base.Tab>) {
     <Base.Tab
       {...props}
       className={cn(
-        "cr-focus relative h-9 shrink-0 cursor-pointer rounded-cr px-3 text-sm font-medium whitespace-nowrap text-cr-muted after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:scale-x-0 after:bg-cr-focus after:transition-transform after:duration-200 hover:text-cr-ink data-active:text-cr-ink data-active:after:scale-x-100 data-disabled:cursor-not-allowed data-disabled:opacity-50 motion-reduce:after:transition-none pointer-coarse:h-11",
+        "cr-focus relative h-9 shrink-0 cursor-pointer rounded-cr px-3 text-sm font-medium whitespace-nowrap text-cr-muted after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:scale-x-0 after:bg-cr-focus after:transition-transform forced-colors:after:bg-[Highlight] forced-colors:after:forced-color-adjust-none after:duration-200 hover:text-cr-ink data-active:text-cr-ink data-active:after:scale-x-100 data-disabled:cursor-not-allowed data-disabled:opacity-50 motion-reduce:after:transition-none pointer-coarse:h-11",
         className
       )}
     />

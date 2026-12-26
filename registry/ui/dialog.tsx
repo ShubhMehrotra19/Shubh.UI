@@ -1,7 +1,7 @@
 "use client";
 
 import { Dialog as Base } from "@base-ui/react/dialog";
-import type { ComponentProps, ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/registry/lib/cn";
 
 export const Dialog = Base.Root;
@@ -14,7 +14,35 @@ export type DialogContentProps = Omit<ComponentProps<typeof Base.Popup>, "classN
   description?: string;
   children?: ReactNode;
   className?: string;
+  /** Where to draw it. Pass a part of the page that has its own `.dark` to match it. */
+  container?: ComponentProps<typeof Base.Portal>["container"];
 };
+
+/** Scrolls when the content is tall, and can then be reached and read with the keyboard. */
+function DialogBody({ label, children }: { label: string; children: ReactNode }) {
+  const outer = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+
+  useEffect(() => {
+    const [box, content] = [outer.current, inner.current];
+    if (!box || !content || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => setScrolls(box.scrollHeight > box.clientHeight));
+    observer.observe(box);
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={outer}
+      {...(scrolls && { role: "region", "aria-label": label, tabIndex: 0 })}
+      className="cr-focus min-h-0 overflow-y-auto rounded-cr p-6 pt-2 focus-visible:-outline-offset-2"
+    >
+      <div ref={inner}>{children}</div>
+    </div>
+  );
+}
 
 /** The window itself. Long content scrolls inside it, under a fixed title. */
 export function DialogContent({
@@ -22,15 +50,16 @@ export function DialogContent({
   description,
   children,
   className,
+  container,
   ...props
 }: DialogContentProps) {
   return (
-    <Base.Portal>
+    <Base.Portal container={container}>
       <Base.Backdrop className="fixed inset-0 z-50 bg-cr-veil transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none" />
       <Base.Popup
         {...props}
         className={cn(
-          "fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100svh-2rem)] w-[calc(100%-2rem)] max-w-md flex-col rounded-cr bg-cr-surface text-cr-ink shadow-cr-float transition duration-200 ease-out [transition-property:opacity,transform,translate] outline-none data-ending-style:translate-y-2 data-ending-style:opacity-0 data-starting-style:translate-y-2 data-starting-style:opacity-0 motion-reduce:transition-none",
+          "fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100svh-2rem)] w-[calc(100%-2rem)] max-w-md flex-col rounded-cr border border-transparent bg-cr-surface wrap-anywhere text-cr-ink shadow-cr-float transition duration-200 ease-out [transition-property:opacity,transform,translate] outline-none data-ending-style:translate-y-2 data-ending-style:opacity-0 data-starting-style:translate-y-2 data-starting-style:opacity-0 motion-reduce:transition-none",
           className
         )}
       >
@@ -47,14 +76,14 @@ export function DialogContent({
             </svg>
           </Base.Close>
         </div>
-        <div className="min-h-0 overflow-y-auto p-6 pt-2">
+        <DialogBody label={title}>
           {description && (
             <Base.Description className="text-sm leading-relaxed text-cr-muted">
               {description}
             </Base.Description>
           )}
           {children}
-        </div>
+        </DialogBody>
       </Base.Popup>
     </Base.Portal>
   );

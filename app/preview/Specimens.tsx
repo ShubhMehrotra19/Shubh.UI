@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/registry/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/registry/ui/dialog";
 import { Input } from "@/registry/ui/input";
@@ -18,6 +18,7 @@ export default function BothModes() {
 
 /** The five components as one small settings screen, drawn in the mode it is given. */
 function Specimens({ mode }: { mode: "light" | "dark" }) {
+  const section = useRef<HTMLElement>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string>();
 
@@ -32,6 +33,7 @@ function Specimens({ mode }: { mode: "light" | "dark" }) {
 
   return (
     <section
+      ref={section}
       aria-label={`Components in ${mode} mode`}
       className={`${mode} min-w-0 rounded-cr bg-cr-canvas p-5 text-cr-ink sm:p-8`}
     >
@@ -58,6 +60,7 @@ function Specimens({ mode }: { mode: "light" | "dark" }) {
               <Dialog>
                 <DialogTrigger render={<Button variant="secondary" />}>Delete project</DialogTrigger>
                 <DialogContent
+                  container={section}
                   title="Delete Night sky?"
                   description="This removes the project and its 12 pages for everyone. You can't undo it."
                 >
