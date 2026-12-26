@@ -13,13 +13,21 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 /** The part of the theme a brand would change first. */
 const brand = theme.split("\n").filter((line) => /--cr-(primary|on-primary|soft|gold|radius):/.test(line));
 
+/** Plays the opening once a visit. A page prepared ahead of a click is someone already looking around. */
+const opening = `try{if(!document.prerendering&&!sessionStorage.getItem("opened"))document.documentElement.classList.add("site-opening");sessionStorage.setItem("opened","1")}catch(e){}`;
+
 export default function HomePage() {
   const guidance = describe(findComponent("select")!, site.url).trim();
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: opening }} />
       <section className="grid items-center gap-x-16 gap-y-12 pt-10 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
         <div>
-          <h1 className="text-display text-balance">Components you get to keep</h1>
+          <h1 className="text-display text-balance">
+            <span className="site-line">Components</span>{" "}
+            <span className="site-line">you get</span>{" "}
+            <span className="site-line">to keep</span>
+          </h1>
           <p className="mt-7 max-w-[30rem] text-site-quiet">
             React and Tailwind components that become code in your own project. Read them, change
             them, and let your AI tools use them properly.
@@ -29,7 +37,7 @@ export default function HomePage() {
             <a href="/docs" className="site-focus site-link">Read the guide</a>
           </div>
         </div>
-        <BigToggle />
+        <div className="site-sky"><BigToggle /></div>
       </section>
 
       <section aria-labelledby="working" className="pt-28 sm:pt-36">

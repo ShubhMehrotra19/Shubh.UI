@@ -71,6 +71,67 @@ body {
   overflow-x: clip;
 }
 
+/*
+ * The opening, once a visit: the headline comes up line by line while the sun or
+ * the moon rises. Each part ends as it would have been, so nothing depends on it.
+ */
+.site-line {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-opening {
+    & .site-line {
+      animation: site-line 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+    & .site-line:nth-of-type(2) {
+      animation-delay: 0.07s;
+    }
+    & .site-line:nth-of-type(3) {
+      animation-delay: 0.14s;
+    }
+    /* In the toggle's picture: clouds, sun, stars, moon. */
+    & .site-sky svg > g {
+      animation: site-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+    & .site-sky svg > g:nth-of-type(1) {
+      animation-name: site-drift;
+    }
+    & .site-sky svg > g:nth-of-type(3) {
+      animation: site-appear 0.6s ease-out 0.25s backwards;
+    }
+  }
+}
+
+@keyframes site-line {
+  from {
+    transform: translateY(90%);
+    clip-path: inset(-20% -10% 100%);
+  }
+  to {
+    clip-path: inset(-20% -10%);
+  }
+}
+
+@keyframes site-rise {
+  from {
+    translate: 0 36px;
+  }
+}
+
+@keyframes site-drift {
+  from {
+    translate: 18px 0;
+    opacity: 0;
+  }
+}
+
+@keyframes site-appear {
+  from {
+    opacity: 0;
+  }
+}
+
 /* The moon in an empty sample. It comes up only if the wait is long enough to notice. */
 @utility site-waiting {
   color: var(--site-quiet);
