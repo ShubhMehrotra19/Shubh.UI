@@ -124,7 +124,7 @@ async function componentPage() {
   await page.getByRole("button", { name: "Match page" }).click();
   check(!(await insideDark()), "the sample doesn't go back to the page's mode");
   await page.getByRole("switch", { name: "Dark mode" }).click();
-  await page.waitForTimeout(100);
+  await page.waitForTimeout(700);
   check(await insideDark(), "the sample doesn't follow the page");
   await page.getByRole("button", { name: "Phone" }).click();
   const width = (await page.locator("iframe").boundingBox()).width;
@@ -249,6 +249,30 @@ async function opening() {
   await context.close();
 }
 
+/** The circle runs only when the mode really changes, and quick presses end in the right mode. */
+async function changingMode() {
+  for (const reducedMotion of ["no-preference", "reduce"]) {
+    const { context, page } = await open("/docs", { reducedMotion });
+    const toggle = page.getByRole("switch", { name: "Dark mode" });
+    const dark = () => page.evaluate(() => document.documentElement.classList.contains("dark"));
+    const circle = () => page.waitForFunction(() => document.getAnimations().some((move) => move.animationName === "site-mode"), null, { timeout: 1500 }).then(() => true, () => false);
+    await page.getByRole("button", { name: "Match system" }).click();
+    check(!(await circle()), "the circle runs when the mode stays the same");
+    await toggle.click();
+    check((await circle()) === (reducedMotion !== "reduce"), `the circle is wrong with motion set to ${reducedMotion}`);
+    await page.waitForTimeout(800);
+    check((await dark()) && (await toggle.getAttribute("aria-checked")) === "true", "the toggle doesn't turn the page dark");
+    await toggle.evaluate((button) => { for (let i = 0; i < 3; i++) button.click(); });
+    await page.waitForTimeout(1000);
+    check((await dark()) === ((await toggle.getAttribute("aria-checked")) === "true"), "quick presses leave the toggle and the page apart");
+    await toggle.click();
+    await toggle.click();
+    await page.waitForTimeout(1000);
+    check((await dark()) === ((await toggle.getAttribute("aria-checked")) === "true"), "a press during the circle is lost");
+    await context.close();
+  }
+}
+
 async function lessMotion() {
   const { context, page } = await open("/", { reducedMotion: "reduce" });
   await page.locator("#blocks + dl > div").last().scrollIntoViewIfNeeded();
@@ -343,6 +367,7 @@ try {
     settle("motion", motion()),
     settle("less motion", lessMotion()),
     settle("opening", opening()),
+    settle("changing mode", changingMode()),
     settle("addresses", addresses()),
     settle("contact", contact()),
     settle("no scripts", withoutScripts()),
