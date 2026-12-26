@@ -7,20 +7,17 @@ import { Rise } from "@/components/site/Rise";
 import { describe } from "@/lib/describe";
 import { components, findComponent, groups, theme } from "@/lib/registry";
 import { site } from "@/lib/site";
+import "./opening.css";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /** The part of the theme a brand would change first. */
 const brand = theme.split("\n").filter((line) => /--cr-(primary|on-primary|soft|gold|radius):/.test(line));
 
-/** Plays the opening once a visit. A page prepared ahead of a click is someone already looking around. */
-const opening = `try{if(!document.prerendering&&!sessionStorage.getItem("opened"))document.documentElement.classList.add("site-opening");sessionStorage.setItem("opened","1")}catch(e){}`;
-
 export default function HomePage() {
   const guidance = describe(findComponent("select")!, site.url).trim();
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: opening }} />
       <section className="grid items-center gap-x-16 gap-y-12 pt-10 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
         <div>
           <h1 className="text-display text-balance">

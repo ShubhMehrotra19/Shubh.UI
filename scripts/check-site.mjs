@@ -64,6 +64,7 @@ async function look(path, width, scheme) {
   const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   check(extra <= 0, `${name}: scrolls sideways by ${extra}px`);
   check((await page.locator("h1").count()) === 1, `${name}: needs exactly one main heading`);
+  await page.waitForFunction(() => !document.getAnimations().some((move) => move.animationName === "site-eclipse"));
   await page.evaluate(axeSource);
   const found = await page.evaluate(() => window.axe.run(document, { iframes: false }).then((result) =>
     result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" | ")}`)));
@@ -216,7 +217,7 @@ async function motion() {
 async function opening() {
   const watch = () => {
     window.played = [];
-    addEventListener("animationstart", ({ animationName, target }) => animationName.startsWith("site-") && target.closest(".site-line, .site-sky")
+    addEventListener("animationstart", ({ animationName, target }) => animationName.startsWith("site-") && (target.matches("html, body") || target.closest(".site-line, .site-sky"))
       && window.played.push(Math.max(...target.getAnimations().filter((move) => move.animationName).map((move) => move.effect.getComputedTiming().endTime))));
   };
   for (const reducedMotion of ["no-preference", "reduce"]) {
@@ -225,18 +226,27 @@ async function opening() {
     await page.addInitScript(watch);
     const played = async () => {
       await page.goto(url, { waitUntil: "load" });
-      await page.waitForTimeout(1200);
+      await page.waitForTimeout(1800);
       return page.evaluate(() => window.played);
     };
     const first = await played();
     if (reducedMotion === "reduce") check(first.length === 0, "the opening plays for people who want less motion");
     else {
-      check(first.length === 7 && Math.max(...first) < 1000, `the opening isn't seven short moves: ${first}`);
+      check(first.length >= 9 && Math.max(...first) <= 1600, `the opening is missing or too long: ${first}`);
       check((await played()).length === 0, "the opening plays again in the same visit");
     }
+    check(await page.evaluate(() => getComputedStyle(document.body).clipPath === "none" && ["::before", "::after"].every((part) => { const { content, visibility } = getComputedStyle(document.documentElement, part); return content === "none" || visibility === "hidden"; })), "the opening leaves something behind");
     check((await page.getByRole("heading", { level: 1 }).textContent()) === "Components you get to keep", "the headline lost its words");
     await context.close();
   }
+  // Anything a visitor does ends it.
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await context.newPage();
+  await page.goto(url, { waitUntil: "commit" });
+  await page.waitForFunction(() => document.documentElement.classList.contains("site-opening"));
+  await page.keyboard.press("Shift");
+  check(await page.evaluate(() => !document.documentElement.classList.contains("site-opening") && getComputedStyle(document.body).clipPath === "none"), "a key doesn't end the opening");
+  await context.close();
 }
 
 async function lessMotion() {

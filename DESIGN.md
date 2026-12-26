@@ -20,8 +20,8 @@ The frame around the components. It stays quiet so they bring the color. Its val
 
 - **Focus:** `site-focus`.
 - **Code:** `site-code`. Keywords are bold, comments are quiet, and there is no color.
-- **Opening:** once a visit, the home page's headline comes up and the sun or moon rises. CSS only, under a second, and text and buttons can be used throughout.
-- **Loading:** nothing covers the page or plays before it. The first screen shows at once, and an empty sample shows the moon only after a noticeable wait.
+- **Opening:** once a visit, the home page opens like an eclipse: a crescent in a night sky, whose shadow grows into the page. CSS only. The page is open within 1.2 seconds, and a click, key or scroll ends it at once.
+- **Loading:** apart from the opening, nothing covers a page or plays before it, and nothing ever waits for something to load. An empty sample shows the moon only after a noticeable wait.
 - **Motion:** besides the opening, one effect: the component list rising as you scroll to it (`Rise`). GSAP loads only when the list is close. Anything livelier belongs in a `Frame`.
 - **Actions:** `site-button` once per part of a page, `site-link` for the rest.
 
