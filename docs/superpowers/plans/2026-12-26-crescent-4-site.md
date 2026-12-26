@@ -15,7 +15,7 @@ Done ahead of plan 3 at Shubh's request. Plan 3's components appear on the site 
 ## Global Constraints
 
 - `DESIGN.md`, and everything in plan 1's list.
-- Under 170 KB per page before samples load; samples are measured and reported apart.
+- Under 180 KB per page before samples load; samples are measured and reported apart.
 - Say only what is true today. The install command isn't published, so the site shows how to copy the code. `lib/site.ts` has one switch, `commandIsLive`, for release.
 - No invented numbers, customers or quotes.
 

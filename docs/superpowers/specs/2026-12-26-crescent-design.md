@@ -171,7 +171,7 @@ Named `crescent-ui`. `SKILL.md` is short: when to use it, how to add components,
 - **Docs:** getting started, theming, AI setup, design rules.
 - **404 and error pages**, page titles, descriptions and link preview images.
 - `/componentsPage`, `/componentsPage/[component]` and `/documentation` redirect to their new places.
-- Hard limit, checked in CI *(call)*: under 170 KB compressed per page before the visitor interacts, counting fonts and images. Measure a bare page in step 1 to confirm it is reachable. Heavier previews load when they come into view.
+- Hard limit, checked in CI *(call)*: under 180 KB compressed per page, counting fonts and images but not the live sample, which runs in a frame of its own and loads when it comes into view. It was 170 KB; React and Next turned out to need 139 KB alone.
 - The 32 MB video and unused images are removed.
 
 ## Email

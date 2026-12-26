@@ -39,8 +39,8 @@ export function OtpInput({
   return (
     <Field id={field.id} label={label} hint={hint} error={error}>
       <Base.Root
-        {...props}
         key={reset}
+        {...props}
         dir="ltr"
         validationType={letters ? "alphanumeric" : "numeric"}
         id={field.id}

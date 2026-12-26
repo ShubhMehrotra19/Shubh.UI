@@ -1,0 +1,11 @@
+/* Only what a sample needs: Tailwind, Crescent's theme and its components. As in a user's project. */
+@import "tailwindcss" source(none);
+@import "../../registry/theme/crescent.css";
+
+@source "../../registry";
+@source ".";
+
+html,
+body {
+  overflow-x: clip;
+}

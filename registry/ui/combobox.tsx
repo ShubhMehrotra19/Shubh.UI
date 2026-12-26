@@ -52,8 +52,8 @@ export function Combobox({
   return (
     <Field id={field.id} label={label} hint={hint} error={error}>
       <Base.Root<string>
-        {...props}
         key={reset}
+        {...props}
         items={options.map((item) => item.value)}
         itemToStringLabel={(item) => find(item)?.label ?? ""}
         value={current !== null && find(current) ? current : null}

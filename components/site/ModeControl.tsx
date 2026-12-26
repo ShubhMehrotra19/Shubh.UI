@@ -41,8 +41,7 @@ function subscribe(listener: () => void) {
   };
 }
 
-/** The site's choice of light, dark or system, around the library's own toggle. */
-export function ModeControl() {
+function useMode() {
   const theme = useSyncExternalStore<Theme>(subscribe, read, () => "system");
   const dark = useSyncExternalStore(
     subscribe,
@@ -54,6 +53,12 @@ export function ModeControl() {
     document.documentElement.classList.toggle("dark", dark);
   }, [dark]);
 
+  return { theme, dark, toggle: (next: boolean) => choose(next ? "dark" : "light") };
+}
+
+/** The site's choice of light, dark or system, around the library's own toggle. */
+export function ModeControl() {
+  const { theme, dark, toggle } = useMode();
   return (
     <div className="flex items-center gap-4">
       <button
@@ -64,7 +69,20 @@ export function ModeControl() {
       >
         Match system
       </button>
-      <ThemeToggle checked={dark} onCheckedChange={(next) => choose(next ? "dark" : "light")} />
+      <ThemeToggle checked={dark} onCheckedChange={toggle} />
     </div>
+  );
+}
+
+/** The same toggle, as large as the space it is given. */
+export function BigToggle() {
+  const { dark, toggle } = useMode();
+  return (
+    <ThemeToggle
+      checked={dark}
+      onCheckedChange={toggle}
+      aria-label="Night, for the whole page"
+      style={{ width: "100%", height: "auto", aspectRatio: 2 }}
+    />
   );
 }

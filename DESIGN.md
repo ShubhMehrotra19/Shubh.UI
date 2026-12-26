@@ -4,7 +4,7 @@ There are two designs here, and they stay apart. A test fails if one uses the ot
 
 ## The website
 
-The frame around the components. It stays quiet so they bring the color. Its values are in `app/globals.css` and start with `site-`.
+The frame around the components. It stays quiet so they bring the color. Its values are in `app/(site)/site.css` and start with `site-`.
 
 - **Color:** ivory and black, with grays between. No accent color. Links and pressed controls are underlined.
 - **Shape:** square corners, no shadows. Separate with space first, then with `site-line`.
@@ -19,6 +19,8 @@ The frame around the components. It stays quiet so they bring the color. Its val
 | `text-small` | Labels, captions, links | 500 | 1.5 | 0.005em |
 
 - **Focus:** `site-focus`.
+- **Code:** `site-code`. Keywords are bold, comments are quiet, and there is no color.
+- **Actions:** `site-button` once per part of a page, `site-link` for the rest.
 
 ## The components
 
@@ -26,11 +28,11 @@ What people install. Their values are in `registry/theme/crescent.css` and start
 
 - **Color:** royal purple for the main action, gold for highlights, soft purple for other buttons, on plain white or near black. Purple is solid, never a gradient.
 - **Shape:** 6px corners. Only floating things have a shadow.
-- **Type:** they inherit the project's font. On the site, show them in `font-sample`, never in the site's font.
+- **Type:** they inherit the project's font. Samples use a plain system font.
 - **Pictures keep their own colors.** The sun is yellow and the moon is gray in every theme; only the sky behind them follows the mode.
 - **Focus:** `cr-focus`.
 
-On the site, always show components on their own `bg-cr-canvas`, never straight on the page.
+On the site, show components only through `Frame`, which gives them a page and styles of their own. The one exception is the sun and moon toggle, which is part of the site.
 
 ## Both
 
@@ -40,4 +42,4 @@ On the site, always show components on their own `bg-cr-canvas`, never straight 
 - Nothing scrolls sideways, except inside a table or code block.
 - Animate only `transform`, `opacity` and `clip-path`, and respect reduced motion.
 - Full-height screens use `svh`.
-- Pages stay under 170 KB before the visitor interacts. Load the rest on demand.
+- Site pages stay under 180 KB, not counting the live sample, which loads when it comes into view. React and Next are 139 KB of that.

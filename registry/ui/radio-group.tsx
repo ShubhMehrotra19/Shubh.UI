@@ -25,9 +25,9 @@ export function RadioGroup({ label, hint, error, options, onValueChange, id, cla
   return (
     <Field group id={field.id} label={label} hint={hint} error={error}>
       <Base
+        key={reset}
         {...props}
         {...field.control}
-        key={reset}
         id={field.id}
         aria-labelledby={field.labelId}
         onValueChange={(value) => onValueChange?.(value as string)}

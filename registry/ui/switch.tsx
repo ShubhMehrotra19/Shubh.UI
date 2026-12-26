@@ -23,8 +23,8 @@ export function Switch({ label, className, ...props }: SwitchProps) {
       )}
     >
       <Base.Root
-        {...props}
         key={reset}
+        {...props}
         className="group cr-focus relative h-6 w-11 shrink-0 rounded-full bg-cr-control p-0.5 data-checked:bg-cr-primary forced-colors:border forced-colors:border-[ButtonText] forced-colors:bg-[Canvas] forced-colors:p-px forced-colors:forced-color-adjust-none forced-colors:data-checked:bg-[Highlight]"
       >
         <Base.Thumb className="relative block size-5 overflow-hidden rounded-full bg-cr-on-primary transition-transform duration-200 ease-out data-checked:translate-x-5 data-checked:bg-cr-gold forced-colors:bg-[ButtonText] forced-colors:data-checked:bg-[HighlightText] motion-reduce:transition-none">

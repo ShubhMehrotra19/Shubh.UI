@@ -40,8 +40,8 @@ export function Slider({
   const reset = useFormReset(`${field.id}-top`);
   return (
     <Base.Root
-      {...props}
       key={reset}
+      {...props}
       id={field.id}
       min={min}
       value={value}

@@ -45,8 +45,8 @@ export function Select({
   return (
     <Field id={field.id} label={label} hint={hint} error={error}>
       <Base.Root<string>
-        {...props}
         key={reset}
+        {...props}
         items={options}
         value={chosen?.value ?? null}
         onValueChange={(next) => {

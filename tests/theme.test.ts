@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { contrast } from "./contrast";
 
 const components = readFileSync("registry/theme/crescent.css", "utf8");
-const site = readFileSync("app/globals.css", "utf8");
+const site = readFileSync("app/(site)/site.css", "utf8");
 
 /** The colors one mode defines, by name without the prefix. */
 function colors(selector: string, css = components) {
@@ -71,22 +71,20 @@ describe.each([":root", ".dark"])("site %s", (selector) => {
 
 describe("the site and the components keep separate designs", () => {
   const read = (path: string) => readFileSync(path, "utf8");
-  const under = (folder: string) => readdirSync(folder).map((file) => `${folder}/${file}`);
+  const under = (folder: string) =>
+    readdirSync(folder, { recursive: true, withFileTypes: true })
+      .filter((file) => file.isFile() && /\.(tsx?|css)$/.test(file.name))
+      .map((file) => `${file.parentPath}/${file.name}`);
 
   test("the site's own files never use component styles", () => {
-    const files = [
-      ...under("components/site"),
-      ...under("components/brand"),
-      "app/preview/page.tsx",
-      "app/preview/layout.tsx",
-      "app/loading.tsx",
-      "app/not-found.tsx",
-    ];
-    expect(files.filter((file) => /\bcr-/.test(read(file)))).toEqual([]);
+    const files = [...under("components"), ...under("app/(site)")].filter((file) => !file.endsWith("site.css"));
+    // The guide may write about the theme, but no element may wear it.
+    const worn = /\b(?:bg|text|border|divide|fill|stroke|outline|rounded|shadow)-cr\b|\bcr-focus\b/;
+    expect(files.filter((file) => worn.test(read(file)))).toEqual([]);
   });
 
   test("components never use site styles", () => {
-    const files = [...under("registry/ui"), "registry/theme/crescent.css"];
+    const files = [...under("registry"), ...under("app/(samples)")];
     expect(files.filter((file) => /\bsite-/.test(read(file)))).toEqual([]);
   });
 

@@ -6,5 +6,9 @@ const plans = [
 ];
 
 export default function RadioGroupExample() {
-  return <RadioGroup label="How would you like to pay?" name="plan" defaultValue="yearly" options={plans} />;
+  return (
+    <div className="max-w-xs">
+      <RadioGroup label="How would you like to pay?" name="plan" defaultValue="yearly" options={plans} />
+    </div>
+  );
 }

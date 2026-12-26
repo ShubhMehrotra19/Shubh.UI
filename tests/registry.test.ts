@@ -56,3 +56,9 @@ describe("registry.json", () => {
     expect(asText(components)).not.toContain("@/registry");
   });
 });
+
+test("a key comes before spread props", () => {
+  // After them, React builds the element the old way and warns about its children, but only in `next dev`.
+  const late = readdirSync("registry/ui").filter((file) => /\{\.\.\.\w+\}(?:(?!<|\/>)[\s\S])*?\skey=/.test(readFileSync(`registry/ui/${file}`, "utf8")));
+  expect(late).toEqual([]);
+});

@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import localFont from "next/font/local";
+import { Footer } from "@/components/site/Footer";
+import { Header } from "@/components/site/Header";
+import { site } from "@/lib/site";
+import { themeScript } from "@/lib/theme";
+import "./site.css";
+
+/** Basic Latin only, to keep pages light. Other letters use the system font. */
+const schibsted = localFont({
+  src: "../fonts/schibsted-grotesk.woff2",
+  weight: "400 700",
+  variable: "--font-schibsted",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: `${site.name}: components that become your code`, template: `%s, ${site.name}` },
+  description: site.description,
+  openGraph: { siteName: site.name, type: "website" },
+  twitter: { card: "summary_large_image" },
+};
+
+/** Browsers that can will fetch a page when its link is hovered, so moving around feels instant. */
+const prefetch = JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] });
+
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={schibsted.variable} suppressHydrationWarning>
+      <body className="flex min-h-svh flex-col bg-site-page font-sans text-body text-site-ink">
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: prefetch }} />
+        <a href="#main" className="sr-only focus:not-sr-only focus:site-button focus:absolute focus:z-10">Skip to the content</a>
+        <Header />
+        <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
