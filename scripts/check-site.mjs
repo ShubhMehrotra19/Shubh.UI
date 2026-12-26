@@ -212,6 +212,33 @@ async function motion() {
   await context.close();
 }
 
+/** The opening plays once a visit, is short, and leaves people who want less motion alone. */
+async function opening() {
+  const watch = () => {
+    window.played = [];
+    addEventListener("animationstart", ({ animationName, target }) => animationName.startsWith("site-") && target.closest(".site-line, .site-sky")
+      && window.played.push(Math.max(...target.getAnimations().filter((move) => move.animationName).map((move) => move.effect.getComputedTiming().endTime))));
+  };
+  for (const reducedMotion of ["no-preference", "reduce"]) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion });
+    const page = await context.newPage();
+    await page.addInitScript(watch);
+    const played = async () => {
+      await page.goto(url, { waitUntil: "load" });
+      await page.waitForTimeout(1200);
+      return page.evaluate(() => window.played);
+    };
+    const first = await played();
+    if (reducedMotion === "reduce") check(first.length === 0, "the opening plays for people who want less motion");
+    else {
+      check(first.length === 7 && Math.max(...first) < 1000, `the opening isn't seven short moves: ${first}`);
+      check((await played()).length === 0, "the opening plays again in the same visit");
+    }
+    check((await page.getByRole("heading", { level: 1 }).textContent()) === "Components you get to keep", "the headline lost its words");
+    await context.close();
+  }
+}
+
 async function lessMotion() {
   const { context, page } = await open("/", { reducedMotion: "reduce" });
   await page.locator("#blocks + dl > div").last().scrollIntoViewIfNeeded();
@@ -305,6 +332,7 @@ try {
     settle("scene", scene()),
     settle("motion", motion()),
     settle("less motion", lessMotion()),
+    settle("opening", opening()),
     settle("addresses", addresses()),
     settle("contact", contact()),
     settle("no scripts", withoutScripts()),
