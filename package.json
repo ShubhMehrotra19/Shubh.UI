@@ -2,6 +2,10 @@
   "name": "crescent-site",
   "version": "0.1.0",
   "private": true,
+  "description": "React and Tailwind CSS components that become code in your own project.",
+  "license": "MIT",
+  "repository": "github:ShubhMehrotra19/Shubh.UI",
+  "engines": { "node": ">=22.13" },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
