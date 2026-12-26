@@ -71,6 +71,30 @@ body {
   overflow-x: clip;
 }
 
+/* Light and dark trade places in a circle from the top right corner. The page can be used meanwhile. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: site-mode 0.6s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+@keyframes site-mode {
+  from {
+    clip-path: circle(0 at 100% 0);
+  }
+  to {
+    clip-path: circle(142vmax at 100% 0);
+  }
+}
+
 /* The moon in an empty sample. It comes up only if the wait is long enough to notice. */
 @utility site-waiting {
   color: var(--site-quiet);

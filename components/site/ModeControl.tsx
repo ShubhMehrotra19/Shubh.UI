@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { ThemeToggle } from "@/registry/ui/theme-toggle";
 import { resolveMode, THEME_KEY, type Theme } from "@/lib/theme";
 
@@ -19,7 +20,7 @@ function read(): Theme {
   }
 }
 
-function choose(theme: Theme) {
+function save(theme: Theme) {
   try {
     localStorage.setItem(THEME_KEY, theme);
   } catch {
@@ -27,6 +28,19 @@ function choose(theme: Theme) {
     unsaved = theme;
   }
   listeners.forEach((listener) => listener());
+}
+
+/** Changes the mode. The new one spreads over the page from the top right corner; site.css draws that. */
+function choose(theme: Theme) {
+  const page = document.documentElement;
+  const change = () => {
+    flushSync(() => save(theme));
+    page.classList.toggle("dark", resolveMode(read(), systemMode().matches) === "dark");
+  };
+  const same = (resolveMode(theme, systemMode().matches) === "dark") === page.classList.contains("dark");
+  if (same || !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return change();
+  // Rejects when another press cuts it short, which is fine: the mode has changed by then.
+  document.startViewTransition(change).ready.catch(() => {});
 }
 
 function subscribe(listener: () => void) {
