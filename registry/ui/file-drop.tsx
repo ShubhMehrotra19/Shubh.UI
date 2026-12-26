@@ -4,6 +4,7 @@ import { useRef, useState, type DragEvent } from "react";
 import { cn } from "@/registry/lib/cn";
 import { Field, useField, type FieldProps } from "@/registry/lib/field";
 import { Icon } from "@/registry/lib/icons";
+import { useFormReset } from "@/registry/lib/use-form-reset";
 
 export type FileDropProps = FieldProps & {
   /** Gives every chosen file each time the list changes. */
@@ -40,7 +41,7 @@ function isAccepted(file: File, accept?: string) {
 const isSameFile = (a: File, b: File) =>
   a.name === b.name && a.size === b.size && a.lastModified === b.lastModified;
 
-/** Choose files or drop them in. Remount it with a new `key` to empty it after an upload. */
+/** Choose files or drop them in. Reset its form, or give it a new `key`, to empty it after an upload. */
 export function FileDrop({
   label,
   hint,
@@ -60,6 +61,11 @@ export function FileDrop({
   const [files, setFiles] = useState<File[]>([]);
   const [refused, setRefused] = useState<string[]>([]);
   const [over, setOver] = useState(false);
+
+  useFormReset(field.id, () => {
+    setRefused([]);
+    update([]);
+  });
 
   function update(next: File[]) {
     setFiles(next);
@@ -81,11 +87,12 @@ export function FileDrop({
       return false;
     });
     if (!multiple && good.length > 1) reasons.push(`Only one file can be added, so ${good[0].name} was kept.`);
-    setRefused(reasons);
-    const next = multiple ? [...files] : good.length ? [] : [...files];
+    const next = multiple || !good.length ? [...files] : [];
     for (const file of multiple ? good : good.slice(0, 1)) {
-      if (!next.some((other) => isSameFile(other, file))) next.push(file);
+      if (next.some((other) => isSameFile(other, file))) reasons.push(`${file.name} is already added.`);
+      else next.push(file);
     }
+    setRefused(reasons);
     update(next);
   }
 

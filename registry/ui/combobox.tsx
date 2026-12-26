@@ -5,6 +5,8 @@ import { cn } from "@/registry/lib/cn";
 import { control, Field, useField, type FieldProps } from "@/registry/lib/field";
 import { Icon } from "@/registry/lib/icons";
 import { option, popup, type Container, type Option } from "@/registry/lib/popup";
+import { useFormReset } from "@/registry/lib/use-form-reset";
+import { useOwnValue } from "@/registry/lib/use-own-value";
 
 export type ComboboxProps = FieldProps & {
   options: Option[];
@@ -43,16 +45,22 @@ export function Combobox({
   ...props
 }: ComboboxProps) {
   const field = useField({ id, hint, error });
-  const find = (wanted?: string | null) => options.find((item) => item.value === wanted) ?? null;
+  const [current, setOwn] = useOwnValue(value, defaultValue ?? null);
+  const reset = useFormReset(field.id, () => setOwn(defaultValue ?? null));
+  // Works with the plain values, so a new `options` array doesn't disturb what is being typed.
+  const find = (wanted: string) => options.find((item) => item.value === wanted);
   return (
     <Field id={field.id} label={label} hint={hint} error={error}>
-      <Base.Root<Option>
+      <Base.Root<string>
         {...props}
-        items={options}
-        value={value === undefined ? undefined : find(value)}
-        defaultValue={find(defaultValue)}
-        isItemEqualToValue={(a, b) => a.value === b.value}
-        onValueChange={(next) => onValueChange?.(next?.value ?? null)}
+        key={reset}
+        items={options.map((item) => item.value)}
+        itemToStringLabel={(item) => find(item)?.label ?? ""}
+        value={current !== null && find(current) ? current : null}
+        onValueChange={(next) => {
+          setOwn(next);
+          onValueChange?.(next);
+        }}
         autoHighlight
       >
         <Base.InputGroup className="relative">
@@ -60,9 +68,9 @@ export function Combobox({
             {...field.control}
             id={field.id}
             placeholder={placeholder}
-            className={cn(control, "h-10 pr-18 pointer-coarse:h-11", className)}
+            className={cn(control, "h-10 pe-18 pointer-coarse:h-11", className)}
           />
-          <div className="absolute inset-y-0 right-1 flex items-center">
+          <div className="absolute inset-y-0 end-1 flex items-center">
             <Base.Clear aria-label="Clear" className={small}>
               <Icon name="close" />
             </Base.Clear>
@@ -81,11 +89,11 @@ export function Combobox({
                 aria-label={label}
                 className="max-h-[min(20rem,var(--available-height))] scroll-py-1 overflow-y-auto overscroll-contain p-1 outline-none data-empty:p-0"
               >
-                {(item: Option) => (
-                  <Base.Item key={item.value} value={item} disabled={item.disabled} className={option}>
+                {(item: string) => (
+                  <Base.Item key={item} value={item} disabled={find(item)?.disabled} className={option}>
                     <span className="min-w-0 flex-1">
-                      {item.label}
-                      {item.hint && <span className="block text-xs text-cr-muted">{item.hint}</span>}
+                      {find(item)?.label}
+                      {find(item)?.hint && <span className="block text-xs text-cr-muted">{find(item)?.hint}</span>}
                     </span>
                     <Base.ItemIndicator>
                       <Icon name="check" />

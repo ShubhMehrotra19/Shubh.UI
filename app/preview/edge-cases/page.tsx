@@ -70,6 +70,12 @@ export default function EdgeCases() {
         <Select label="Long choice" options={[{ value: "a", label: file, hint: file }]} defaultValue="a" />
         <Accordion defaultValue={["a"]}><AccordionItem value="a" title={file}>{file}</AccordionItem></Accordion>
         <DataTable label="Files" columns={[{ key: "a", header: "Name", value: (row: string) => row }]} rows={[file]} getRowId={(row) => row} />
+        <DataTable
+          label="Places"
+          columns={["Town", "County", "Country", "Region", "Status"].map((header, place) => ({ key: header, header, value: (row: string[]) => row[place] }))}
+          rows={[["Northampton", "Northamptonshire", "England", "Midlands", "Published"]]}
+          getRowId={(row) => row[0]}
+        />
         <Menu>
           <MenuTrigger render={<Button />}>Long menu</MenuTrigger>
           <MenuContent><MenuItem>{file}</MenuItem></MenuContent>

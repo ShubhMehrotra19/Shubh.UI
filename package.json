@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "registry": "node scripts/build-registry.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

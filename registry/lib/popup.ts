@@ -13,4 +13,4 @@ export const popup =
 
 /** The look of one row in a list of choices. */
 export const option =
-  "flex min-h-9 cursor-pointer items-center gap-2.5 rounded-cr px-2.5 py-1.5 text-sm wrap-anywhere outline-none select-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-highlighted:bg-cr-soft data-highlighted:text-cr-on-soft pointer-coarse:min-h-11 forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText]";
+  "flex min-h-9 cursor-pointer items-center gap-2.5 rounded-cr px-2.5 py-1.5 text-sm wrap-anywhere outline-none select-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-highlighted:bg-cr-soft data-highlighted:text-cr-on-soft pointer-coarse:min-h-11 forced-colors:data-highlighted:forced-color-adjust-none forced-colors:data-highlighted:bg-[Highlight] forced-colors:data-highlighted:text-[HighlightText] forced-colors:data-highlighted:[&_*]:text-[HighlightText]";

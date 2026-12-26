@@ -1,6 +1,7 @@
 "use client";
 
 import { Toast as Base } from "@base-ui/react/toast";
+import { useEffect } from "react";
 import { cn } from "@/registry/lib/cn";
 import { Icon } from "@/registry/lib/icons";
 import type { Container } from "@/registry/lib/popup";
@@ -18,10 +19,22 @@ export type ToastOptions = {
 };
 
 const manager = Base.createToastManager<{ tone: Tone }>();
+let count = 0;
+let ready = false;
+/** Messages sent before the Toaster is on the page, such as from an effect as it loads. */
+const waiting = new Map<string, ToastOptions>();
 
 /** Shows a short message from anywhere in the app. Needs one `<Toaster />` on the page. */
-export function toast({ title, description, tone = "neutral", action, duration = 6000 }: ToastOptions) {
-  const id: string = manager.add({
+export function toast(options: ToastOptions) {
+  const id = `crescent-${++count}`;
+  if (ready) show(id, options);
+  else waiting.set(id, options);
+  return id;
+}
+
+function show(id: string, { title, description, tone = "neutral", action, duration = 6000 }: ToastOptions) {
+  manager.add({
+    id,
     title,
     description,
     timeout: duration,
@@ -35,16 +48,25 @@ export function toast({ title, description, tone = "neutral", action, duration =
       },
     },
   });
-  return id;
 }
 
 /** Takes a message away early. */
 export function dismissToast(id: string) {
+  waiting.delete(id);
   manager.close(id);
 }
 
 /** Put this once, in the root layout. F6 moves the keyboard to the messages. */
 export function Toaster({ container }: { container?: Container }) {
+  useEffect(() => {
+    ready = true;
+    waiting.forEach((options, id) => show(id, options));
+    waiting.clear();
+    return () => {
+      ready = false;
+    };
+  }, []);
+
   return (
     <Base.Provider toastManager={manager} limit={3}>
       <Base.Portal container={container}>

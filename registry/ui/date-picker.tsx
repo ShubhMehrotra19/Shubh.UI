@@ -6,6 +6,8 @@ import { cn } from "@/registry/lib/cn";
 import { control, Field, useField, type FieldProps } from "@/registry/lib/field";
 import { Icon } from "@/registry/lib/icons";
 import { popup, type Container } from "@/registry/lib/popup";
+import { useFormReset } from "@/registry/lib/use-form-reset";
+import { useOwnValue } from "@/registry/lib/use-own-value";
 
 export type DatePickerProps = FieldProps & {
   value?: Date | null;
@@ -19,7 +21,7 @@ export type DatePickerProps = FieldProps & {
   placeholder?: string;
   /** Sent with a form as `2026-02-06`. */
   name?: string;
-  /** Takes away the Clear button. */
+  /** Holds the form back until a day is chosen, and takes away the Clear button. */
   required?: boolean;
   disabled?: boolean;
   /** Language for the month, the days and the chosen date. */
@@ -65,8 +67,9 @@ export function DatePicker({
 }: DatePickerProps) {
   const field = useField({ id, hint, error });
   const [open, setOpen] = useState(false);
-  const [own, setOwn] = useState<Date | null>(defaultValue ?? null);
-  const chosen = value === undefined ? own : value;
+  const [chosen, setOwn] = useOwnValue(value, defaultValue ?? null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  useFormReset(field.id, () => setOwn(defaultValue ?? null));
   const focused = useRef<HTMLButtonElement>(null);
 
   function choose(next: Date | null) {
@@ -76,13 +79,15 @@ export function DatePicker({
   }
 
   return (
-    <Field group id={field.id} label={label} hint={hint} error={error}>
+    <Field id={field.id} label={label} hint={hint} error={error}>
+      <div className="relative">
       <Popover.Root open={open} onOpenChange={setOpen}>
         <Popover.Trigger
+          ref={trigger}
           id={field.id}
           disabled={disabled}
           aria-labelledby={`${field.labelId} ${field.id}-value`}
-          aria-describedby={field.control["aria-describedby"]}
+          aria-describedby={[required && `${field.id}-required`, field.control["aria-describedby"]].filter(Boolean).join(" ") || undefined}
           data-invalid={error ? "" : undefined}
           className={cn(
             control,
@@ -120,7 +125,22 @@ export function DatePicker({
           </Popover.Positioner>
         </Popover.Portal>
       </Popover.Root>
-      {name && <input type="hidden" name={name} value={chosen ? toField(chosen) : ""} disabled={disabled} />}
+      {required && <span id={`${field.id}-required`} hidden>Required</span>}
+      {(name || required) && (
+        // What the form sends. Not `type="hidden"`, which a browser never checks.
+        <input
+          tabIndex={-1}
+          aria-hidden
+          name={name}
+          required={required}
+          disabled={disabled}
+          value={chosen ? toField(chosen) : ""}
+          onChange={() => {}}
+          onFocus={() => trigger.current?.focus()}
+          className="pointer-events-none absolute bottom-0 left-1/2 size-px opacity-0"
+        />
+      )}
+      </div>
     </Field>
   );
 }
@@ -238,7 +258,7 @@ function Calendar({
                       aria-disabled={outside(date) || undefined}
                       data-chosen={isChosen ? "" : undefined}
                       onClick={() => outside(date) || onChoose(date)}
-                      className="cr-focus grid size-9 cursor-pointer place-items-center rounded-cr tabular-nums focus-visible:relative hover:bg-cr-subtle aria-[current=date]:font-bold aria-[current=date]:underline aria-[current=date]:underline-offset-4 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 data-chosen:bg-cr-primary data-chosen:text-cr-on-primary pointer-coarse:size-10 forced-colors:data-chosen:bg-[Highlight] forced-colors:data-chosen:text-[HighlightText]"
+                      className="cr-focus grid size-9 cursor-pointer place-items-center rounded-cr tabular-nums focus-visible:relative hover:bg-cr-subtle aria-[current=date]:font-bold aria-[current=date]:underline aria-[current=date]:underline-offset-4 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 data-chosen:bg-cr-primary data-chosen:text-cr-on-primary pointer-coarse:size-10 forced-colors:data-chosen:forced-color-adjust-none forced-colors:data-chosen:bg-[Highlight] forced-colors:data-chosen:text-[HighlightText]"
                     >
                       {date.getDate()}
                     </button>

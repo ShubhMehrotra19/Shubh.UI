@@ -115,7 +115,7 @@ export function DataTable<Row>({
     <div className={cn("flex w-full min-w-0 flex-col gap-3 text-sm text-cr-ink", className)}>
       {searchable && (
         <div className="relative w-full max-w-xs">
-          <Icon name="search" className="pointer-events-none absolute inset-y-0 left-3 my-auto text-cr-muted" />
+          <Icon name="search" className="pointer-events-none absolute inset-y-0 start-3 my-auto text-cr-muted" />
           <input
             type="search"
             aria-label={`Search ${label}`}
@@ -125,17 +125,17 @@ export function DataTable<Row>({
               setQuery(event.target.value);
               setPage(0);
             }}
-            className={cn(control, "h-10 pl-9 pointer-coarse:h-11")}
+            className={cn(control, "h-10 ps-9 pointer-coarse:h-11")}
           />
         </div>
       )}
       {loading && <p role="status" className="sr-only">Loading {label}</p>}
       <ScrollArea fit label={label} className="border-y border-cr-line">
-        <table aria-label={label} aria-busy={loading || undefined} className="w-full border-collapse text-left">
+        <table aria-label={label} aria-busy={loading || undefined} className="w-full border-collapse text-start">
           <thead>
             <tr className="border-b border-cr-line">
               {canSelect && (
-                <th scope="col" className="w-0 py-2 pr-1 pl-3">
+                <th scope="col" className="w-0 py-2 ps-3 pe-1">
                   <Checkbox
                     hideLabel
                     label="Select all on this page"
@@ -153,7 +153,7 @@ export function DataTable<Row>({
                     key={key}
                     scope="col"
                     aria-sort={active ? (active.down ? "descending" : "ascending") : undefined}
-                    className={cn("px-1 py-1 font-semibold whitespace-nowrap", align === "end" && "text-right")}
+                    className={cn("px-1 py-1 text-start font-semibold whitespace-nowrap", align === "end" && "text-end")}
                   >
                     {sortable ? (
                       <button
@@ -196,7 +196,7 @@ export function DataTable<Row>({
               return (
                 <tr key={id} className={cn("border-b border-cr-line last:border-0", chosen.has(id) ? "bg-cr-soft/50" : "hover:bg-cr-subtle/60")}>
                   {canSelect && (
-                    <td className="py-2 pr-1 pl-3">
+                    <td className="py-2 ps-3 pe-1">
                       <Checkbox
                         hideLabel
                         label={`Select ${columns[0]?.value(row) ?? id}`}
@@ -206,7 +206,7 @@ export function DataTable<Row>({
                     </td>
                   )}
                   {columns.map((column) => (
-                    <td key={column.key} className={cn("max-w-80 px-3 py-2.5 wrap-anywhere", column.align === "end" && "text-right tabular-nums")}>
+                    <td key={column.key} className={cn("max-w-80 px-3 py-2.5 wrap-break-word", column.align === "end" && "text-end tabular-nums")}>
                       {column.cell ? column.cell(row) : column.value(row)}
                     </td>
                   ))}

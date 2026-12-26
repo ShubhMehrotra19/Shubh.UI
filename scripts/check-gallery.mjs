@@ -170,10 +170,42 @@ async function behavior() {
   await context.close();
 }
 
+/** Windows high-contrast themes replace every color, so highlighted text can vanish. */
+async function highContrast() {
+  const name = "high contrast";
+  const { context, page } = await visit(1280, 800, "light", "/components", name, { forcedColors: "active" });
+  const readable = async (target, what) => {
+    const image = (await target.screenshot()).toString("base64");
+    const colors = await page.evaluate(async (data) => {
+      const picture = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+      const canvas = new OffscreenCanvas(picture.width, picture.height).getContext("2d");
+      canvas.drawImage(picture, 0, 0);
+      // The middle only, so a border doesn't count as text.
+      const pixels = canvas.getImageData(8, 8, picture.width - 16, picture.height - 16).data;
+      const counts = {};
+      for (let i = 0; i < pixels.length; i += 4) counts[`${pixels[i]},${pixels[i + 1]},${pixels[i + 2]}`] = (counts[`${pixels[i]},${pixels[i + 1]},${pixels[i + 2]}`] ?? 0) + 1;
+      return Object.keys(counts).length;
+    }, image);
+    if (colors < 4) problems.push(`${name}: ${what} can't be read`);
+  };
+  await page.locator('[data-sample="combobox"]').getByRole("combobox").fill("ja");
+  await page.waitForTimeout(300);
+  await readable(page.getByRole("option", { name: "Japan" }), "the highlighted choice");
+  await page.keyboard.press("Escape");
+  await page.locator('[data-sample="date-picker"]').getByRole("button").click();
+  await page.locator('[aria-current="date"]').click();
+  await page.locator('[data-sample="date-picker"]').getByRole("button").click();
+  await page.waitForTimeout(300);
+  await readable(page.locator("[data-chosen]"), "the chosen day");
+  await context.close();
+}
+
 async function longWords() {
   const name = "long words";
   const { context, page } = await visit(360, 740, "light", "/edge-cases", name);
   await sideways(page, name);
+  const cell = await page.getByRole("cell", { name: "Northampton", exact: true }).boundingBox();
+  if (cell.height > 45) problems.push(`${name}: a table splits an ordinary word (${cell.height}px tall)`);
   await page.locator('[data-case="long words"]').screenshot({ path: `${shots}/long-words.png` });
   for (const [role, label, result] of [["button", "Long menu", "menu"], ["button", "Long popover", "dialog"], ["combobox", "Long choice", "listbox"]]) {
     await page.getByRole(role, { name: label }).click();
@@ -204,6 +236,7 @@ try {
     ...[[360, 740], [1440, 900]].flatMap(([w, h]) => ["light", "dark"].map((mode) => settle(`gallery ${w} ${mode}`, gallery(w, h, mode)))),
     settle("behavior", behavior()),
     settle("long words", longWords()),
+    settle("high contrast", highContrast()),
   ]);
 } catch (error) {
   problems.push(error.message);

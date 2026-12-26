@@ -5,6 +5,7 @@ import { RadioGroup as Base } from "@base-ui/react/radio-group";
 import { cn } from "@/registry/lib/cn";
 import { Field, useField, type FieldProps } from "@/registry/lib/field";
 import type { Option } from "@/registry/lib/popup";
+import { useFormReset } from "@/registry/lib/use-form-reset";
 
 export type RadioGroupProps = FieldProps & {
   options: Option[];
@@ -20,11 +21,13 @@ export type RadioGroupProps = FieldProps & {
 
 export function RadioGroup({ label, hint, error, options, onValueChange, id, className, ...props }: RadioGroupProps) {
   const field = useField({ id, hint, error });
+  const reset = useFormReset(field.id);
   return (
     <Field group id={field.id} label={label} hint={hint} error={error}>
       <Base
         {...props}
         {...field.control}
+        key={reset}
         id={field.id}
         aria-labelledby={field.labelId}
         onValueChange={(value) => onValueChange?.(value as string)}
@@ -45,7 +48,7 @@ export function RadioGroup({ label, hint, error, options, onValueChange, id, cla
                 </Radio.Root>
                 {item.label}
               </label>
-              {hintId && <p id={hintId} className="pl-8 text-sm wrap-anywhere text-cr-muted">{item.hint}</p>}
+              {hintId && <p id={hintId} className="ps-8 text-sm wrap-anywhere text-cr-muted">{item.hint}</p>}
             </div>
           );
         })}

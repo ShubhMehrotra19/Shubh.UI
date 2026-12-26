@@ -5,6 +5,8 @@ import { cn } from "@/registry/lib/cn";
 import { control, Field, useField, type FieldProps } from "@/registry/lib/field";
 import { Icon } from "@/registry/lib/icons";
 import { option, popup, type Container, type Option } from "@/registry/lib/popup";
+import { useFormReset } from "@/registry/lib/use-form-reset";
+import { useOwnValue } from "@/registry/lib/use-own-value";
 
 export type SelectProps = FieldProps & {
   options: Option[];
@@ -36,14 +38,22 @@ export function Select({
   ...props
 }: SelectProps) {
   const field = useField({ id, hint, error });
+  const [current, setOwn] = useOwnValue(value, defaultValue ?? null);
+  const reset = useFormReset(field.id, () => setOwn(defaultValue ?? null));
+  // Never sends a value it can't show. One whose option arrives later is kept.
+  const chosen = options.find((item) => item.value === current);
   return (
     <Field id={field.id} label={label} hint={hint} error={error}>
       <Base.Root<string>
         {...props}
+        key={reset}
         items={options}
-        value={value}
-        defaultValue={defaultValue}
-        onValueChange={(next) => next !== null && onValueChange?.(next)}
+        value={chosen?.value ?? null}
+        onValueChange={(next) => {
+          if (next === null) return;
+          setOwn(next);
+          onValueChange?.(next);
+        }}
       >
         <Base.Trigger
           {...field.control}
@@ -55,11 +65,7 @@ export function Select({
           )}
         >
           <Base.Value className="min-w-0 truncate">
-            {(chosen: string | null) =>
-              options.find((item) => item.value === chosen)?.label ?? (
-                <span className="text-cr-muted">{placeholder}</span>
-              )
-            }
+            {chosen?.label ?? <span className="text-cr-muted">{placeholder}</span>}
           </Base.Value>
           <Icon name="down" className="text-cr-muted" />
         </Base.Trigger>

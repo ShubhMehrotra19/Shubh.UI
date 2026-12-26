@@ -1,5 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
+import { asText, buildRegistry } from "@/scripts/build-registry.mjs";
+import type { Component } from "@/lib/registry";
 import type { Meta } from "@/registry/meta/types";
 
 const names = readdirSync("registry/ui").map((file) => file.replace(".tsx", ""));
@@ -22,5 +24,35 @@ describe.each(names)("%s", (name) => {
     const path = `registry/examples/${name}.tsx`;
     expect(existsSync(path)).toBe(true);
     expect(readFileSync(path, "utf8")).toContain(`@/registry/ui/${name}"`);
+  });
+});
+
+describe("registry.json", () => {
+  const components: Component[] = buildRegistry();
+  const find = (name: string) => components.find((component) => component.name === name)!;
+
+  test("is up to date: if this fails, run `npm run registry`", () => {
+    expect(readFileSync("registry.json", "utf8").replace(/\r\n/g, "\n")).toBe(asText(components));
+  });
+
+  test("lists a prop's choices, fallback and meaning", () => {
+    const variant = find("button").parts[0].props.find((prop) => prop.name === "variant")!;
+    expect(variant.type).toBe('"primary" | "gold" | "secondary" | "ghost" | "danger"');
+    expect(variant.fallback).toBe('"primary"');
+    expect(variant.about).toContain("one primary button");
+    expect(find("button").parts[0].native).toBe(true);
+  });
+
+  test("lists what comes from Base UI too", () => {
+    expect(find("checkbox").parts[0].props.map((prop) => prop.name)).toEqual(expect.arrayContaining(["label", "checked", "onCheckedChange"]));
+    expect(find("dialog").parts.map((part) => part.name)).toEqual(expect.arrayContaining(["Dialog", "DialogTrigger", "DialogContent"]));
+  });
+
+  test("brings every file a component needs, with the user's own paths", () => {
+    const table = find("data-table");
+    expect(table.needs).toEqual(expect.arrayContaining(["checkbox", "skeleton"]));
+    expect(table.files[0].path).toBe("components/crescent/data-table.tsx");
+    expect(table.packages).toEqual(["@base-ui/react", "clsx", "tailwind-merge"]);
+    expect(asText(components)).not.toContain("@/registry");
   });
 });
