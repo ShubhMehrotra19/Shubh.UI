@@ -56,13 +56,13 @@
 
 /* The sun and moon in the theme toggle. The same in both modes. */
 :root {
-  --cr-day: oklch(1 0 0);
+  --cr-day: oklch(0.72 0.125 238);
   --cr-night: oklch(0.145 0 0);
   --cr-sun: oklch(0.87 0.17 92);
   --cr-sun-glow: oklch(0.94 0.12 100);
   --cr-sun-shade: oklch(0.78 0.165 75);
-  --cr-cloud: oklch(0.925 0.006 250);
-  --cr-cloud-shade: oklch(0.86 0.01 250);
+  --cr-cloud: oklch(0.99 0.003 238);
+  --cr-cloud-shade: oklch(0.89 0.04 238);
   --cr-star: oklch(0.98 0 0);
   --cr-moon: oklch(0.79 0 0);
   --cr-moon-glow: oklch(0.9 0 0);

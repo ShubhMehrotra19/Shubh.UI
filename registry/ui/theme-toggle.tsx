@@ -26,7 +26,7 @@ export type ThemeToggleProps = Omit<ComponentProps<"button">, "onChange" | "chil
 };
 
 /**
- * Switches between light and dark. A yellow sun on white by day, a gray moon
+ * Switches between light and dark. A yellow sun in a blue sky by day, a gray moon
  * and stars on black by night. The picture follows the page's `.dark` class, so
  * it is right from the first paint.
  */
