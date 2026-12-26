@@ -71,9 +71,22 @@ body {
   overflow-x: clip;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
+/* The moon in an empty sample. It comes up only if the wait is long enough to notice. */
+@utility site-waiting {
+  color: var(--site-quiet);
+  animation: site-waiting 0.9s ease-in-out 0.4s infinite alternate backwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 0.4;
+  }
+}
+
+@keyframes site-waiting {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.6;
   }
 }
 

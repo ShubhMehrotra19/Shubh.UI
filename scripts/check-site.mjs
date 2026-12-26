@@ -230,7 +230,7 @@ async function contact() {
 
 async function withoutScripts() {
   const { context, page } = await open("/components/button", { javaScriptEnabled: false, scheme: "light" });
-  check(await page.getByRole("heading", { name: "Props" }).isVisible() && await page.getByRole("link", { name: "Open the sample" }).isVisible(), "without scripts the page can't be used");
+  check(await page.getByRole("heading", { name: "Props" }).isVisible() && await page.frameLocator("iframe").getByRole("button", { name: "Save changes" }).isVisible() && await page.getByRole("link", { name: "Open the sample" }).isVisible(), "without scripts the page can't be used");
   await context.close();
 }
 

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
@@ -21,15 +21,21 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-/** Browsers that can will fetch a page when its link is hovered, so moving around feels instant. */
-const prefetch = JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] });
+/** Lets the browser start on black or ivory, instead of white, while the first page arrives. */
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f6f2e6" }, { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" }],
+};
+
+/** Browsers that can will prepare a page when its link is hovered, so moving around feels instant. */
+const ahead = JSON.stringify({ prerender: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] });
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={schibsted.variable} suppressHydrationWarning>
       <body className="flex min-h-svh flex-col bg-site-page font-sans text-body text-site-ink">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: prefetch }} />
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: ahead }} />
         <a href="#main" className="sr-only focus:not-sr-only focus:site-button focus:absolute focus:z-10">Skip to the content</a>
         <Header />
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">{children}</main>

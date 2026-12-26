@@ -20,6 +20,7 @@ The frame around the components. It stays quiet so they bring the color. Its val
 
 - **Focus:** `site-focus`.
 - **Code:** `site-code`. Keywords are bold, comments are quiet, and there is no color.
+- **Loading:** nothing covers the page or plays before it. The first screen shows at once, and an empty sample shows the moon only after a noticeable wait.
 - **Actions:** `site-button` once per part of a page, `site-link` for the rest.
 
 ## The components

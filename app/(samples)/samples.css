@@ -9,3 +9,16 @@ html,
 body {
   overflow-x: clip;
 }
+
+/* Settles in, since inside the site it arrives a moment after the page. */
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    animation: sample-arrives 0.2s cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+@keyframes sample-arrives {
+  from {
+    opacity: 0;
+  }
+}

@@ -30,7 +30,7 @@ export function Preview({ name, title, room }: { name: string; title: string; ro
           {choice("Phone", phone, () => setPhone(true))}
         </div>
       </div>
-      <Frame src={`/sample/${name}`} title={`${title} sample`} room={room} mode={mode} className={phone ? "max-w-[24.375rem]" : undefined} />
+      <Frame eager src={`/sample/${name}`} title={`${title} sample`} room={room} mode={mode} className={phone ? "max-w-[24.5rem]" : undefined} />
     </section>
   );
 }

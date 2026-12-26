@@ -76,7 +76,7 @@ export function Browser({ items }: { items: Item[] }) {
       {wide && (
         <div className="sticky top-8 self-start pt-6">
           <p className="mb-2 text-small">{seen.title}</p>
-          <Frame key={seen.name} src={`/sample/${seen.name}`} title={`${seen.title} sample`} room={Math.max(seen.room, 460)} />
+          <Frame eager key={seen.name} src={`/sample/${seen.name}`} title={`${seen.title} sample`} room={Math.max(seen.room, 460)} />
         </div>
       )}
     </div>
