@@ -19,7 +19,9 @@ const REACH = 110;
 /** A row of icons that grow as the mouse comes near. */
 export function Dock({ "aria-label": name, items, className }: DockProps) {
   const row = useRef<HTMLUListElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
   useStop(row);
+  useStop(bar);
   function grow(pointer: number | null) {
     const parts = [...(row.current?.children ?? [])] as HTMLElement[];
     const extra = parts.map((part) => {
@@ -33,10 +35,16 @@ export function Dock({ "aria-label": name, items, className }: DockProps) {
       gsap.to(part, { x: before + extra[index] / 2 - all / 2, scale: 1 + extra[index] / SIZE, duration: 0.25, ease: "power2.out", overwrite: true });
       before += extra[index];
     });
+    // The bar is two overlapping halves, which move apart to make it longer.
+    gsap.to([...(bar.current?.children ?? [])], { x: (index) => (index ? all : -all) / 2, duration: 0.25, ease: "power2.out", overwrite: true });
   }
 
   return (
-    <nav aria-label={name} className={cn("w-fit max-w-full rounded-cr border border-cr-line bg-cr-surface p-1.5", className)}>
+    <nav aria-label={name} className={cn("relative isolate w-fit max-w-full p-1.75", className)}>
+      <span ref={bar} aria-hidden className="absolute inset-0 -z-1">
+        <span className="absolute inset-y-0 left-0 w-3/4 rounded-l-cr border border-r-0 border-cr-line bg-cr-surface" />
+        <span className="absolute inset-y-0 right-0 w-3/4 rounded-r-cr border border-l-0 border-cr-line bg-cr-surface" />
+      </span>
       <ul
         ref={row}
         onPointerMove={(event) => {

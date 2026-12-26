@@ -85,6 +85,7 @@ describe("with motion", () => {
     await wait(0.2);
     const middle = shown();
     expect(middle).toBeGreaterThan(0);
+    expect(middle % 1).toBe(0);
     rerender(<NumberTicker value={200} />);
     expect(shown()).toBeGreaterThanOrEqual(middle);
     expect(shown()).toBeLessThan(200);

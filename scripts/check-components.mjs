@@ -173,6 +173,68 @@ async function behavior() {
   await context.close();
 }
 
+/** Things only a real browser lays out and moves. */
+async function motion() {
+  const { context, page } = await visit(1280, 800, "light", "/all", "motion");
+  const check = (ok, text) => ok || problems.push(`motion: ${text}`);
+  const sample = (id) => page.locator(`[data-sample="${id}"]`);
+  const left = (target) => target.evaluate((node) => node.getBoundingClientRect().left);
+
+  const marquee = sample("marquee");
+  await marquee.scrollIntoViewIfNeeded();
+  await page.mouse.move(0, 0);
+  const first = marquee.getByText("Orion Nebula").first();
+  const start = await left(first);
+  await page.waitForTimeout(400);
+  check((await left(first)) !== start, "the marquee stands still");
+  const [end, edge] = await marquee.locator("section > div").first().evaluate((view) => [view.firstElementChild.getBoundingClientRect().right, view.getBoundingClientRect().right]);
+  check(end >= edge, "the marquee has a gap at its end");
+  await marquee.getByRole("button", { name: "Pause" }).click();
+  await page.mouse.move(0, 0);
+  await page.evaluate(() => document.activeElement.blur());
+  const held = await left(first);
+  await page.waitForTimeout(300);
+  check((await left(first)) === held, "the marquee's pause button doesn't hold it");
+
+  const icon = sample("dock").getByRole("button", { name: "Favorites" });
+  await icon.scrollIntoViewIfNeeded();
+  const width = (await icon.boundingBox()).width;
+  await icon.hover();
+  await page.mouse.move(...(await icon.boundingBox().then((box) => [box.x + box.width / 2 + 1, box.y + box.height / 2])));
+  await page.waitForTimeout(400);
+  check((await icon.boundingBox()).width > width * 1.3, "the dock doesn't grow under the mouse");
+  const [ends, icons] = await sample("dock").getByRole("navigation").evaluate((nav) => [nav.querySelectorAll("nav > span > span"), nav.querySelectorAll("li")].map((all) => {
+    const boxes = [...all].map((part) => part.getBoundingClientRect());
+    return [Math.min(...boxes.map((box) => box.left)), Math.max(...boxes.map((box) => box.right))];
+  }));
+  check(ends[0] < icons[0] && ends[1] > icons[1], `the dock's icons leave its bar (${ends} around ${icons})`);
+  await sample("dock").screenshot({ path: `${shots}/dock.png` });
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(400);
+  check(Math.abs((await icon.boundingBox()).width - width) < 1, "the dock doesn't settle again");
+
+  for (const [id, target] of [["tilt-card", '[style*="transform"]'], ["magnetic", '[style*="transform"]']]) {
+    await sample(id).scrollIntoViewIfNeeded();
+    const box = await sample(id).locator("> *").first().locator(id === "magnetic" ? "button, a" : "*").first().boundingBox();
+    await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.6);
+    await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.8, { steps: 3 });
+    await page.waitForTimeout(300);
+    check((await sample(id).locator(target).count()) > 0, `${id} doesn't follow the mouse`);
+  }
+
+  // Everything that arrives ends in its natural place.
+  for (const id of ["reveal", "text-reveal", "scramble-text", "line-draw", "number-ticker"]) {
+    await sample(id).scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+  }
+  await page.waitForTimeout(1800);
+  for (const id of ["reveal", "text-reveal", "scramble-text", "line-draw", "number-ticker"]) {
+    const hidden = await sample(id).evaluate((node) => [...node.querySelectorAll("*")].filter((part) => +getComputedStyle(part).opacity < 1).length);
+    check(hidden === 0, `${id} leaves ${hidden} parts faded`);
+  }
+  await context.close();
+}
+
 /** Windows high-contrast themes replace every color, so highlighted text can vanish. */
 async function highContrast() {
   const name = "high contrast";
@@ -313,6 +375,7 @@ try {
     ...[[360, 740], [1440, 900]].flatMap(([w, h]) => ["light", "dark"].map((mode) => settle(`gallery ${w} ${mode}`, gallery(w, h, mode)))),
     settle("behavior", behavior()),
     settle("long words", longWords()),
+    settle("motion", motion()),
     settle("high contrast", highContrast()),
     settle("edge cases", checkEdgeCases()),
   ]);

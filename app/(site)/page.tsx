@@ -3,6 +3,7 @@ import { Code } from "@/components/site/Code";
 import { CopyPage } from "@/components/site/CopyButton";
 import { Frame } from "@/components/site/Frame";
 import { BigToggle } from "@/components/site/ModeControl";
+import { Rise } from "@/components/site/Rise";
 import { describe } from "@/lib/describe";
 import { components, findComponent, groups, theme } from "@/lib/registry";
 import { site } from "@/lib/site";
@@ -40,9 +41,19 @@ export default function HomePage() {
         <Frame src="/scene" title="A booking screen made with Crescent" room={640} className="mt-8" />
       </section>
 
+      <section aria-labelledby="motion" className="pt-28 sm:pt-36">
+        <h2 id="motion" className="text-title">Some of them move</h2>
+        <p className="mt-3 max-w-[34rem] text-site-quiet">
+          {components.filter(({ group }) => group === "Motion").length} components are animated with GSAP.
+          Sort the moons and watch the rows trade places. If your device asks for less motion, they
+          stay still.
+        </p>
+        <Frame src="/scene/motion" title="A list of moons made with Crescent's animated components" room={480} className="mt-8" />
+      </section>
+
       <section aria-labelledby="blocks" className="pt-28 sm:pt-36">
         <h2 id="blocks" className="text-title">{components.length} components</h2>
-        <dl className="mt-10 flex flex-col gap-10">
+        <Rise className="mt-10 flex flex-col gap-10">
           {groups.map((group) => (
             <div key={group} className="grid gap-x-8 gap-y-2 md:grid-cols-[10rem_minmax(0,1fr)] md:items-baseline">
               <dt className="text-small text-site-quiet">{group}</dt>
@@ -55,7 +66,7 @@ export default function HomePage() {
               </dd>
             </div>
           ))}
-        </dl>
+        </Rise>
       </section>
 
       <section aria-labelledby="ai" className="grid gap-x-16 gap-y-10 pt-28 sm:pt-36 lg:grid-cols-[1fr_1.3fr]">

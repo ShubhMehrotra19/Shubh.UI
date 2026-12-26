@@ -21,13 +21,14 @@ export function NumberTicker({ value, from = 0, format, locale = "en-US", classN
   const shown = useRef<number | null>(null);
   const counting = useRef<gsap.core.Tween>(undefined);
   const write = (number: number) => new Intl.NumberFormat(locale, format).format(number);
-  const places = new Intl.NumberFormat(locale, format).resolvedOptions().maximumFractionDigits ?? 0;
+  /** Counts in steps as fine as the value itself, so whole numbers never flash decimals. */
+  const places = String(value).split(".")[1]?.length ?? 0;
 
   function count(start: number, end: number) {
     const now = { number: start };
     const show = () => {
       shown.current = now.number;
-      if (text.current) text.current.textContent = write(Number(now.number.toFixed(places)));
+      if (text.current) text.current.textContent = write(now.number === end ? end : Number(now.number.toFixed(Math.min(places, 20))));
     };
     counting.current?.kill();
     show();
