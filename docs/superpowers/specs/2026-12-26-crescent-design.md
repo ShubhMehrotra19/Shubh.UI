@@ -67,6 +67,8 @@ The components are also published in shadcn's registry format, so that route wor
 - **Type:** Schibsted Grotesk for the site, and a monospaced font with slashed zeros for code *(call)*. Installed components inherit the project's own font.
 - **Modes:** light, dark and system, set before first paint.
 - **Theming:** every color, the corner size and the fonts are CSS variables under Tailwind 4's `@theme`. Rebranding means changing those few values. Components never contain raw color values.
+- **Living beside other themes** *(call)*: Crescent's variables and classes carry a `cr-` prefix, and files go in `components/crescent/`. Existing themes and shadcn components stay untouched, and a Crescent component never imports someone else's button. The theming docs show how to point Crescent's colors at an existing brand.
+- **Dark mode for users** *(call)*: installed components follow a `.dark` class, as most projects do. The theme switch and its first-paint script belong to the site; the docs give the few lines to copy.
 
 ## Design rules (written to `DESIGN.md` and used by the skill)
 
@@ -106,6 +108,13 @@ Every component:
 
 `data-table` sorts, filters, selects and pages over rows held in the browser. `sign-in` and `prompt-box` hand values to callbacks and include no backend.
 
+How far the larger ones go *(call)*:
+
+- `date-picker` opens a calendar and picks one date. No ranges in the first release.
+- `message` shows whatever content it is given and has a streaming state. It includes no Markdown parser.
+- `code-block` has a filename, copy button and line numbers. It shows plain code, or highlighted code the caller passes in. The site highlights its code at build time.
+- User projects get only Base UI, the class-name helpers, an icon package, and `motion` where a component needs it.
+
 The 18 old components are replaced by these, not kept alongside.
 
 ### Borrowed code
@@ -132,7 +141,7 @@ One build script reads `registry/` and generates the props tables (from the Type
 
 ## The command
 
-- `init`: finds the framework (Next.js or Vite), source folder, import alias and package manager; adds the theme to the global CSS file, adds the class-name helper, installs the skill, and writes `crescent.json` with those choices. Without Tailwind 4 and React 19, it stops and says what to upgrade.
+- `init`: finds the framework (Next.js or Vite), source folder, import alias and package manager; adds the theme to the global CSS file, adds the class-name helper, installs the skill, and writes `crescent.json` with those choices. If React or Tailwind is too old, it stops and says what to upgrade. If Tailwind or the import alias is missing, as in a fresh Vite app, it offers to set them up, and `--yes` accepts *(call)*. If it can't edit a config file safely, it leaves the file alone and prints the lines to add.
 - `add <names...>`: copies the components and the ones they depend on, and installs needed npm packages. `add --all` adds everything.
 - `list`: shows the components and their purposes.
 - `skill`: installs or refreshes only the AI skill.
@@ -159,7 +168,7 @@ Named `crescent-ui`. `SKILL.md` is short: when to use it, how to add components,
 - **Docs:** getting started, theming, AI setup, design rules.
 - **404 and error pages**, page titles, descriptions and link preview images.
 - `/componentsPage`, `/componentsPage/[component]` and `/documentation` redirect to their new places.
-- Target: under 170 KB transferred before the visitor interacts, on every page. Heavier previews load when they come into view.
+- Hard limit, checked in CI *(call)*: under 170 KB compressed per page before the visitor interacts, counting fonts and images. Measure a bare page in step 1 to confirm it is reachable. Heavier previews load when they come into view.
 - The 32 MB video and unused images are removed.
 
 ## Email
