@@ -7,7 +7,7 @@
 
 React and Tailwind CSS components that become code in your own project. There are 67, from buttons and forms to data tables and animated text, in light and dark.
 
-[See them all](https://shubh-ui.vercel.app/components) · [Read the guide](https://shubh-ui.vercel.app/docs)
+[See them all](https://crescent.10xshubh.dev/components) · [Read the guide](https://crescent.10xshubh.dev/docs)
 
 ## Start
 
@@ -16,7 +16,7 @@ You need React 19, Tailwind CSS 4, and an `@/` import path, as new Next.js proje
 1. Add the theme, once.
 
    ```sh
-   npx shadcn@latest add https://shubh-ui.vercel.app/r/theme.json
+   npx shadcn@latest add https://crescent.10xshubh.dev/r/theme.json
    ```
 
 2. Import it in your main CSS file, after Tailwind. Delete any other colors set on `body` there.
@@ -35,7 +35,7 @@ You need React 19, Tailwind CSS 4, and an `@/` import path, as new Next.js proje
 4. Add components.
 
    ```sh
-   npx shadcn@latest add https://shubh-ui.vercel.app/r/button.json
+   npx shadcn@latest add https://crescent.10xshubh.dev/r/button.json
    ```
 
    ```tsx
@@ -51,10 +51,10 @@ The files land in `components/crescent` and are yours to change. The command is 
 Add the Crescent skill to your project. Then ask for a screen, and your assistant picks the components and fetches them itself.
 
 ```sh
-npx shadcn@latest add https://shubh-ui.vercel.app/r/skill.json
+npx shadcn@latest add https://crescent.10xshubh.dev/r/skill.json
 ```
 
-It goes in `.claude/skills`, for Claude Code and Cursor. Other tools can start from [llms.txt](https://shubh-ui.vercel.app/llms.txt), or you can press **Copy for AI** on a component's page. Neither includes source code, so they use little of your prompt.
+It goes in `.claude/skills`, for Claude Code and Cursor. Other tools can start from [llms.txt](https://crescent.10xshubh.dev/llms.txt), or you can press **Copy for AI** on a component's page. Neither includes source code, so they use little of your prompt.
 
 ## Work on Crescent
 
