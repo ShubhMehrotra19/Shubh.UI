@@ -1,0 +1,53 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, test } from "vitest";
+import { contrast } from "./contrast";
+
+const css = readFileSync("registry/theme/crescent.css", "utf8");
+
+/** The colors one mode defines, by name without the prefix. */
+function colors(selector: string) {
+  const start = css.indexOf(`${selector} {`);
+  expect(start, `${selector} block`).toBeGreaterThan(-1);
+  const block = css.slice(start, css.indexOf("}", start));
+  return Object.fromEntries(
+    [...block.matchAll(/--cr-([\w-]+):\s*(oklch\([^)/]+\));/g)].map((m) => [m[1], m[2]])
+  );
+}
+
+const pairs: [string, string, number][] = [
+  ["ink", "canvas", 4.5],
+  ["ink", "surface", 4.5],
+  ["ink", "subtle", 4.5],
+  ["muted", "canvas", 4.5],
+  ["muted", "surface", 4.5],
+  ["muted", "subtle", 4.5],
+  ["on-primary", "primary", 4.5],
+  ["on-primary", "primary-hover", 4.5],
+  ["on-moon", "moon", 4.5],
+  ["on-danger", "danger", 4.5],
+  ["danger", "surface", 4.5],
+  ["danger", "canvas", 4.5],
+  ["focus", "canvas", 3],
+  ["focus", "surface", 3],
+  ["control", "surface", 3],
+  // The switch knob on its track, on and off.
+  ["moon", "primary", 3],
+  ["surface", "control", 3],
+];
+
+test("contrast helper matches known values", () => {
+  expect(contrast("oklch(0 0 0)", "oklch(1 0 0)")).toBeCloseTo(21, 1);
+  // Pure sRGB red on white is 4.00.
+  expect(contrast("oklch(0.62796 0.25768 29.234)", "oklch(1 0 0)")).toBeCloseTo(4, 1);
+});
+
+describe.each([":root", ".dark"])("%s", (selector) => {
+  test.each(pairs)("%s on %s is at least %s to 1", (text, background, minimum) => {
+    const mode = colors(selector);
+    expect(contrast(mode[text], mode[background])).toBeGreaterThanOrEqual(minimum);
+  });
+});
+
+test("both modes define the same colors", () => {
+  expect(Object.keys(colors(".dark")).sort()).toEqual(Object.keys(colors(":root")).sort());
+});
