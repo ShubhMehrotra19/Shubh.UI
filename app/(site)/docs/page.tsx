@@ -1,14 +1,10 @@
-import type { Metadata } from "next";
 import { Code } from "@/components/site/Code";
 import { Command } from "@/components/site/Command";
 import { RULES } from "@/lib/describe";
+import { meta } from "@/lib/meta";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Guide",
-  description: "Set up Crescent, change its colors, add dark mode and use it with Claude Code or Cursor.",
-  alternates: { canonical: "/docs" },
-};
+export const metadata = meta("/docs", "Guide", "Set up Crescent, change its colors, add dark mode and use it with Claude Code or Cursor.");
 
 const parts = [
   { id: "start", title: "Start" },

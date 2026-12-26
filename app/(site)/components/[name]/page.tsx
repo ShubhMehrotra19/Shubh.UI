@@ -6,6 +6,7 @@ import { CopyPage } from "@/components/site/CopyButton";
 import { Files } from "@/components/site/Files";
 import { Preview } from "@/components/site/Preview";
 import { components, findComponent, groups, type Part } from "@/lib/registry";
+import { meta } from "@/lib/meta";
 import { roomFor } from "@/lib/room";
 import { site } from "@/lib/site";
 
@@ -16,7 +17,7 @@ export const generateStaticParams = () => components.map(({ name }) => ({ name }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { name, title, purpose } = findComponent((await params).name)!;
-  return { title, description: `${title} for React and Tailwind CSS. ${purpose}`, alternates: { canonical: `/components/${name}` } };
+  return meta(`/components/${name}`, title, `${title} for React and Tailwind CSS. ${purpose}`);
 }
 
 export default async function ComponentPage({ params }: Props) {

@@ -2,7 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import { clsx } from "clsx";
-import { Logo } from "@/components/brand/Logo";
+
+/** Roughly what most samples look like: a label, a field, a few lines and a button. */
+function Skeleton() {
+  return (
+    <div aria-hidden className="site-waiting absolute inset-x-5 top-10 mx-auto flex max-w-sm flex-col gap-4 *:bg-site-line noscript:hidden">
+      <span className="h-3 w-24" />
+      <span className="h-10" />
+      <span className="h-3 w-5/6" />
+      <span className="h-3 w-2/3" />
+      <span className="h-10 w-32" />
+    </div>
+  );
+}
 
 const modeOf = (page: Document) => page.documentElement.classList.contains("dark");
 
@@ -56,7 +68,7 @@ export function Frame({ src, title, room, mode, eager = false, className }: Fram
     <>
       <div className={clsx("relative border border-site-line bg-site-raised", className)}>
         {/* The sample covers this as soon as it can be drawn. */}
-        {!loaded && <Logo className="site-waiting absolute top-1/2 left-1/2 size-8 -translate-1/2 noscript:hidden" />}
+        {!loaded && <Skeleton />}
         <iframe
           ref={frame}
           src={near ? src : undefined}

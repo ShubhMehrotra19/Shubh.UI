@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name}: components that become your code`, template: `%s, ${site.name}` },
   description: site.description,
-  openGraph: { siteName: site.name, type: "website" },
+  openGraph: { siteName: site.name, type: "website", locale: "en_US", url: "/" },
   twitter: { card: "summary_large_image" },
 };
 

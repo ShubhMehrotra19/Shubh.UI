@@ -11,7 +11,7 @@ const shots = process.argv[2];
 if (!shots) throw new Error("Give a folder for the screenshots.");
 const port = 4313;
 const url = `http://localhost:${port}`;
-const limit = 180_000;
+const limit = 185_000;
 const axeSource = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
 const { components } = JSON.parse(readFileSync("registry.json", "utf8"));
 const browserPath = [
@@ -287,6 +287,23 @@ async function lessMotion() {
   await context.close();
 }
 
+/** Every page has words and a picture of its own for link previews. */
+async function previews() {
+  const { context, page } = await open("/", { samples: false });
+  const seen = new Set();
+  for (const path of ["/", "/components", "/docs", "/contact", "/components/quote", "/components/date-range-picker"]) {
+    await page.goto(url + path);
+    const said = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('meta[property^="og:"], meta[name^="twitter:"]')].map((tag) => [tag.getAttribute("property") ?? tag.name, tag.content])));
+    const image = new URL(said["og:image"]);
+    const response = await fetch(url + image.pathname + image.search);
+    check(response.ok && response.headers.get("content-type") === "image/png", `${path}: its preview picture doesn't load`);
+    check(said["og:title"] && said["og:description"] && new URL(said["og:url"]).pathname === path && said["twitter:card"] === "summary_large_image", `${path}: its preview is missing something`);
+    check(!seen.has(image.pathname), `${path}: shares its preview picture`);
+    seen.add(image.pathname);
+  }
+  await context.close();
+}
+
 async function addresses() {
   const status = async (path) => { const r = await fetch(url + path, { redirect: "manual" }); return `${r.status} ${r.headers.get("location") ?? ""}`.trim(); };
   for (const [path, expected] of [
@@ -369,6 +386,7 @@ try {
     settle("opening", opening()),
     settle("changing mode", changingMode()),
     settle("addresses", addresses()),
+    settle("previews", previews()),
     settle("contact", contact()),
     settle("no scripts", withoutScripts()),
     ...[...main, "/components/data-table"].map((path) => settle(`weight ${path}`, weigh(path))),

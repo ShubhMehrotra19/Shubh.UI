@@ -1,5 +1,5 @@
 {
- "theme": "/*\n * Crescent's theme. Change these values to match a brand: every component reads\n * its colors, corners and shadow from here and nowhere else.\n */\n.light,\n:root {\n  color-scheme: light;\n  --cr-canvas: oklch(1 0 0);\n  --cr-surface: oklch(1 0 0);\n  --cr-subtle: oklch(0.957 0.006 293);\n  --cr-line: oklch(0.9 0.01 293);\n  --cr-control: oklch(0.58 0.02 293);\n  --cr-ink: oklch(0.19 0.02 293);\n  --cr-muted: oklch(0.47 0.02 293);\n  --cr-primary: oklch(0.43 0.205 293);\n  --cr-primary-hover: oklch(0.36 0.18 293);\n  --cr-on-primary: oklch(1 0 0);\n  --cr-soft: oklch(0.905 0.05 300);\n  --cr-soft-hover: oklch(0.865 0.075 300);\n  --cr-on-soft: oklch(0.36 0.18 293);\n  --cr-gold: oklch(0.82 0.145 85);\n  --cr-gold-hover: oklch(0.76 0.145 82);\n  --cr-on-gold: oklch(0.2 0.04 85);\n  --cr-danger: oklch(0.5 0.185 27);\n  --cr-on-danger: oklch(1 0 0);\n  --cr-focus: oklch(0.5 0.22 293);\n  --cr-veil: oklch(0.17 0.012 300 / 0.5);\n  --cr-shadow: oklch(0.25 0.06 295 / 0.22);\n  --cr-radius: 0.375rem;\n}\n\n.dark {\n  color-scheme: dark;\n  --cr-canvas: oklch(0.185 0.008 293);\n  --cr-surface: oklch(0.225 0.01 293);\n  --cr-subtle: oklch(0.28 0.012 293);\n  --cr-line: oklch(0.35 0.014 293);\n  --cr-control: oklch(0.6 0.015 293);\n  --cr-ink: oklch(0.98 0.003 293);\n  --cr-muted: oklch(0.75 0.012 293);\n  --cr-primary: oklch(0.5 0.24 293);\n  --cr-primary-hover: oklch(0.56 0.22 293);\n  --cr-on-primary: oklch(1 0 0);\n  --cr-soft: oklch(0.3 0.1 293);\n  --cr-soft-hover: oklch(0.36 0.125 293);\n  --cr-on-soft: oklch(0.9 0.055 300);\n  --cr-gold: oklch(0.82 0.145 85);\n  --cr-gold-hover: oklch(0.88 0.13 88);\n  --cr-on-gold: oklch(0.2 0.04 85);\n  --cr-danger: oklch(0.74 0.15 25);\n  --cr-on-danger: oklch(0.2 0.05 25);\n  --cr-focus: oklch(0.82 0.145 85);\n  --cr-veil: oklch(0 0 0 / 0.7);\n  --cr-shadow: oklch(0 0 0 / 0.7);\n}\n\n/* The sun and moon in the theme toggle. The same in both modes. */\n:root {\n  --cr-day: oklch(0.72 0.125 238);\n  --cr-night: oklch(0.145 0 0);\n  --cr-sun: oklch(0.87 0.17 92);\n  --cr-sun-glow: oklch(0.94 0.12 100);\n  --cr-sun-shade: oklch(0.78 0.165 75);\n  --cr-cloud: oklch(0.99 0.003 238);\n  --cr-cloud-shade: oklch(0.89 0.04 238);\n  --cr-star: oklch(0.98 0 0);\n  --cr-moon: oklch(0.79 0 0);\n  --cr-moon-glow: oklch(0.9 0 0);\n  --cr-moon-shade: oklch(0.69 0 0);\n  --cr-moon-dark: oklch(0.23 0 0);\n  --cr-crater: oklch(0.53 0 0);\n  --cr-crater-floor: oklch(0.63 0 0);\n}\n\n@theme inline {\n  --color-cr-canvas: var(--cr-canvas);\n  --color-cr-surface: var(--cr-surface);\n  --color-cr-subtle: var(--cr-subtle);\n  --color-cr-line: var(--cr-line);\n  --color-cr-control: var(--cr-control);\n  --color-cr-ink: var(--cr-ink);\n  --color-cr-muted: var(--cr-muted);\n  --color-cr-primary: var(--cr-primary);\n  --color-cr-primary-hover: var(--cr-primary-hover);\n  --color-cr-on-primary: var(--cr-on-primary);\n  --color-cr-soft: var(--cr-soft);\n  --color-cr-soft-hover: var(--cr-soft-hover);\n  --color-cr-on-soft: var(--cr-on-soft);\n  --color-cr-gold: var(--cr-gold);\n  --color-cr-gold-hover: var(--cr-gold-hover);\n  --color-cr-on-gold: var(--cr-on-gold);\n  --color-cr-day: var(--cr-day);\n  --color-cr-night: var(--cr-night);\n  --color-cr-sun: var(--cr-sun);\n  --color-cr-sun-glow: var(--cr-sun-glow);\n  --color-cr-sun-shade: var(--cr-sun-shade);\n  --color-cr-cloud: var(--cr-cloud);\n  --color-cr-cloud-shade: var(--cr-cloud-shade);\n  --color-cr-star: var(--cr-star);\n  --color-cr-moon: var(--cr-moon);\n  --color-cr-moon-glow: var(--cr-moon-glow);\n  --color-cr-moon-shade: var(--cr-moon-shade);\n  --color-cr-moon-dark: var(--cr-moon-dark);\n  --color-cr-crater: var(--cr-crater);\n  --color-cr-crater-floor: var(--cr-crater-floor);\n  --color-cr-danger: var(--cr-danger);\n  --color-cr-on-danger: var(--cr-on-danger);\n  --color-cr-focus: var(--cr-focus);\n  --color-cr-veil: var(--cr-veil);\n  --radius-cr: var(--cr-radius);\n  /* Only for things that float: menus, dialogs, toasts. */\n  --shadow-cr-float: 0 1.5rem 3rem -1rem var(--cr-shadow), 0 0.25rem 0.75rem -0.25rem var(--cr-shadow);\n}\n\n/* The focus ring. Every control uses it; never take it away. */\n@utility cr-focus {\n  &:focus-visible {\n    outline: 2px solid var(--cr-focus);\n    outline-offset: 2px;\n  }\n}\n",
+ "theme": "/*\n * Crescent's theme. Change these values to match a brand: every component reads\n * its colors, corners and shadow from here and nowhere else. There are three hues,\n * purple 293, gold 85 and red 27, and every shade of one keeps its number.\n */\n.light,\n:root {\n  color-scheme: light;\n  --cr-canvas: oklch(1 0 0);\n  --cr-surface: oklch(1 0 0);\n  --cr-subtle: oklch(0.957 0.006 293);\n  --cr-line: oklch(0.9 0.01 293);\n  --cr-control: oklch(0.58 0.02 293);\n  --cr-ink: oklch(0.19 0.02 293);\n  --cr-muted: oklch(0.47 0.02 293);\n  --cr-primary: oklch(0.43 0.205 293);\n  --cr-primary-hover: oklch(0.36 0.18 293);\n  --cr-on-primary: oklch(1 0 0);\n  --cr-soft: oklch(0.905 0.05 293);\n  --cr-soft-hover: oklch(0.865 0.075 293);\n  --cr-on-soft: oklch(0.36 0.18 293);\n  --cr-gold: oklch(0.82 0.145 85);\n  --cr-gold-hover: oklch(0.76 0.145 85);\n  --cr-on-gold: oklch(0.2 0.04 85);\n  --cr-danger: oklch(0.5 0.185 27);\n  --cr-on-danger: oklch(1 0 0);\n  --cr-focus: oklch(0.5 0.22 293);\n  --cr-veil: oklch(0.17 0.012 293 / 0.5);\n  --cr-shadow: oklch(0.25 0.06 293 / 0.22);\n  --cr-radius: 0.375rem;\n}\n\n.dark {\n  color-scheme: dark;\n  --cr-canvas: oklch(0.185 0.008 293);\n  --cr-surface: oklch(0.225 0.01 293);\n  --cr-subtle: oklch(0.28 0.012 293);\n  --cr-line: oklch(0.35 0.014 293);\n  --cr-control: oklch(0.6 0.015 293);\n  --cr-ink: oklch(0.98 0.003 293);\n  --cr-muted: oklch(0.75 0.012 293);\n  --cr-primary: oklch(0.5 0.24 293);\n  --cr-primary-hover: oklch(0.56 0.22 293);\n  --cr-on-primary: oklch(1 0 0);\n  --cr-soft: oklch(0.3 0.1 293);\n  --cr-soft-hover: oklch(0.36 0.125 293);\n  --cr-on-soft: oklch(0.9 0.055 293);\n  --cr-gold: oklch(0.82 0.145 85);\n  --cr-gold-hover: oklch(0.88 0.13 85);\n  --cr-on-gold: oklch(0.2 0.04 85);\n  --cr-danger: oklch(0.74 0.15 27);\n  --cr-on-danger: oklch(0.2 0.05 27);\n  --cr-focus: oklch(0.82 0.145 85);\n  --cr-veil: oklch(0.08 0.02 293 / 0.7);\n  --cr-shadow: oklch(0.08 0.03 293 / 0.7);\n}\n\n/* The sun and moon in the theme toggle. The same in both modes. */\n:root {\n  --cr-day: oklch(0.72 0.125 238);\n  --cr-night: oklch(0.145 0 0);\n  --cr-sun: oklch(0.87 0.17 92);\n  --cr-sun-glow: oklch(0.94 0.12 100);\n  --cr-sun-shade: oklch(0.78 0.165 75);\n  --cr-cloud: oklch(0.99 0.003 238);\n  --cr-cloud-shade: oklch(0.89 0.04 238);\n  --cr-star: oklch(0.98 0 0);\n  --cr-moon: oklch(0.79 0 0);\n  --cr-moon-glow: oklch(0.9 0 0);\n  --cr-moon-shade: oklch(0.69 0 0);\n  --cr-moon-dark: oklch(0.23 0 0);\n  --cr-crater: oklch(0.53 0 0);\n  --cr-crater-floor: oklch(0.63 0 0);\n}\n\n@theme inline {\n  --color-cr-canvas: var(--cr-canvas);\n  --color-cr-surface: var(--cr-surface);\n  --color-cr-subtle: var(--cr-subtle);\n  --color-cr-line: var(--cr-line);\n  --color-cr-control: var(--cr-control);\n  --color-cr-ink: var(--cr-ink);\n  --color-cr-muted: var(--cr-muted);\n  --color-cr-primary: var(--cr-primary);\n  --color-cr-primary-hover: var(--cr-primary-hover);\n  --color-cr-on-primary: var(--cr-on-primary);\n  --color-cr-soft: var(--cr-soft);\n  --color-cr-soft-hover: var(--cr-soft-hover);\n  --color-cr-on-soft: var(--cr-on-soft);\n  --color-cr-gold: var(--cr-gold);\n  --color-cr-gold-hover: var(--cr-gold-hover);\n  --color-cr-on-gold: var(--cr-on-gold);\n  --color-cr-day: var(--cr-day);\n  --color-cr-night: var(--cr-night);\n  --color-cr-sun: var(--cr-sun);\n  --color-cr-sun-glow: var(--cr-sun-glow);\n  --color-cr-sun-shade: var(--cr-sun-shade);\n  --color-cr-cloud: var(--cr-cloud);\n  --color-cr-cloud-shade: var(--cr-cloud-shade);\n  --color-cr-star: var(--cr-star);\n  --color-cr-moon: var(--cr-moon);\n  --color-cr-moon-glow: var(--cr-moon-glow);\n  --color-cr-moon-shade: var(--cr-moon-shade);\n  --color-cr-moon-dark: var(--cr-moon-dark);\n  --color-cr-crater: var(--cr-crater);\n  --color-cr-crater-floor: var(--cr-crater-floor);\n  --color-cr-danger: var(--cr-danger);\n  --color-cr-on-danger: var(--cr-on-danger);\n  --color-cr-focus: var(--cr-focus);\n  --color-cr-veil: var(--cr-veil);\n  --radius-cr: var(--cr-radius);\n  /* Only for things that float: menus, dialogs, toasts. */\n  --shadow-cr-float: 0 1.5rem 3rem -1rem var(--cr-shadow), 0 0.25rem 0.75rem -0.25rem var(--cr-shadow);\n}\n\n/* The focus ring. Every control uses it; never take it away. */\n@utility cr-focus {\n  &:focus-visible {\n    outline: 2px solid var(--cr-focus);\n    outline-offset: 2px;\n  }\n}\n\n/* Fades both ends of a row, on a curve: a straight fade shows a line where it starts. */\n@utility cr-fade-ends {\n  mask-image: linear-gradient(\n    to right,\n    transparent,\n    rgb(0 0 0 / 0.1) 0.75rem,\n    rgb(0 0 0 / 0.35) 1.5rem,\n    rgb(0 0 0 / 0.75) 2.5rem,\n    black 4rem,\n    black calc(100% - 4rem),\n    rgb(0 0 0 / 0.75) calc(100% - 2.5rem),\n    rgb(0 0 0 / 0.35) calc(100% - 1.5rem),\n    rgb(0 0 0 / 0.1) calc(100% - 0.75rem),\n    transparent\n  );\n}\n",
  "components": [
   {
    "name": "button",
@@ -5742,7 +5742,7 @@
    "files": [
     {
      "path": "components/crescent/code-block.tsx",
-     "code": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { cn } from \"@/components/crescent/lib/cn\";\nimport { ScrollArea } from \"@/components/crescent/lib/scroll-area\";\nimport { CopyButton } from \"@/components/crescent/copy-button\";\n\nexport type CodeBlockProps = {\n  code: string;\n  /** A file name, or what the code does. */\n  title: string;\n  lineNumbers?: boolean;\n  /** The same code with colors, made by a highlighter of your choice. */\n  children?: ReactNode;\n  className?: string;\n};\n\n/** Code to read and copy. */\nexport function CodeBlock({ code, title, lineNumbers = false, children, className }: CodeBlockProps) {\n  const text = code.replace(/\\n+$/, \"\");\n  return (\n    <figure className={cn(\"w-full min-w-0 overflow-hidden rounded-cr border border-cr-line bg-cr-surface text-cr-ink\", className)}>\n      <figcaption className=\"flex items-center justify-between gap-4 border-b border-cr-line py-1.5 ps-4 pe-1.5 text-sm\">\n        <span className=\"min-w-0 truncate font-medium\">{title}</span>\n        <CopyButton text={text} variant=\"ghost\" />\n      </figcaption>\n      <ScrollArea fit label={title} className=\"max-h-112\">\n        <div className=\"flex p-4 font-mono text-[0.8125rem] leading-relaxed\">\n          {lineNumbers && (\n            <pre aria-hidden className=\"pe-4 text-end text-cr-muted select-none\">{text.split(\"\\n\").map((_, index) => index + 1).join(\"\\n\")}</pre>\n          )}\n          <pre className=\"flex-1\"><code>{children ?? text}</code></pre>\n        </div>\n      </ScrollArea>\n    </figure>\n  );\n}\n"
+     "code": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { cn } from \"@/components/crescent/lib/cn\";\nimport { ScrollArea } from \"@/components/crescent/lib/scroll-area\";\nimport { CopyButton } from \"@/components/crescent/copy-button\";\n\nexport type CodeBlockProps = {\n  code: string;\n  /** A file name, or what the code does. */\n  title: string;\n  lineNumbers?: boolean;\n  /** The same code with colors, made by a highlighter of your choice. */\n  children?: ReactNode;\n  className?: string;\n};\n\n/** Code to read and copy. */\nexport function CodeBlock({ code, title, lineNumbers = false, children, className }: CodeBlockProps) {\n  const text = code.replace(/\\n+$/, \"\");\n  return (\n    <figure className={cn(\"w-full min-w-0 overflow-hidden rounded-cr border border-cr-line bg-cr-surface text-cr-ink\", className)}>\n      <figcaption className=\"flex items-center justify-between gap-4 border-b border-cr-line py-1.5 ps-4 pe-1.5 text-sm\">\n        <span className=\"min-w-0 truncate font-medium\">{title}</span>\n        <CopyButton text={text} variant=\"ghost\" />\n      </figcaption>\n      <ScrollArea fit label={title} className=\"max-h-112\">\n        <div className=\"flex p-4 font-mono text-[0.8125rem] leading-relaxed slashed-zero\">\n          {lineNumbers && (\n            <pre aria-hidden className=\"pe-4 text-end text-cr-muted select-none\">{text.split(\"\\n\").map((_, index) => index + 1).join(\"\\n\")}</pre>\n          )}\n          <pre className=\"flex-1\"><code>{children ?? text}</code></pre>\n        </div>\n      </ScrollArea>\n    </figure>\n  );\n}\n"
     },
     {
      "path": "components/crescent/lib/cn.ts",
@@ -6207,6 +6207,88 @@
     }
    ],
    "example": "\"use client\";\n\nimport { Progress } from \"@/components/crescent/progress\";\n\nexport default function ProgressExample() {\n  return (\n    <div className=\"flex max-w-sm flex-col gap-6\">\n      <Progress label=\"Uploading photos\" value={14} max={20} formatValue={(done, all) => `${done} of ${all}`} />\n      <Progress label=\"Getting ready\" value={null} />\n    </div>\n  );\n}\n"
+  },
+  {
+   "name": "quote",
+   "title": "Quote",
+   "group": "Display",
+   "purpose": "Shows someone's own words and who said them.",
+   "use": [
+    "Something a real person said, with their name."
+   ],
+   "avoid": [
+    "Words nobody said.",
+    "A note of your own: use alert."
+   ],
+   "related": [
+    "avatar",
+    "card",
+    "text-reveal"
+   ],
+   "keywords": [
+    "testimonial",
+    "blockquote",
+    "review",
+    "pull quote"
+   ],
+   "packages": [
+    "clsx",
+    "tailwind-merge"
+   ],
+   "needs": [],
+   "alongside": [
+    "avatar"
+   ],
+   "parts": [
+    {
+     "name": "Quote",
+     "about": "Someone's own words. The opening mark hangs outside, so the text keeps a straight edge.",
+     "props": [
+      {
+       "name": "by",
+       "type": "string",
+       "required": true,
+       "fallback": null,
+       "about": "Who said it."
+      },
+      {
+       "name": "about",
+       "type": "string",
+       "required": false,
+       "fallback": null,
+       "about": "What makes them worth hearing, such as a job or a book."
+      },
+      {
+       "name": "href",
+       "type": "string",
+       "required": false,
+       "fallback": null,
+       "about": "Where it can be read in full."
+      },
+      {
+       "name": "picture",
+       "type": "ReactNode",
+       "required": false,
+       "fallback": null,
+       "about": "Such as an `Avatar` with `decorative`."
+      }
+     ],
+     "native": false
+    }
+   ],
+   "functions": [],
+   "types": [],
+   "files": [
+    {
+     "path": "components/crescent/quote.tsx",
+     "code": "import type { ReactNode } from \"react\";\nimport { cn } from \"@/components/crescent/lib/cn\";\n\nexport type QuoteProps = {\n  /** The words alone. The quote marks are added. */\n  children: ReactNode;\n  /** Who said it. */\n  by: string;\n  /** What makes them worth hearing, such as a job or a book. */\n  about?: string;\n  /** Where it can be read in full. */\n  href?: string;\n  /** Such as an `Avatar` with `decorative`. */\n  picture?: ReactNode;\n  className?: string;\n};\n\n/** Someone's own words. The opening mark hangs outside, so the text keeps a straight edge. */\nexport function Quote({ children, by, about, href, picture, className }: QuoteProps) {\n  return (\n    <figure className={cn(\"w-full min-w-0 wrap-anywhere text-cr-ink\", className)}>\n      <blockquote cite={href} className=\"relative text-2xl leading-snug font-medium tracking-tight text-pretty before:absolute before:end-full before:content-['“'] after:content-['”']\">\n        {children}\n      </blockquote>\n      <figcaption className=\"mt-5 flex items-center gap-3 text-sm\">\n        {picture}\n        <span className=\"min-w-0\">\n          {href ? <a href={href} className=\"cr-focus rounded-cr font-semibold underline underline-offset-4\">{by}</a> : <span className=\"font-semibold\">{by}</span>}\n          {about && <span className=\"block text-cr-muted\">{about}</span>}\n        </span>\n      </figcaption>\n    </figure>\n  );\n}\n"
+    },
+    {
+     "path": "components/crescent/lib/cn.ts",
+     "code": "import { clsx, type ClassValue } from \"clsx\";\nimport { extendTailwindMerge } from \"tailwind-merge\";\n\nconst merge = extendTailwindMerge({\n  extend: { theme: { radius: [\"cr\"], shadow: [\"cr-float\"] } },\n});\n\n/** Joins class names. When two set the same property, the later one wins. */\nexport function cn(...inputs: ClassValue[]) {\n  return merge(clsx(inputs));\n}\n"
+    }
+   ],
+   "example": "import { Avatar } from \"@/components/crescent/avatar\";\nimport { Quote } from \"@/components/crescent/quote\";\n\nexport default function QuoteExample() {\n  return (\n    <Quote by=\"Sarah Williams\" about=\"From the poem The Old Astronomer\" picture={<Avatar name=\"Sarah Williams\" decorative />} className=\"max-w-md\">\n      I have loved the stars too fondly to be fearful of the night.\n    </Quote>\n  );\n}\n"
   },
   {
    "name": "skeleton",
@@ -7036,7 +7118,7 @@
    "files": [
     {
      "path": "components/crescent/marquee.tsx",
-     "code": "\"use client\";\n\nimport { useEffect, useRef, useState, type ReactNode } from \"react\";\nimport { cn } from \"@/components/crescent/lib/cn\";\nimport { gsap, PauseButton, useLoop } from \"@/components/crescent/lib/motion\";\n\nexport type MarqueeProps = {\n  \"aria-label\": string;\n  children: ReactNode;\n  /** Pixels a second. */\n  speed?: number;\n  /** Runs the other way. */\n  reverse?: boolean;\n  className?: string;\n};\n\n/** A row that runs past without end. It holds while pointed at, and has a pause button. */\nexport function Marquee({ \"aria-label\": name, children, speed = 40, reverse = false, className }: MarqueeProps) {\n  const window_ = useRef<HTMLDivElement>(null);\n  const row = useRef<HTMLDivElement>(null);\n  const [{ width, copies }, setSize] = useState({ width: 0, copies: 1 });\n\n  useEffect(() => {\n    const [view, first] = [window_.current, row.current?.firstElementChild];\n    if (!view || !first) return;\n    const size = new ResizeObserver(() => {\n      const next = Math.round(first.getBoundingClientRect().width);\n      // Enough copies to fill the space, and one more to run in.\n      if (next) setSize({ width: next, copies: Math.ceil(view.clientWidth / next) + 1 });\n    });\n    size.observe(view);\n    size.observe(first);\n    return () => size.disconnect();\n  }, []);\n\n  const { paused, toggle } = useLoop(window_, () => {\n    if (!width || !row.current) return;\n    const away = getComputedStyle(row.current).direction === \"rtl\" ? width : -width;\n    return gsap.fromTo(row.current, { x: reverse ? away : 0 }, { x: reverse ? 0 : away, duration: width / speed, ease: \"none\", repeat: -1 });\n  }, [width, speed, reverse]);\n\n  return (\n    <section aria-label={name} className={cn(\"flex w-full min-w-0 items-center gap-2\", className)}>\n      <div ref={window_} className=\"min-w-0 flex-1 overflow-x-clip motion-reduce:overflow-x-auto\">\n        <div ref={row} className=\"flex w-max\">\n          {Array.from({ length: copies }, (_, index) => (\n            <div key={index} aria-hidden={index > 0 || undefined} inert={index > 0} className={cn(\"flex shrink-0 items-center gap-8 pe-8\", index > 0 && \"motion-reduce:hidden\")}>{children}</div>\n          ))}\n        </div>\n      </div>\n      <PauseButton paused={paused} onClick={toggle} className=\"shrink-0\" />\n    </section>\n  );\n}\n"
+     "code": "\"use client\";\n\nimport { useEffect, useRef, useState, type ReactNode } from \"react\";\nimport { cn } from \"@/components/crescent/lib/cn\";\nimport { gsap, PauseButton, useLoop } from \"@/components/crescent/lib/motion\";\n\nexport type MarqueeProps = {\n  \"aria-label\": string;\n  children: ReactNode;\n  /** Pixels a second. */\n  speed?: number;\n  /** Runs the other way. */\n  reverse?: boolean;\n  className?: string;\n};\n\n/** A row that runs past without end. It holds while pointed at, and has a pause button. */\nexport function Marquee({ \"aria-label\": name, children, speed = 40, reverse = false, className }: MarqueeProps) {\n  const window_ = useRef<HTMLDivElement>(null);\n  const row = useRef<HTMLDivElement>(null);\n  const [{ width, copies }, setSize] = useState({ width: 0, copies: 1 });\n\n  useEffect(() => {\n    const [view, first] = [window_.current, row.current?.firstElementChild];\n    if (!view || !first) return;\n    const size = new ResizeObserver(() => {\n      const next = Math.round(first.getBoundingClientRect().width);\n      // Enough copies to fill the space, and one more to run in.\n      if (next) setSize({ width: next, copies: Math.ceil(view.clientWidth / next) + 1 });\n    });\n    size.observe(view);\n    size.observe(first);\n    return () => size.disconnect();\n  }, []);\n\n  const { paused, toggle } = useLoop(window_, () => {\n    if (!width || !row.current) return;\n    const away = getComputedStyle(row.current).direction === \"rtl\" ? width : -width;\n    return gsap.fromTo(row.current, { x: reverse ? away : 0 }, { x: reverse ? 0 : away, duration: width / speed, ease: \"none\", repeat: -1 });\n  }, [width, speed, reverse]);\n\n  return (\n    <section aria-label={name} className={cn(\"flex w-full min-w-0 items-center gap-2\", className)}>\n      <div ref={window_} className=\"min-w-0 flex-1 overflow-x-clip motion-safe:cr-fade-ends motion-reduce:overflow-x-auto\">\n        <div ref={row} className=\"flex w-max\">\n          {Array.from({ length: copies }, (_, index) => (\n            <div key={index} aria-hidden={index > 0 || undefined} inert={index > 0} className={cn(\"flex shrink-0 items-center gap-8 pe-8\", index > 0 && \"motion-reduce:hidden\")}>{children}</div>\n          ))}\n        </div>\n      </div>\n      <PauseButton paused={paused} onClick={toggle} className=\"shrink-0\" />\n    </section>\n  );\n}\n"
     },
     {
      "path": "components/crescent/lib/cn.ts",

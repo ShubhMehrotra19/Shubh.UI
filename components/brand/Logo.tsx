@@ -1,5 +1,5 @@
 /** A crescent turned to the side, so it is a moon and the letter c at once. */
-const shape = "M28.73 10.18A14 14 0 1 0 28.73 21.82A10 10 0 1 1 28.73 10.18Z";
+export const shape = "M28.73 10.18A14 14 0 1 0 28.73 21.82A10 10 0 1 1 28.73 10.18Z";
 
 /** The mark alone, in the text color. */
 export function Logo({ className = "size-8" }: { className?: string }) {

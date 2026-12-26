@@ -21,8 +21,10 @@ The frame around the components. It stays quiet so they bring the color. Its val
 - **Focus:** `site-focus`.
 - **Code:** `site-code`. Keywords are bold, comments are quiet, and there is no color.
 - **Opening:** once a visit, the home page opens like an eclipse: a crescent in a night sky, whose shadow grows into the page. CSS only. The page is open within 1.2 seconds, and a click, key or scroll ends it at once.
+- **Lines:** text starts at the left edge, after the 10rem side column, or at the middle. Don't add a fourth.
+- **Previews:** every page has its own `opengraph-image`, drawn by `lib/card.tsx`, and its words come from `lib/meta.ts`.
 - **Changing mode:** the new mode spreads in a circle from the top right corner, in 0.6 seconds.
-- **Loading:** apart from the opening, nothing covers a page or plays before it, and nothing ever waits for something to load. An empty sample shows the moon only after a noticeable wait.
+- **Loading:** apart from the opening, nothing covers a page or plays before it, and nothing ever waits for something to load. An empty sample shows a skeleton only after a noticeable wait.
 - **Motion:** besides the opening, one effect: the component list rising as you scroll to it (`Rise`). GSAP loads only when the list is close. Anything livelier belongs in a `Frame`.
 - **Actions:** `site-button` once per part of a page, `site-link` for the rest.
 
@@ -41,10 +43,14 @@ On the site, show components only through `Frame`, which gives them a page and s
 
 ## Both
 
+- Every shade of a color keeps its hue. Shadows are tinted, never plain gray.
+- A gradient eases in with several stops. Things that overlap fade as one group.
+- A highlight reaches past its text, so the text stays in line with what is around it.
+- Say how urgent something is in words. Quote marks hang outside the text, and zeros in code are slashed.
 - Never remove the focus ring.
 - Text passes WCAG AA in light and dark.
 - Smallest text is 12px, no weight below 400. Button labels stay on one line.
 - Nothing scrolls sideways, except inside a table or code block.
 - Animate only `transform`, `opacity` and `clip-path`, and respect reduced motion.
 - Full-height screens use `svh`.
-- Site pages stay under 180 KB, not counting the live sample, which loads when it comes into view. React and Next are 139 KB of that.
+- Site pages stay under 185 KB, not counting the live sample, which loads when it comes into view. React and Next are 139 KB of that.

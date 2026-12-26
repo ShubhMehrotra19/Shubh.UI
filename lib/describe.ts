@@ -4,7 +4,7 @@ export const RULES = [
   "One primary button per view. Gold is for the rare offer that should stand out.",
   "Every form control has a visible label. Say what is wrong and how to fix it in `error`.",
   "Use the `cr-` colors, never raw ones, so light and dark both work.",
-  "Never remove the focus ring. Never say something with color alone.",
+  "Never remove the focus ring. Say how urgent something is in words, never with color alone.",
   "Keep button labels on one line. Smallest text is 12px.",
   "Animate only transform, opacity and clip-path, and respect reduced motion.",
 ];
