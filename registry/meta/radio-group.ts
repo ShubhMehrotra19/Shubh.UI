@@ -8,6 +8,7 @@ const meta: Meta = {
   use: ["Two to five choices worth comparing side by side."],
   avoid: ["More than five: use select.", "Choosing several: use checkbox."],
   related: ["select", "checkbox"],
+  keywords: ["options", "single choice"],
 };
 
 export default meta;

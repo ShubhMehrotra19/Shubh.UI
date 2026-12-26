@@ -11,6 +11,7 @@ const meta: Meta = {
   ],
   avoid: ["A yes or no question: use dialog."],
   related: ["dialog", "popover"],
+  keywords: ["sheet", "side panel", "offcanvas", "bottom sheet"],
 };
 
 export default meta;

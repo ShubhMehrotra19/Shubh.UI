@@ -8,6 +8,7 @@ const meta: Meta = {
   use: ["Codes sent by email, text message or an authenticator app. Add `letters` if yours has them."],
   avoid: ["Passwords and anything people type from memory: use input."],
   related: ["input"],
+  keywords: ["one time code", "pin", "verification", "2fa"],
 };
 
 export default meta;

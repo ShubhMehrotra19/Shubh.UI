@@ -11,6 +11,7 @@ const meta: Meta = {
     "Rows a server sorts or pages: it only works on the rows it is given.",
   ],
   related: ["checkbox", "skeleton", "menu"],
+  keywords: ["grid", "sort", "rows", "spreadsheet", "list"],
 };
 
 export default meta;

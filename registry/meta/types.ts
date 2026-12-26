@@ -2,11 +2,13 @@
 export type Meta = {
   name: string;
   title: string;
-  group: "Actions" | "Forms" | "Overlays" | "Display";
+  group: "Actions" | "Forms" | "Overlays" | "Navigation" | "Display";
   /** One sentence. */
   purpose: string;
   use: string[];
   /** When something else fits better, and what that is. */
   avoid: string[];
   related: string[];
+  /** Other words people use for it, for search. */
+  keywords: string[];
 };

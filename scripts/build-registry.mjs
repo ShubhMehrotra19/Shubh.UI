@@ -9,7 +9,7 @@ import ts from "typescript";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path) => readFileSync(join(root, path), "utf8").replace(/\r\n/g, "\n");
-const groups = ["Actions", "Forms", "Overlays", "Display"];
+const groups = ["Actions", "Forms", "Overlays", "Navigation", "Display"];
 
 /** Base UI options that are rarely needed, or that Crescent sets itself. */
 const hidden = new Set(["render", "style", "className", "nativeButton", "actionsRef", "handle", "key", "ref", "children",
@@ -119,6 +119,40 @@ const tidy = (text) => text
   .replace(/\bReact\./g, "")
   .replace(/ReactElement<[^>]*(<[^>]*>)?[^>]*>/g, "ReactElement");
 
+/** Exported functions that aren't components, such as `toast()`. */
+function functionsOf(program, checker, name) {
+  const file = program.getSourceFile(join(root, `registry/ui/${name}.tsx`).replaceAll("\\", "/"));
+  return file.statements
+    .filter((node) => ts.isFunctionDeclaration(node) && /^[a-z]/.test(node.name?.text ?? "") && node.modifiers?.some((word) => word.kind === ts.SyntaxKind.ExportKeyword))
+    .map((node) => ({
+      name: node.name.text,
+      signature: `${node.name.text}(${node.parameters.map((parameter) => parameter.getText()).join(", ")})`,
+      about: firstParagraph(ts.displayPartsToString(checker.getSymbolAtLocation(node.name).getDocumentationComment(checker))),
+    }));
+}
+
+/** What the type names in props stand for, such as `Option`. */
+function typesOf(program, paths, text) {
+  const all = new Map();
+  for (const path of paths) {
+    for (const node of program.getSourceFile(join(root, path).replaceAll("\\", "/"))?.statements ?? []) {
+      const plain = ts.isTypeAliasDeclaration(node) && (ts.isTypeLiteralNode(node.type) || (ts.isUnionTypeNode(node.type) && node.type.types.every(ts.isLiteralTypeNode)));
+      if (plain) all.set(node.name.text, node);
+    }
+  }
+  const found = new Map();
+  (function look(words) {
+    for (const [name, node] of all) {
+      if (found.has(name) || !new RegExp(`\\b${name}\\b`).test(words)) continue;
+      const code = ts.createPrinter({ removeComments: true }).printNode(ts.EmitHint.Unspecified, node.type, node.getSourceFile()).replace(/\s*\n\s*/g, " ").replace(/; }$/, " }");
+      const generic = node.typeParameters?.map((parameter) => parameter.name.text).join(", ");
+      found.set(name, { name: generic ? `${name}<${generic}>` : name, code });
+      look(code);
+    }
+  })(text);
+  return [...found.values()];
+}
+
 export function buildRegistry() {
   const names = readdirSync(join(root, "registry/ui")).map((file) => file.replace(".tsx", "")).sort();
   const { config } = ts.readConfigFile(join(root, "tsconfig.json"), ts.sys.readFile);
@@ -129,11 +163,18 @@ export function buildRegistry() {
   return names
     .map((name) => {
       const paths = collect(`registry/ui/${name}.tsx`);
+      const parts = partsOf(program, checker, name);
+      const functions = functionsOf(program, checker, name);
+      const mine = paths.map((path) => (path.startsWith("registry/ui/") ? path.slice(12, -4) : ""));
       return {
         ...readMeta(name),
         packages: packagesOf(paths),
         needs: paths.slice(1).filter((path) => path.startsWith("registry/ui/")).map((path) => path.slice(12, -4)),
-        parts: partsOf(program, checker, name),
+        /** Components its example uses that don't come with it. */
+        alongside: importsOf(`registry/examples/${name}.tsx`).filter((request) => request.startsWith("@/registry/ui/")).map((request) => request.slice(14)).filter((other) => !mine.includes(other)),
+        parts,
+        functions,
+        types: typesOf(program, paths, [...parts.flatMap((part) => part.props.map((prop) => prop.type)), ...functions.map((item) => item.signature)].join(" ")),
         files: paths.map((path) => ({ path: placed(path), code: rewrite(read(path)) })),
         example: rewrite(read(`registry/examples/${name}.tsx`)),
       };

@@ -10,7 +10,7 @@ export async function Code({ title, code, lang }: { title: string; code: string;
         <span className="min-w-0 truncate">{title}</span>
         <CopyButton label="Copy" text={code} />
       </figcaption>
-      <pre tabIndex={0} aria-label={title} className="site-focus max-h-112 overflow-auto p-4 site-code">
+      <pre tabIndex={0} aria-label={title} className={`site-focus max-h-112 overflow-auto p-4 site-code ${lang === "md" ? "whitespace-pre-wrap" : ""}`}>
         <code dangerouslySetInnerHTML={{ __html: html }} />
       </pre>
     </figure>

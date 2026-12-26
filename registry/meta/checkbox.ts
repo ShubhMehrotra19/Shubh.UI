@@ -11,6 +11,7 @@ const meta: Meta = {
   ],
   avoid: ["A setting that changes at once: use switch.", "Choosing exactly one: use radio-group."],
   related: ["switch", "radio-group"],
+  keywords: ["tick", "agree", "consent"],
 };
 
 export default meta;

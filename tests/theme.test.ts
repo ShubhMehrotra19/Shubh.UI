@@ -80,7 +80,7 @@ describe("the site and the components keep separate designs", () => {
     const files = [...under("components"), ...under("app/(site)")].filter((file) => !file.endsWith("site.css"));
     // The guide may write about the theme, but no element may wear it.
     const worn = /\b(?:bg|text|border|divide|fill|stroke|outline|rounded|shadow)-cr\b|\bcr-focus\b/;
-    expect(files.filter((file) => worn.test(read(file)))).toEqual([]);
+    expect(files.filter((file) => worn.test(read(file).replace(/^const \w+ = `[^`]*`;/gm, "")))).toEqual([]);
   });
 
   test("components never use site styles", () => {

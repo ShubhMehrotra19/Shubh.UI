@@ -8,6 +8,7 @@ const meta: Meta = {
   use: ["Messages, comments and descriptions."],
   avoid: ["A name, an email or a number: use input."],
   related: ["input"],
+  keywords: ["multiline", "message", "comment"],
 };
 
 export default meta;

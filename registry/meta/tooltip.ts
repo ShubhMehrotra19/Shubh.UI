@@ -11,6 +11,7 @@ const meta: Meta = {
     "Links or buttons inside: use popover.",
   ],
   related: ["popover"],
+  keywords: ["hint", "help", "hover"],
 };
 
 export default meta;

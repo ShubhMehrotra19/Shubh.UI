@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Code } from "@/components/site/Code";
-import { Files } from "@/components/site/Files";
-import { install, RULES } from "@/lib/describe";
+import { Command } from "@/components/site/Command";
+import { RULES } from "@/lib/describe";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -19,7 +19,9 @@ const parts = [
 ];
 
 const imports = `@import "tailwindcss";
-@import "./crescent.css";`;
+@import "../components/crescent/crescent.css";`;
+
+const body = `<body className="bg-cr-canvas text-cr-ink">{children}</body>`;
 
 const rebrand = `:root {
   --cr-primary: oklch(0.45 0.13 160);
@@ -74,21 +76,30 @@ export default function GuidePage() {
       <div className="min-w-0 pt-10 sm:pt-16">
         <h1 className="text-display">Guide</h1>
         <p className="mt-6 max-w-[34rem] text-site-quiet">
-          Crescent isn&rsquo;t a package you import. You copy its files into your project, and from
-          then on they are yours.
+          Crescent isn&rsquo;t a package you import. A command puts its files in your project, and
+          from then on they are yours.
         </p>
 
         <Part id="start" title="Start">
           <p>You need React 19, Tailwind CSS 4, and an <code className="site-code">@/</code> path that points at your source folder, as new Next.js projects have.</p>
-          <p>Install the three packages the components are built on.</p>
-          <Code title="Terminal" code={install(["@base-ui/react", "clsx", "tailwind-merge"])} lang="sh" />
-          <p>Save the theme beside your main CSS file as <code className="site-code">crescent.css</code>.</p>
-          <Files name="theme" paths={["crescent.css"]} />
-          <p>Import it there, after Tailwind.</p>
-          <Code title="Your main CSS file" code={imports} lang="css" />
+          <p>Add the theme, once. It holds every color the components use.</p>
+          <Command name="theme" fallback={site.url} />
+          <p>Import it in your main CSS file, after Tailwind.</p>
+          <Code title="app/globals.css" code={imports} lang="css" />
           <p>
-            Now pick a component from <a href="/components" className="site-focus site-link">the list</a>. Its
-            page shows each file to copy and where it goes.
+            Give the page its colors in your root layout. New Next.js projects also set colors
+            on <code className="site-code">body</code> in that CSS file: delete that rule, or dark mode will be hard to read.
+          </p>
+          <Code title="app/layout.tsx" code={body} lang="tsx" />
+          <p>
+            Now add components. Every page in <a href="/components" className="site-focus site-link">the list</a> has
+            its own command, like this one for the button.
+          </p>
+          <Command name="button" fallback={site.url} />
+          <p>
+            It puts the code in <code className="site-code">components/crescent</code>, inside <code className="site-code">src</code> if
+            you have one, and installs the npm packages. The command is shadcn&rsquo;s, but you don&rsquo;t need
+            shadcn/ui. If it asks to replace a file you have changed, answer no.
           </p>
         </Part>
 
@@ -116,9 +127,10 @@ export default function GuidePage() {
           <Code title="In your root layout" code={beforePaint} lang="tsx" />
           <p>
             Add <code className="site-code">suppressHydrationWarning</code> to the <code className="site-code">html</code> element,
-            since the script changes its class before React starts. Then use the toggle.
+            since the script changes its class before React starts. Then
+            add <a href="/components/theme-toggle" className="site-focus site-link">the theme toggle</a> and use it like this.
           </p>
-          <Code title="mode-switch.tsx" code={toggle} lang="tsx" />
+          <Code title="components/mode-switch.tsx" code={toggle} lang="tsx" />
           <p>
             If only part of a page is dark, menus and dialogs opened from it are still drawn at the end of the page.
             Pass that part as their <code className="site-code">container</code> and they match it.
@@ -126,13 +138,18 @@ export default function GuidePage() {
         </Part>
 
         <Part id="ai" title="AI tools">
+          <p>The best way is to add the Crescent skill to your project. It works in Claude Code and Cursor.</p>
+          <Command name="skill" fallback={site.url} />
           <p>
-            Each component page has a Copy for AI button. It copies what the component is for, what to use instead,
-            every prop, an example and the code, as one text to paste into Claude Code, Cursor or any other assistant.
+            After that you paste nothing. Ask for a screen, and your AI picks the components, fetches them and follows
+            the design rules below. It reads the skill only when a task needs it.
           </p>
           <p>
-            Tools that can read the web can start from <a href="/llms.txt" className="site-focus site-link">llms.txt</a>,
-            which lists every component and where its page is.
+            For a single component, press Copy for AI on its page. That copies a short note with its options and an
+            example. The code is left out, because one command fetches it without using up your prompt.
+          </p>
+          <p>
+            Tools that can read the web can start from <a href="/llms.txt" className="site-focus site-link">llms.txt</a>.
           </p>
         </Part>
 

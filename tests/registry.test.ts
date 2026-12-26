@@ -1,13 +1,14 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { asText, buildRegistry } from "@/scripts/build-registry.mjs";
+import { describe as describeComponent, skill } from "@/lib/describe";
 import type { Component } from "@/lib/registry";
 import type { Meta } from "@/registry/meta/types";
 
 const names = readdirSync("registry/ui").map((file) => file.replace(".tsx", ""));
 
-test("there are 25 building blocks", () => {
-  expect(names).toHaveLength(25);
+test("there are 55 components", () => {
+  expect(names).toHaveLength(55);
 });
 
 describe.each(names)("%s", (name) => {
@@ -15,6 +16,7 @@ describe.each(names)("%s", (name) => {
     const meta: Meta = (await import(`../registry/meta/${name}.ts`)).default;
     expect(meta.name).toBe(name);
     expect(meta.purpose.length).toBeLessThan(120);
+    expect(meta.keywords.length).toBeGreaterThan(0);
     expect(meta.use.length).toBeGreaterThan(0);
     expect(meta.avoid.length).toBeGreaterThan(0);
     expect(meta.related.filter((other) => other === name || !names.includes(other))).toEqual([]);
@@ -54,6 +56,28 @@ describe("registry.json", () => {
     expect(table.files[0].path).toBe("components/crescent/data-table.tsx");
     expect(table.packages).toEqual(["@base-ui/react", "clsx", "tailwind-merge"]);
     expect(asText(components)).not.toContain("@/registry");
+  });
+});
+
+describe("what an assistant reads", () => {
+  const components: Component[] = buildRegistry();
+  /** About four letters to a token. */
+  const tokens = (text: string) => Math.ceil(text.length / 4);
+
+  test("stays short, with the props, an example and no source", () => {
+    const long = components.map((component) => [component.name, tokens(describeComponent(component, "https://crescent.example.com"))] as const).filter(([, size]) => size > 750);
+    expect(long).toEqual([]);
+    const text = describeComponent(components.find((component) => component.name === "select")!, "https://x.y");
+    expect(text).toContain("npx shadcn@latest add https://x.y/r/select.json");
+    expect(text).toContain("type Option = { value: string");
+    expect(text).toContain("<Select label=");
+    expect(text).not.toContain("Base.Root");
+  });
+
+  test("the skill lists every component and stays under 1,500 tokens", () => {
+    const text = skill(components, "https://crescent.example.com");
+    expect(components.filter(({ name }) => !text.includes(`- ${name}: `))).toEqual([]);
+    expect(tokens(text)).toBeLessThan(1500);
   });
 });
 

@@ -1,12 +1,16 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { readMessage, type FieldErrors } from "@/lib/contact";
 
 const box =
   "site-focus mt-1.5 block w-full rounded-none border border-site-quiet bg-site-raised px-3 text-site-ink aria-invalid:border-2 aria-invalid:border-site-ink";
 
+const never = () => () => {};
+
 export function ContactForm() {
+  // Until React has started, sending would only reload the page.
+  const started = useSyncExternalStore(never, () => true, () => false);
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [failure, setFailure] = useState("");
@@ -58,7 +62,7 @@ export function ContactForm() {
     errors[name] && <p id={`${name}-error`} className="mt-1.5 text-small">{errors[name]}</p>;
 
   return (
-    <form ref={form} noValidate onSubmit={send} className="flex flex-col gap-6">
+    <form ref={form} method="post" noValidate onSubmit={send} className="flex flex-col gap-6">
       <div>
         <label htmlFor="name" className="text-small">Name</label>
         <input {...describe("name")} autoComplete="name" className={`${box} h-12`} />
@@ -79,9 +83,10 @@ export function ContactForm() {
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
       <div>
-        <button type="submit" aria-disabled={state === "sending"} className="site-focus site-button text-small">
+        <button type="submit" disabled={!started} aria-disabled={state === "sending"} className="site-focus site-button text-small">
           {state === "sending" ? "Sending" : "Send message"}
         </button>
+        <noscript><p className="mt-3 text-small">This form needs JavaScript. You can open an issue on GitHub instead.</p></noscript>
         <p role="alert" className="mt-3 text-small">{failure}</p>
       </div>
     </form>

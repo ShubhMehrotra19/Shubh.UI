@@ -26,13 +26,42 @@ export function emailSettings() {
   return key && to && from ? { key, to, from } : null;
 }
 
-const visits = new Map<string, number[]>();
+const HOUR = 3_600_000;
+let sent: { visitor: string | null; time: number }[] = [];
 
-/** Five messages an hour from one visitor. Kept in memory, so it is a brake and not a wall. */
-export function isTooMany(visitor: string, now = Date.now()) {
-  const recent = (visits.get(visitor) ?? []).filter((time) => now - time < 3_600_000);
-  if (recent.length >= 5) return true;
-  if (visits.size > 5000) visits.clear();
-  visits.set(visitor, [...recent, now]);
-  return false;
+/** Who is asking, from headers the host sets itself. A visitor can write the start of `x-forwarded-for`, but not its end. */
+export const visitorOf = (headers: Headers) =>
+  headers.get("x-vercel-forwarded-for") ?? headers.get("x-real-ip") ?? headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() ?? null;
+
+/**
+ * Five messages an hour from one visitor and fifty from everyone. Kept in memory, so it is a brake and not a wall.
+ * Gives a way to take the message back out if it couldn't be sent, or null when there have been too many.
+ */
+export function takeTurn(visitor: string | null, now = Date.now()) {
+  sent = sent.filter((entry) => now - entry.time < HOUR);
+  if (sent.length >= 50 || (visitor && sent.filter((entry) => entry.visitor === visitor).length >= 5)) return null;
+  const entry = { visitor, time: now };
+  sent.push(entry);
+  return () => {
+    sent = sent.filter((other) => other !== entry);
+  };
+}
+
+/** The body as text, or null when it is longer than `limit` bytes. Stops reading there. */
+export async function readBody(request: Request, limit = 32_768) {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+  const decoder = new TextDecoder();
+  let text = "";
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    size += value.byteLength;
+    if (size > limit) {
+      await reader.cancel();
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
 }

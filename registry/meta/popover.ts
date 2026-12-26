@@ -8,6 +8,7 @@ const meta: Meta = {
   use: ["A few controls or details about the thing it is next to."],
   avoid: ["A list of actions: use menu.", "A few words of help: use tooltip or a hint."],
   related: ["dialog", "menu", "tooltip"],
+  keywords: ["popup", "bubble", "floating"],
 };
 
 export default meta;

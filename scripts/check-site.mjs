@@ -104,8 +104,9 @@ async function componentPage() {
   await page.getByRole("button", { name: "Copy for AI" }).click();
   await page.getByRole("button", { name: "Copied" }).waitFor();
   const text = await pasted();
-  check(text.startsWith("# Crescent: Data table") && text.includes("components/crescent/checkbox.tsx"), "Copy for AI copies the wrong text");
+  check(text.startsWith("Use Crescent's Data table") && text.includes(`${url}/r/data-table.json`) && text.length < 3000, "Copy for AI copies the wrong text");
 
+  await page.getByText("Read or copy the files yourself").click();
   await page.getByText("components/crescent/data-table.tsx").click();
   await page.getByLabel("components/crescent/data-table.tsx").waitFor();
   const row = page.locator("li").filter({ hasText: "components/crescent/data-table.tsx" }).last();
@@ -148,6 +149,8 @@ async function searching() {
   check((await count()) >= 1 && (await page.getByRole("link", { name: /^Date picker/ }).count()) === 1, "searching for date doesn't find the date picker");
   await page.getByRole("link", { name: /^Date picker/ }).hover();
   check(await page.frameLocator('iframe[title="Date picker sample"]').getByText("Delivery date").waitFor().then(() => true, () => false), "pointing at a component doesn't show it");
+  await page.getByLabel("Search").fill("modal");
+  check((await page.getByRole("link", { name: /^Dialog/ }).count()) === 1, "searching for modal doesn't find dialog");
   await page.getByLabel("Search").fill("zzz");
   check(await page.getByText("Nothing by that name.").isVisible(), "an empty search says nothing");
   await context.close();
@@ -181,7 +184,7 @@ async function addresses() {
   for (const [path, expected] of [
     ["/no-such-page", "404"], ["/components/nope", "404"], ["/a/b/c", "404"], ["/sample/nope", "404"], ["/ai/nope.md", "404"],
     ["/componentsPage", "308 /components"], ["/componentsPage/Navbar", "308 /components"], ["/documentation", "308 /docs"],
-    ["/llms.txt", "200"], ["/ai/button.md", "200"], ["/sitemap.xml", "200"], ["/robots.txt", "200"],
+    ["/llms.txt", "200"], ["/ai/button.md", "200"], ["/r/button.json", "200"], ["/r/skill.json", "200"], ["/r/theme.json", "200"], ["/r/nope.json", "404"], ["/sitemap.xml", "200"], ["/robots.txt", "200"],
   ]) {
     const actual = await status(path);
     check(actual === expected, `${path} answers ${actual}, not ${expected}`);

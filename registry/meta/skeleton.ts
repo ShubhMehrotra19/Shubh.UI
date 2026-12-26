@@ -11,6 +11,7 @@ const meta: Meta = {
     "Loads that take an instant: show nothing.",
   ],
   related: ["data-table", "button"],
+  keywords: ["loading", "placeholder", "shimmer"],
 };
 
 export default meta;

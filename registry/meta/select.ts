@@ -12,6 +12,7 @@ const meta: Meta = {
     "A list of actions: use menu.",
   ],
   related: ["combobox", "radio-group", "menu"],
+  keywords: ["dropdown", "picker", "options"],
 };
 
 export default meta;

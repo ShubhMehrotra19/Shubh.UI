@@ -14,6 +14,7 @@ const meta: Meta = {
     "News that needs no answer: use toast.",
   ],
   related: ["drawer", "popover", "toast"],
+  keywords: ["modal", "popup", "window", "lightbox"],
 };
 
 export default meta;

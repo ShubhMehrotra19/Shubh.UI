@@ -10,7 +10,7 @@ export default async function SamplePage({ params }: { params: Promise<{ name: s
   const { default: Example } = await import(`@/registry/examples/${name}`);
   const source = components.find((component) => component.name === name)!.example;
   return (
-    <main className="mx-auto flex max-w-2xl justify-center px-5 py-10 [&>[class*=max-w]]:w-full">
+    <main className="mx-auto flex max-w-2xl justify-center px-5 py-10 [&>[class*=max-w]:not([class*=max-w-full])]:w-full">
       <h1 className="sr-only">{name} sample</h1>
       <Example />
       {source.includes("crescent/toast") && <Toaster />}

@@ -11,6 +11,7 @@ const meta: Meta = {
   ],
   avoid: ["Going to another page: use a link.", "Turning a setting on or off: use switch."],
   related: ["menu", "dialog"],
+  keywords: ["cta", "submit", "action", "loading button"],
 };
 
 export default meta;

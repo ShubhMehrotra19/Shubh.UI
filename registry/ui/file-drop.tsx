@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState, type DragEvent } from "react";
-import { cn } from "@/registry/lib/cn";
 import { Field, useField, type FieldProps } from "@/registry/lib/field";
 import { Icon } from "@/registry/lib/icons";
 import { useFormReset } from "@/registry/lib/use-form-reset";

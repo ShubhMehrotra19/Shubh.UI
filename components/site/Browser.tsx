@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Frame } from "@/components/site/Frame";
 
-type Item = { name: string; title: string; group: string; purpose: string; room: number };
+type Item = { name: string; title: string; group: string; purpose: string; keywords: string[]; room: number };
 
 /** The list of components, a search over it, and beside it the one being pointed at. */
 export function Browser({ items }: { items: Item[] }) {
@@ -24,10 +24,12 @@ export function Browser({ items }: { items: Item[] }) {
   }, []);
 
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const found = items.filter(({ title, name, group, purpose }) => {
-    const text = `${title} ${name} ${group} ${purpose}`.toLowerCase();
+  const found = items.filter(({ title, name, group, purpose, keywords }) => {
+    const text = `${title} ${name} ${group} ${purpose} ${keywords.join(" ")}`.toLowerCase();
     return words.every((word) => text.includes(word));
   });
+  // While searching, shows the first match unless another is being pointed at.
+  const seen = found.includes(shown) || !found.length ? shown : found[0];
   const groups = [...new Set(found.map((item) => item.group))];
 
   function point(item: Item) {
@@ -73,8 +75,8 @@ export function Browser({ items }: { items: Item[] }) {
       </div>
       {wide && (
         <div className="sticky top-8 self-start pt-6">
-          <p className="mb-2 text-small">{shown.title}</p>
-          <Frame key={shown.name} src={`/sample/${shown.name}`} title={`${shown.title} sample`} room={Math.max(shown.room, 460)} />
+          <p className="mb-2 text-small">{seen.title}</p>
+          <Frame key={seen.name} src={`/sample/${seen.name}`} title={`${seen.title} sample`} room={Math.max(seen.room, 460)} />
         </div>
       )}
     </div>

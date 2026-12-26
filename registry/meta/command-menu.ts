@@ -11,6 +11,7 @@ const meta: Meta = {
     "Small sites with a handful of pages.",
   ],
   related: ["menu", "combobox"],
+  keywords: ["command palette", "search", "spotlight", "shortcut"],
 };
 
 export default meta;

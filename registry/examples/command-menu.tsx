@@ -14,6 +14,7 @@ const commands: Command[] = [
   { id: "billing", label: "Billing", group: "Team", keywords: ["invoice", "plan"], onSelect: run("Billing opened") },
 ];
 
+/** The messages need one `<Toaster />`, in the root layout. */
 export default function CommandMenuExample() {
   const [open, setOpen] = useState(false);
   return (

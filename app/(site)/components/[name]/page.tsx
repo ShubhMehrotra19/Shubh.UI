@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { Code } from "@/components/site/Code";
-import { CopyButton, CopyPage } from "@/components/site/CopyButton";
+import { Command } from "@/components/site/Command";
+import { CopyPage } from "@/components/site/CopyButton";
 import { Files } from "@/components/site/Files";
 import { Preview } from "@/components/site/Preview";
-import { install } from "@/lib/describe";
 import { components, findComponent, groups, type Part } from "@/lib/registry";
 import { roomFor } from "@/lib/room";
+import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ name: string }> };
 
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ComponentPage({ params }: Props) {
   const component = findComponent((await params).name)!;
-  const { name, title, purpose, use, avoid, packages, needs, parts, files, example, related } = component;
+  const { name, title, purpose, use, avoid, needs, alongside, parts, functions, types, files, example, related } = component;
   const place = components.indexOf(component);
   const nearby = [
     { label: "Previous", item: components[place - 1] },
@@ -67,36 +69,52 @@ export default async function ComponentPage({ params }: Props) {
 
         <section aria-labelledby="add" className="mt-20">
           <h2 id="add" className="text-title">Add it to your project</h2>
-          <ol className="mt-6 flex list-decimal flex-col gap-8 pl-5 marker:text-site-quiet">
-            <li>
-              <p>Set up Crescent once, with <a href="/docs#start" className="site-focus site-link">the guide</a>.</p>
-            </li>
-            <li>
-              <p>Install what it needs.</p>
-              <div className="mt-3 flex items-center justify-between gap-4 border border-site-line bg-site-raised px-4 py-1">
-                <code className="min-w-0 py-2 wrap-anywhere site-code">{install(packages)}</code>
-                <CopyButton label="Copy" text={install(packages)} />
-              </div>
-            </li>
-            <li>
-              <p className="mb-3">
-                Copy {files.length === 1 ? "this file" : "these files"} to the same place in your project.
-                {files.length > 1 && " Skip any you already have."}
-                {needs.length > 0 && ` It brings ${needs.map((other) => findComponent(other)!.title.toLowerCase()).join(" and ")} with it.`}
-              </p>
-              <Files name={name} paths={files.map((file) => file.path)} />
-            </li>
-          </ol>
+          <p className="mt-5 mb-3">
+            Run this in your project. It adds the code and the npm packages it needs
+            {needs.length > 0 && <>, along with <Names of={needs} /></>}.
+          </p>
+          <Command name={name} fallback={site.url} />
+          <p className="mt-3 text-site-quiet">
+            If it&rsquo;s your first Crescent component, <a href="/docs#start" className="site-focus site-link">add the theme</a> first.
+          </p>
+          <details className="mt-8">
+            <summary className="site-focus min-h-11 w-fit cursor-pointer py-2 hover:underline">Read or copy the files yourself</summary>
+            <p className="mt-3 mb-4 text-site-quiet">Paths start inside <code className="site-code">src</code> if your project has one.</p>
+            <Files name={name} paths={files.map((file) => file.path)} />
+          </details>
         </section>
 
         <section aria-labelledby="example" className="mt-20">
-          <h2 id="example" className="mb-6 text-title">Example</h2>
-          <Code title="The sample above" code={example} lang="tsx" />
+          <h2 id="example" className="text-title">Example</h2>
+          <p className="mt-3 mb-6 text-site-quiet">
+            {alongside.length > 0 ? <>It also uses <Names of={alongside} />, which you add the same way.</> : "The sample at the top of this page."}
+          </p>
+          <Code title={`${name}-example.tsx`} code={example} lang="tsx" />
         </section>
 
         <section aria-labelledby="props" className="mt-20">
           <h2 id="props" className="text-title">Props</h2>
           {parts.map((part) => <PartProps key={part.name} part={part} />)}
+          {functions.map((item) => (
+            <section key={item.name} className="mt-10">
+              <h3 className="text-heading">{item.name}</h3>
+              <p className="mt-1 text-site-quiet"><Words text={item.about} /></p>
+              <code className="mt-3 block wrap-anywhere site-code">{item.signature}</code>
+            </section>
+          ))}
+          {types.length > 0 && (
+            <section className="mt-10">
+              <h3 className="text-heading">Types</h3>
+              <dl className="mt-4 border-t border-site-line">
+                {types.map((type) => (
+                  <div key={type.name} className="grid gap-x-8 gap-y-1 border-b border-site-line py-3 sm:grid-cols-[11rem_minmax(0,1fr)]">
+                    <dt className="wrap-anywhere"><code className="font-bold site-code">{type.name}</code></dt>
+                    <dd className="min-w-0"><code className="block wrap-anywhere site-code">{type.code}</code></dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
         </section>
 
         <section aria-labelledby="related" className="mt-20">
@@ -119,6 +137,16 @@ export default async function ComponentPage({ params }: Props) {
       </article>
     </div>
   );
+}
+
+/** "button, toast and badge", each leading to its page. */
+function Names({ of: names }: { of: string[] }) {
+  return names.map((name, index) => (
+    <Fragment key={name}>
+      {index > 0 && (index === names.length - 1 ? " and " : ", ")}
+      <a href={`/components/${name}`} className="site-focus site-link">{findComponent(name)!.title.toLowerCase()}</a>
+    </Fragment>
+  ));
 }
 
 function Advice({ title, items }: { title: string; items: string[] }) {

@@ -30,6 +30,9 @@ const opens = {
   dialog: ["button", "Delete project", "dialog"],
   drawer: ["button", "Filter results", "dialog"],
   popover: ["button", "Share", "dialog"],
+  menubar: ["menuitem", "File", "menu"],
+  "date-range-picker": ["button", /^Your stay/, "dialog"],
+  "alert-dialog": ["button", "Close account", "alertdialog"],
 };
 
 async function visit(width, height, scheme, path, name, options) {

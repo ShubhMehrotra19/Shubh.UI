@@ -1,18 +1,19 @@
-import { RULES } from "@/lib/describe";
+import { add, firstTime, RULES } from "@/lib/describe";
+import { originOf } from "@/lib/origin";
 import { components, groups } from "@/lib/registry";
 import { site } from "@/lib/site";
 
-export const dynamic = "force-static";
-
-/** The way in for AI tools: what there is, and where to read about each. */
-export function GET() {
+/** The way in for AI tools: what there is, how to get it, and where to read about each. */
+export function GET(request: Request) {
+  const origin = originOf(request);
   const text = [
     `# ${site.name}`,
     `> ${site.description}`,
-    `Setup and theming: ${site.url}/docs`,
-    `Design rules:\n${RULES.map((rule) => `- ${rule}`).join("\n")}`,
+    `Add a component with \`${add(origin, "<name>")}\`. It brings the npm packages too. ${firstTime(origin)}`,
+    `Props and an example for each: ${origin}/ai/<name>.md`,
+    `Rules:\n${RULES.map((rule) => `- ${rule}`).join("\n")}`,
     ...groups.map((group) => `## ${group}\n\n${components.filter((component) => component.group === group)
-      .map(({ name, title, purpose }) => `- [${title}](${site.url}/ai/${name}.md): ${purpose}`).join("\n")}`),
+      .map(({ name, title, purpose }) => `- [${title}](${origin}/ai/${name}.md): ${purpose}`).join("\n")}`),
   ].join("\n\n");
   return new Response(`${text}\n`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

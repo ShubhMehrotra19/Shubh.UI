@@ -11,6 +11,7 @@ const meta: Meta = {
     "Free text that needn't match a choice: use input.",
   ],
   related: ["select", "command-menu"],
+  keywords: ["searchable select", "filter", "typeahead"],
 };
 
 export default meta;

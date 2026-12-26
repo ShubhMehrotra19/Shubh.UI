@@ -8,6 +8,7 @@ const meta: Meta = {
   use: ["Volume, brightness, zoom and other values where close is good enough."],
   avoid: ["Exact numbers, such as a price or an age: use input."],
   related: ["input"],
+  keywords: ["range", "volume"],
 };
 
 export default meta;

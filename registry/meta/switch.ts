@@ -8,6 +8,7 @@ const meta: Meta = {
   use: ["Settings that take effect without a Save button."],
   avoid: ["Forms with a Save button: use checkbox.", "Changing light and dark: use theme-toggle."],
   related: ["checkbox", "theme-toggle"],
+  keywords: ["toggle", "on off", "setting"],
 };
 
 export default meta;

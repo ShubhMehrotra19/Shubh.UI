@@ -8,6 +8,7 @@ const meta: Meta = {
   use: ["Attachments, photos and imports."],
   avoid: ["Showing upload progress: list the uploads yourself once they start."],
   related: ["input"],
+  keywords: ["upload", "dropzone", "attachment", "drag and drop"],
 };
 
 export default meta;

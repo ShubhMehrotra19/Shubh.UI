@@ -3,6 +3,7 @@
 import { Menu as Base } from "@base-ui/react/menu";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/registry/lib/cn";
+import { Icon } from "@/registry/lib/icons";
 import { option, popup, type Container } from "@/registry/lib/popup";
 
 export const Menu = Base.Root;
@@ -55,4 +56,29 @@ export function MenuGroup({ label, children }: { label: string; children: ReactN
 
 export function MenuSeparator() {
   return <Base.Separator className="mx-2.5 my-1 h-px bg-cr-line" />;
+}
+
+/** An item that can be turned on and off. The menu stays open. */
+export function MenuCheckboxItem({ className, children, ...props }: Styled<typeof Base.CheckboxItem>) {
+  return (
+    <Base.CheckboxItem {...props} className={cn(option, className)}>
+      <span className="grid size-4 shrink-0 place-items-center">
+        <Base.CheckboxItemIndicator><Icon name="check" /></Base.CheckboxItemIndicator>
+      </span>
+      {children}
+    </Base.CheckboxItem>
+  );
+}
+
+/** An item that opens a further menu beside it. One level is enough. */
+export function MenuSub({ label, disabled, children, container }: { label: string; disabled?: boolean; children: ReactNode; container?: Container }) {
+  return (
+    <Base.SubmenuRoot disabled={disabled}>
+      <Base.SubmenuTrigger className={cn(option, "justify-between data-popup-open:bg-cr-soft data-popup-open:text-cr-on-soft")}>
+        {label}
+        <Icon name="right" className="rtl:-scale-x-100" />
+      </Base.SubmenuTrigger>
+      <MenuContent side="right" container={container}>{children}</MenuContent>
+    </Base.SubmenuRoot>
+  );
 }

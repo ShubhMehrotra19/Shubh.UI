@@ -4,6 +4,7 @@ import { Button } from "@/registry/ui/button";
 import { Menu, MenuContent, MenuGroup, MenuItem, MenuSeparator, MenuTrigger } from "@/registry/ui/menu";
 import { toast } from "@/registry/ui/toast";
 
+/** The messages need one `<Toaster />`, in the root layout. */
 export default function MenuExample() {
   return (
     <Menu>

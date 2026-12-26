@@ -11,6 +11,7 @@ const meta: Meta = {
     "Anything people must read or answer: use dialog.",
   ],
   related: ["dialog"],
+  keywords: ["notification", "snackbar", "message", "undo"],
 };
 
 export default meta;

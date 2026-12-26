@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { POST } from "@/app/api/contact/route";
-import { isTooMany, readMessage } from "@/lib/contact";
+import { readMessage, takeTurn } from "@/lib/contact";
 
 const good = { name: "Asha", email: "asha@example.com", text: "Hello <b>there</b>" };
 let visitor = 0;
 const post = (data: unknown, from = `visitor-${++visitor}`) =>
-  POST(new Request("http://site/api/contact", { method: "POST", headers: { "x-forwarded-for": from }, body: typeof data === "string" ? data : JSON.stringify(data) }));
+  POST(new Request("http://site/api/contact", { method: "POST", headers: { "x-forwarded-for": `1.2.3.${visitor++}, ${from}`, "content-type": "application/json" }, body: typeof data === "string" ? data : JSON.stringify(data) }));
 
 const send = vi.fn();
 beforeEach(() => {
@@ -73,6 +73,26 @@ describe("POST", () => {
   test("stops the sixth message in an hour", async () => {
     for (let i = 0; i < 5; i++) expect((await post(good, "busy")).status).toBe(200);
     expect((await post(good, "busy")).status).toBe(429);
-    expect(isTooMany("busy", Date.now() + 3_600_001)).toBe(false);
+    expect(takeTurn("busy", Date.now() + 3_600_001)).not.toBeNull();
+  });
+
+  test("a message that couldn't be sent doesn't count", async () => {
+    send.mockResolvedValue(new Response("no", { status: 500 }));
+    for (let i = 0; i < 7; i++) expect((await post(good, "unlucky")).status).toBe(502);
+  });
+
+  test("stops everyone at fifty, even without an address", async () => {
+    const later = Date.now() + 9e6;
+    for (let i = 0; i < 50; i++) expect(takeTurn(null, later)).not.toBeNull();
+    expect(takeTurn(null, later)).toBeNull();
+    expect(takeTurn("new", later)).toBeNull();
+    takeTurn(null, later + 9e6)?.();
+  });
+
+  test("turns away long bodies and other kinds of post", async () => {
+    expect((await post({ ...good, text: "x".repeat(40_000) })).status).toBe(413);
+    const plain = new Request("http://site/api/contact", { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify(good) });
+    expect((await POST(plain)).status).toBe(415);
+    expect(send).not.toHaveBeenCalled();
   });
 });

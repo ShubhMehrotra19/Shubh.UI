@@ -5,6 +5,7 @@ import { Frame } from "@/components/site/Frame";
 import { BigToggle } from "@/components/site/ModeControl";
 import { describe } from "@/lib/describe";
 import { components, findComponent, groups, theme } from "@/lib/registry";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 const brand = theme.split("\n").filter((line) => /--cr-(primary|on-primary|soft|gold|radius):/.test(line));
 
 export default function HomePage() {
-  const guidance = describe(findComponent("select")!).split("\n## Add it")[0].trim();
+  const guidance = describe(findComponent("select")!, site.url).trim();
   return (
     <>
       <section className="grid items-center gap-x-16 gap-y-12 pt-10 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:pt-20">
@@ -40,7 +41,7 @@ export default function HomePage() {
       </section>
 
       <section aria-labelledby="blocks" className="pt-28 sm:pt-36">
-        <h2 id="blocks" className="text-title">{components.length} building blocks</h2>
+        <h2 id="blocks" className="text-title">{components.length} components</h2>
         <dl className="mt-10 flex flex-col gap-10">
           {groups.map((group) => (
             <div key={group} className="grid gap-x-8 gap-y-2 md:grid-cols-[10rem_minmax(0,1fr)] md:items-baseline">
@@ -61,11 +62,14 @@ export default function HomePage() {
         <div>
           <h2 id="ai" className="text-title text-balance">Written for people, and for their AI</h2>
           <p className="mt-5 text-site-quiet">
-            AI tools often pick the wrong component or make up options. So each one here comes with
-            a page they can read: when to use it, when not to, every option and all of its code.
+            AI tools often pick the wrong component or make up options. Here you copy a short note
+            for each: when to use it, its options and one example.
           </p>
-          <p className="mt-4 text-site-quiet">Copy one and paste it into Claude Code or Cursor.</p>
-          <CopyPage label="Copy the page for select" from="/ai/select.md" className="site-button mt-7" />
+          <p className="mt-4 text-site-quiet">
+            The code isn&rsquo;t in it. Your AI runs one command to fetch that, so it never uses up
+            your prompt.
+          </p>
+          <CopyPage label="Copy the note for select" from="/ai/select.md" className="site-button mt-7" />
         </div>
         <Code title="select.md" code={guidance} lang="md" />
       </section>

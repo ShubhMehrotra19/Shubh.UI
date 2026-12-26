@@ -11,6 +11,7 @@ const meta: Meta = {
     "Switching between equal views: use tabs.",
   ],
   related: ["tabs"],
+  keywords: ["collapse", "faq", "expand", "disclosure"],
 };
 
 export default meta;

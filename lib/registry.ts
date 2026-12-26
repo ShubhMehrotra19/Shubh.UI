@@ -10,7 +10,12 @@ export type Component = Meta & {
   packages: string[];
   /** Other components that come with it. */
   needs: string[];
+  /** Components its example uses that don't come with it. */
+  alongside: string[];
   parts: Part[];
+  functions: { name: string; signature: string; about: string }[];
+  /** What the type names in props stand for. */
+  types: { name: string; code: string }[];
   /** Its own file first, then everything it needs, as they sit in a user's project. */
   files: File[];
   example: string;
