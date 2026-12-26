@@ -99,7 +99,11 @@ export default function GuidePage() {
           <p>
             It puts the code in <code className="site-code">components/crescent</code>, inside <code className="site-code">src</code> if
             you have one, and installs the npm packages. The command is shadcn&rsquo;s, but you don&rsquo;t need
-            shadcn/ui. If it asks to replace a file you have changed, answer no.
+            shadcn/ui.
+          </p>
+          <p>
+            If it asks to replace a file, either you have changed that file or Crescent has a newer one. Say yes if you
+            haven&rsquo;t changed it. If you have, commit your work first, say yes, then use git to bring your changes back in.
           </p>
         </Part>
 

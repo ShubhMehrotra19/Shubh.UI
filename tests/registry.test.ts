@@ -74,6 +74,17 @@ describe("what an assistant reads", () => {
     expect(text).not.toContain("Base.Root");
   });
 
+  test("has whole types, and says what a type can't", () => {
+    const text = (name: string) => describeComponent(components.find((component) => component.name === name)!, "https://x.y");
+    const broken = components.flatMap((component) => component.parts.flatMap((part) => part.props.map((prop) => `${component.name}: ${prop.type}`)))
+      .filter((line) => { const plain = line.replaceAll("=>", ""); return plain.split("<").length !== plain.split(">").length; });
+    expect(broken).toEqual([]);
+    expect(text("stepper")).toContain("counted from 0");
+    expect(text("pagination")).toContain("counted from 1");
+    expect(text("menu")).toMatch(/MenuLink \{[^}]*render\?: ReactElement/);
+    expect(text("navigation-menu")).toMatch(/NavigationMenuLink \{[^}]*render\?: ReactElement/);
+  });
+
   test("the skill lists every component and stays under 1,500 tokens", () => {
     const text = skill(components, "https://crescent.example.com");
     expect(components.filter(({ name }) => !text.includes(`- ${name}: `))).toEqual([]);

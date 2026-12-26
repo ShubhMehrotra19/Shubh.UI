@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type KeyboardEvent } from "react";
 import { cn } from "@/registry/lib/cn";
 import { control, Field, useField, type FieldProps } from "@/registry/lib/field";
 import { Icon } from "@/registry/lib/icons";
@@ -41,19 +41,44 @@ export function TagInput({ label, hint, error, value, defaultValue, onValueChang
   }
 
   /** Adds each part of the text, and keeps in the box whatever didn't fit. */
-  function add(parts: string[]) {
-    const fresh = [...new Set(parts.map((part) => part.trim()).filter(Boolean))].filter((part) => !tags.includes(part));
+  function add(typed: string) {
+    const fresh = [...new Set(typed.split(/[,\n]/).map((part) => part.trim()).filter(Boolean))].filter((part) => !tags.includes(part));
     const room = Math.max(0, max - tags.length);
     if (fresh.length > room) setMessage(`No more than ${max} tags.`);
     if (fresh.length > 0 && room > 0) change([...tags, ...fresh.slice(0, room)], fresh.length > room ? `No more than ${max} tags.` : `${fresh.join(", ")} added`);
-    setText(fresh.slice(room).join(", "));
+    setText(fresh.length > 0 && room === 0 ? typed : fresh.slice(room).join(", "));
   }
 
+  // Leaving the box adds what is in it. When a press elsewhere is the reason, that waits until
+  // the button comes up: a new line of tags could move what is being pressed.
+  const pressing = useRef(false);
+  const waiting = useRef(false);
+  const release = useEffectEvent(() => {
+    if (waiting.current && text.trim()) add(text);
+    waiting.current = false;
+  });
+  useEffect(() => {
+    const down = () => void (pressing.current = true);
+    const up = () => {
+      pressing.current = false;
+      release();
+    };
+    window.addEventListener("mousedown", down, true);
+    window.addEventListener("mouseup", up, true);
+    window.addEventListener("dragend", up, true);
+    return () => {
+      window.removeEventListener("mousedown", down, true);
+      window.removeEventListener("mouseup", up, true);
+      window.removeEventListener("dragend", up, true);
+    };
+  }, []);
+
   function handleKeys(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.nativeEvent.isComposing) return;
+    // 229 is Safari, for the Enter that ends a word in Japanese or Chinese.
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return;
     if (event.key === "Enter" && text.trim()) {
       event.preventDefault();
-      add([text]);
+      add(text);
     } else if (event.key === "Backspace" && !text && tags.length > 0) {
       change(tags.slice(0, -1), `${tags.at(-1)} removed`);
     }
@@ -97,11 +122,13 @@ export function TagInput({ label, hint, error, value, defaultValue, onValueChang
           disabled={disabled}
           placeholder={tags.length ? undefined : placeholder}
           onChange={(event) => {
-            const parts = event.target.value.split(/[,\n]/);
-            if (parts.length > 1) add(parts);
+            if (/[,\n]/.test(event.target.value)) add(event.target.value);
             else setText(event.target.value);
           }}
-          onBlur={() => text.trim() && add([text])}
+          onBlur={() => {
+            if (pressing.current) waiting.current = true;
+            else if (text.trim()) add(text);
+          }}
           onKeyDown={handleKeys}
           className="h-7 min-w-24 flex-1 bg-transparent px-1.5 outline-none placeholder:text-cr-muted"
         />

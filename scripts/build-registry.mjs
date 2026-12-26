@@ -89,6 +89,9 @@ function partsOf(program, checker, name) {
         own,
       });
     }
+    if (symbol.name.endsWith("Link") && !props.some((prop) => prop.name === "render")) {
+      props.push({ name: "render", type: "ReactElement", required: false, fallback: null, about: "Your router's link, such as `<Link href=\"/\" />`.", own: true });
+    }
     props.sort((a, b) => Number(b.required) - Number(a.required) || Number(b.own) - Number(a.own));
     parts.push({
       name: symbol.name,
@@ -117,7 +120,7 @@ const tidy = (text) => text
   .replace(/HTMLElement \| ShadowRoot \| RefObject<.*$/, "HTMLElement | RefObject<HTMLElement>")
   .replace(/BaseUIEvent<(\w+)<.*?>>/g, "$1")
   .replace(/\bReact\./g, "")
-  .replace(/ReactElement<[^>]*(<[^>]*>)?[^>]*>/g, "ReactElement");
+  .replace(/ReactElement<(?:=>|[^<>]|<(?:=>|[^<>]|<(?:=>|[^<>]|<[^<>]*>)*>)*>)*>/g, "ReactElement");
 
 /** Exported functions that aren't components, such as `toast()`. */
 function functionsOf(program, checker, name) {

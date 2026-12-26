@@ -47,6 +47,8 @@ export function Rating({ label, hint, error, value, defaultValue, onValueChange,
             <input
               type="radio"
               name={name ?? field.id}
+              // Without a name it stays out of the form. The name above only ties the stars together.
+              form={name || required ? undefined : `${field.id}-none`}
               value={star}
               checked={current === star}
               required={required}

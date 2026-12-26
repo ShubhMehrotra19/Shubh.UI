@@ -103,7 +103,7 @@ async function componentPage() {
 
   await page.getByRole("button", { name: "Copy for AI" }).click();
   await page.getByRole("button", { name: "Copied" }).waitFor();
-  const text = await pasted();
+  const text = (await pasted()).replaceAll("\r\n", "\n");
   check(text.startsWith("Use Crescent's Data table") && text.includes(`${url}/r/data-table.json`) && text.length < 3000, "Copy for AI copies the wrong text");
 
   await page.getByText("Read or copy the files yourself").click();

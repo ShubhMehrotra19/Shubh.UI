@@ -9,9 +9,10 @@ export type PaginationProps = {
   page: number;
   /** How many pages there are. */
   count: number;
+  /** With `href` too, a plain click calls this and doesn't load a page. Call your router here. */
   onPageChange?: (page: number) => void;
-  /** Makes each number a real link that can be shared and opened in a new tab. */
-  getHref?: (page: number) => string;
+  /** Makes each number a link. `{page}` becomes the number, as in `?page={page}`. */
+  href?: string;
   "aria-label"?: string;
   className?: string;
 };
@@ -31,18 +32,20 @@ const cell =
   "cr-focus inline-flex h-9 min-w-9 cursor-pointer items-center justify-center gap-1.5 rounded-cr px-2 text-sm font-medium tabular-nums text-cr-ink hover:bg-cr-subtle aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-[current=page]:bg-cr-soft aria-[current=page]:text-cr-on-soft pointer-coarse:h-11 pointer-coarse:min-w-11 forced-colors:aria-[current=page]:border";
 
 /** Every number where there is room, and "4 of 12" between the arrows where there isn't. */
-export function Pagination({ page, count, onPageChange, getHref, "aria-label": name = "Pages", className }: PaginationProps) {
+export function Pagination({ page, count, onPageChange, href, "aria-label": name = "Pages", className }: PaginationProps) {
   function part(target: number, content: React.ReactNode, label: string) {
     const blocked = target < 1 || target > count;
     const shared = { "aria-label": label, className: cell };
-    if (getHref && !blocked) {
+    if (href) {
       const handleClick = (event: MouseEvent) => {
         // With a handler, plain clicks stay on the page. Opening in a new tab still works.
         if (!onPageChange || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
         event.preventDefault();
         onPageChange(target);
       };
-      return <a {...shared} href={getHref(target)} aria-current={target === page ? "page" : undefined} onClick={handleClick}>{content}</a>;
+      // Still a link at the ends, only without an address, so the keyboard doesn't lose its place.
+      if (blocked) return <a {...shared} role="link" aria-disabled tabIndex={0}>{content}</a>;
+      return <a {...shared} href={href.replaceAll("{page}", String(target))} aria-current={target === page ? "page" : undefined} onClick={handleClick}>{content}</a>;
     }
     return (
       <button {...shared} type="button" aria-disabled={blocked || undefined} aria-current={target === page ? "page" : undefined} onClick={() => blocked || onPageChange?.(target)}>

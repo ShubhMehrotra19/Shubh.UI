@@ -11,11 +11,13 @@ export type NumberFieldProps = FieldProps & {
   defaultValue?: number;
   /** Gives `null` when the box is emptied. */
   onValueChange?: (value: number | null) => void;
+  /** The buttons stop here. If someone types past it, the browser holds the form back. */
   min?: number;
   max?: number;
   step?: number;
   /** How the number is written, such as `{ style: "currency", currency: "EUR" }`. */
   format?: Intl.NumberFormatOptions;
+  /** How numbers are written and read. In `en-US` a comma is skipped; in `de-DE` it starts the decimals. */
   locale?: string;
   name?: string;
   required?: boolean;
@@ -33,7 +35,7 @@ export function NumberField({ label, hint, error, locale = "en-US", id, classNam
   const reset = useFormReset(field.id);
   return (
     <Field id={field.id} label={label} hint={hint} error={error}>
-      <Base.Root key={reset} {...props} locale={locale} id={field.id}>
+      <Base.Root key={reset} allowOutOfRange {...props} locale={locale} id={field.id}>
         <Base.Group
           data-invalid={error ? "" : undefined}
           className={cn(

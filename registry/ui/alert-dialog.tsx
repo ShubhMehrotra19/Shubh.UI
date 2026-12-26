@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertDialog as Base } from "@base-ui/react/alert-dialog";
-import { useState, type ReactElement, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactElement, type ReactNode } from "react";
 import type { Container } from "@/registry/lib/popup";
 import { Button } from "@/registry/ui/button";
 
@@ -18,7 +18,7 @@ export type AlertDialogProps = {
   /** `danger` for anything that can't be undone. */
   tone?: "danger" | "neutral";
   /** May return a promise. The dialog then waits, and closes only if it succeeds. */
-  onConfirm: () => void | Promise<unknown>;
+  onConfirm: () => void | PromiseLike<unknown>;
   /** Shown when the promise fails. */
   errorText?: string;
   open?: boolean;
@@ -45,6 +45,18 @@ export function AlertDialog({
   const [own, setOwn] = useState(false);
   const [state, setState] = useState<"ready" | "busy" | "failed">("ready");
 
+  const shown = open ?? own;
+  /** Counts the times it has opened, so that late work can't touch a later one. */
+  const [opening, setOpening] = useState({ shown, count: 0 });
+  if (opening.shown !== shown) {
+    setOpening({ shown, count: opening.count + 1 });
+    setState("ready");
+  }
+  const latest = useRef(opening.count);
+  useEffect(() => {
+    latest.current = opening.count;
+  }, [opening.count]);
+
   function change(next: boolean) {
     if (state === "busy") return;
     setState("ready");
@@ -53,14 +65,17 @@ export function AlertDialog({
   }
 
   async function confirm() {
+    const mine = opening.count;
     const work = onConfirm();
-    if (work instanceof Promise) {
+    if (work && typeof work.then === "function") {
       setState("busy");
       try {
         await work;
       } catch {
-        return setState("failed");
+        if (latest.current === mine) setState("failed");
+        return;
       }
+      if (latest.current !== mine) return;
     }
     setState("ready");
     setOwn(false);
@@ -68,7 +83,7 @@ export function AlertDialog({
   }
 
   return (
-    <Base.Root open={open ?? own} onOpenChange={change}>
+    <Base.Root open={shown} onOpenChange={change}>
       {trigger && <Base.Trigger render={trigger} />}
       <Base.Portal container={container}>
         <Base.Backdrop className="fixed inset-0 z-50 bg-cr-veil transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none" />

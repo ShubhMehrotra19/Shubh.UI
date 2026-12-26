@@ -13,7 +13,7 @@ export type CheckboxGroupProps = FieldProps & {
   value?: string[];
   defaultValue?: string[];
   onValueChange?: (value: string[]) => void;
-  /** Adds a box above the others that turns all of them on or off. */
+  /** Adds a box above the others that turns all of them on or off. Disabled ones stay as they are. */
   allLabel?: string;
   /** Sent once for each box that is on. */
   name?: string;
@@ -37,11 +37,11 @@ export function CheckboxGroup({ label, hint, error, options, value, defaultValue
           setOwn(next);
           onValueChange?.(next);
         }}
-        allValues={options.filter((item) => !item.disabled).map((item) => item.value)}
+        allValues={options.map((item) => item.value)}
         disabled={disabled}
         className="flex flex-col gap-2.5 pt-1 pointer-coarse:gap-0"
       >
-        {allLabel && <Checkbox parent label={allLabel} indeterminate={!!current?.length && current.length < options.filter((item) => !item.disabled).length} />}
+        {allLabel && <Checkbox parent label={allLabel} indeterminate={!!current?.length && current.length < options.length} />}
         {options.map((item) => (
           <Checkbox key={item.value} name={name} value={item.value} label={item.label} hint={item.hint} disabled={item.disabled} className={cn(allLabel && "ms-8")} />
         ))}

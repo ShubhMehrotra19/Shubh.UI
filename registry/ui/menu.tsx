@@ -13,7 +13,7 @@ type Styled<T extends React.ElementType> = Omit<ComponentProps<T>, "className"> 
 
 export type MenuContentProps = {
   children: ReactNode;
-  side?: "top" | "right" | "bottom" | "left";
+  side?: "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end";
   align?: "start" | "center" | "end";
   className?: string;
   container?: Container;
@@ -78,7 +78,7 @@ export function MenuSub({ label, disabled, children, container }: { label: strin
         {label}
         <Icon name="right" className="rtl:-scale-x-100" />
       </Base.SubmenuTrigger>
-      <MenuContent side="right" container={container}>{children}</MenuContent>
+      <MenuContent side="inline-end" container={container}>{children}</MenuContent>
     </Base.SubmenuRoot>
   );
 }

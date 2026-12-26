@@ -3,8 +3,17 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Icon } from "@/registry/lib/icons";
 
+/** A day, as a Date or as `2026-02-06`. Text means the same day in every time zone, so use it for days that come from a server. */
+export type Day = Date | string;
+
 /** The day alone, without its hours. */
-export const dayOf = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+export function dayOf(day: Day) {
+  if (typeof day !== "string") return new Date(day.getFullYear(), day.getMonth(), day.getDate());
+  const [year, month, date] = day.slice(0, 10).split("-").map(Number);
+  return new Date(year, month - 1, date);
+}
+/** A date in words. Always in the Gregorian calendar, since that is the one drawn. */
+export const inWords = (date: Date, locale: string, options: Intl.DateTimeFormatOptions) => date.toLocaleDateString(locale, { calendar: "gregory", ...options });
 const addDays = (date: Date, days: number) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
 /** January 31 plus one month is the last day of February. */
 const addMonths = (date: Date, months: number) => {
@@ -80,6 +89,10 @@ export function Calendar({
     setCursor(next);
   }
 
+  const headings = weeks[0].map((date) => inWords(date, locale, { weekday: "short" }).slice(0, 2));
+  // Two letters are the same for every day in some languages, such as Arabic.
+  const weekday = new Set(headings).size === 7 ? headings : weeks[0].map((date) => inWords(date, locale, { weekday: "narrow" }));
+
   const arrow = (name: "left" | "right", label: string, months: number, allowed: boolean) => (
     <button
       type="button"
@@ -97,21 +110,21 @@ export function Calendar({
       <div className="flex items-center justify-between gap-2">
         {arrow("left", "Previous month", -1, canGoBack)}
         <p aria-live="polite" className="text-sm font-semibold">
-          {cursor.toLocaleDateString(locale, { month: "long", year: "numeric" })}
+          {inWords(cursor, locale, { month: "long", year: "numeric" })}
         </p>
         {arrow("right", "Next month", 1, canGoOn)}
       </div>
       <table
         role="grid"
-        aria-label={cursor.toLocaleDateString(locale, { month: "long", year: "numeric" })}
+        aria-label={inWords(cursor, locale, { month: "long", year: "numeric" })}
         onKeyDown={handleKeys}
         className="mt-1 border-collapse text-sm"
       >
         <thead>
           <tr>
-            {weeks[0].map((date) => (
-              <th key={date.getDay()} scope="col" abbr={date.toLocaleDateString(locale, { weekday: "long" })} className="h-8 text-xs font-medium text-cr-muted">
-                {date.toLocaleDateString(locale, { weekday: "short" }).slice(0, 2)}
+            {weeks[0].map((date, index) => (
+              <th key={date.getDay()} scope="col" abbr={inWords(date, locale, { weekday: "long" })} className="h-8 text-xs font-medium text-cr-muted">
+                {weekday[index]}
               </th>
             ))}
           </tr>
@@ -130,15 +143,19 @@ export function Calendar({
                       ref={isCursor ? focused : undefined}
                       type="button"
                       tabIndex={isCursor ? 0 : -1}
-                      aria-label={date.toLocaleDateString(locale, { dateStyle: "full" })}
+                      aria-label={inWords(date, locale, { dateStyle: "full" })}
                       aria-current={isSameDay(date, today) ? "date" : undefined}
                       aria-disabled={outside(date) || undefined}
                       data-chosen={isChosen ? "" : undefined}
                       data-between={isBetween ? "" : undefined}
-                      onClick={() => outside(date) || onChoose(date)}
+                      onClick={() => {
+                        if (outside(date)) return;
+                        setCursor(date);
+                        onChoose(date);
+                      }}
                       className="cr-focus grid size-9 cursor-pointer place-items-center rounded-cr tabular-nums focus-visible:relative hover:bg-cr-subtle aria-[current=date]:font-bold aria-[current=date]:underline aria-[current=date]:underline-offset-4 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 data-between:bg-cr-soft data-between:text-cr-on-soft data-chosen:bg-cr-primary data-chosen:text-cr-on-primary pointer-coarse:size-10 forced-colors:data-chosen:forced-color-adjust-none forced-colors:data-chosen:bg-[Highlight] forced-colors:data-chosen:text-[HighlightText]"
                     >
-                      {date.getDate()}
+                      {date.getDate().toLocaleString(locale)}
                     </button>
                   </td>
                 );

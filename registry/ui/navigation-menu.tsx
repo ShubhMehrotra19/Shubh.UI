@@ -41,6 +41,7 @@ export function NavigationMenuItem({
   children,
 }: {
   label: string;
+  /** Not used with children. Give that page a link in the panel. */
   href?: string;
   /** Marks the page someone is on. */
   active?: boolean;

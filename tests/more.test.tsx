@@ -22,6 +22,8 @@ import { Stepper } from "@/registry/ui/stepper";
 import { TagInput } from "@/registry/ui/tag-input";
 import { Toggle, ToggleGroup } from "@/registry/ui/toggle-group";
 import { TreeView } from "@/registry/ui/tree-view";
+import { Card } from "@/registry/ui/card";
+import { DatePicker } from "@/registry/ui/date-picker";
 import { violations } from "./axe";
 
 const form = () => screen.getByTestId("form") as HTMLFormElement;
@@ -252,7 +254,7 @@ describe("pagination", () => {
     expect(change).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole("button", { name: "Next page" }));
     expect(change).toHaveBeenCalledWith(2);
-    rerender(<Pagination page={1} count={3} getHref={(page) => `?page=${page}`} />);
+    rerender(<Pagination page={1} count={3} href="?page={page}" />);
     expect(screen.getByRole("link", { name: "Page 3" }).getAttribute("href")).toBe("?page=3");
   });
 });
@@ -308,4 +310,139 @@ test("progress says how far in words, and when it can't know", () => {
 test("a live alert is read out", () => {
   render(<Alert live tone="danger" title="It broke" />);
   expect(screen.getByRole("alert").textContent).toBe("It broke");
+});
+
+describe("what the second review found", () => {
+  test("taking all leaves a locked choice as it was", async () => {
+    const options = [{ value: "a", label: "A" }, { value: "b", label: "B" }, { value: "c", label: "C", disabled: true }];
+    const change = vi.fn();
+    render(<CheckboxGroup label="Topics" allLabel="All" defaultValue={["c", "a"]} options={options} onValueChange={(value) => change([...value].sort())} />);
+    const all = screen.getByRole("checkbox", { name: "All" });
+    expect(all.getAttribute("aria-checked")).toBe("mixed");
+    await userEvent.click(all);
+    expect(change).toHaveBeenLastCalledWith(["a", "b", "c"]);
+    expect(all.getAttribute("aria-checked")).toBe("true");
+    await userEvent.click(all);
+    expect(change).toHaveBeenLastCalledWith(["c"]);
+  });
+
+  test("dates can be written as text, which means the same day everywhere", async () => {
+    show(<><DatePicker label="Day" name="day" defaultValue="2026-02-06" min="2026-02-03" /><DateRangePicker label="Stay" fromName="from" toName="to" defaultValue={{ from: "2026-02-06", to: "2026-02-09" }} /></>);
+    expect([sent("day"), sent("from"), sent("to")]).toEqual([["2026-02-06"], ["2026-02-06"], ["2026-02-09"]]);
+    await userEvent.click(screen.getByRole("button", { name: /^Day/ }));
+    expect((await screen.findByRole("button", { name: /February 2, 2026/ })).getAttribute("aria-disabled")).toBe("true");
+    expect(screen.getByRole("button", { name: /February 3, 2026/ }).getAttribute("aria-disabled")).toBeNull();
+  });
+
+  test.each(["en-US", "ar", "he", "fa-IR", "ja"])("weekday headings differ in %s, over a Gregorian month", async (locale) => {
+    render(<DatePicker label="Day" defaultValue="2026-02-06" locale={locale} />);
+    await userEvent.click(screen.getByRole("button", { name: /^Day/ }));
+    const headings = (await screen.findAllByRole("columnheader")).map((cell) => cell.textContent);
+    expect(new Set(headings).size).toBeGreaterThan(locale === "fa-IR" ? 5 : 6);
+    const month = new Date(2026, 1, 6).toLocaleDateString(locale, { month: "long", year: "numeric", calendar: "gregory" });
+    expect(screen.getByRole("grid").getAttribute("aria-label")).toBe(month);
+  });
+
+  test("arrow keys go on from the day just clicked", async () => {
+    render(<DateRangePicker label="Stay" defaultValue={{ from: "2026-02-03", to: "2026-02-05" }} />);
+    await userEvent.click(screen.getByRole("button", { name: /^Stay/ }));
+    await userEvent.click(await screen.findByRole("button", { name: /February 10, 2026/ }));
+    await userEvent.keyboard("{ArrowRight}");
+    expect(document.activeElement?.getAttribute("aria-label")).toContain("February 11, 2026");
+  });
+
+  test("a half-typed tag waits for the mouse to come up, then counts", async () => {
+    const user = userEvent.setup();
+    const change = vi.fn();
+    render(<><TagInput label="Tags" onValueChange={change} /><button type="button">Send</button></>);
+    await user.type(screen.getByLabelText("Tags"), "moon");
+    await user.pointer({ keys: "[MouseLeft>]", target: screen.getByRole("button", { name: "Send" }) });
+    expect(change).not.toHaveBeenCalled();
+    await user.pointer({ keys: "[/MouseLeft]", target: screen.getByRole("button", { name: "Send" }) });
+    expect(change).toHaveBeenCalledWith(["moon"]);
+  });
+
+  test("tags that didn't fit stay separate", async () => {
+    show(<TagInput label="Tags" name="tags" max={3} defaultValue={["a", "b"]} />);
+    const box = screen.getByLabelText<HTMLInputElement>("Tags");
+    await userEvent.type(box, "c,d,e");
+    expect(box.value).toBe("d,e");
+    await userEvent.click(screen.getByRole("button", { name: "Remove a" }));
+    await userEvent.click(screen.getByRole("button", { name: "Remove b" }));
+    await userEvent.type(box, "{Enter}");
+    expect(sent("tags")).toEqual(["c", "d", "e"]);
+  });
+
+  test("the last page keeps the keyboard's place", async () => {
+    function Example() {
+      const [page, setPage] = useState(2);
+      return <Pagination page={page} count={3} href="?page={page}" onPageChange={setPage} />;
+    }
+    render(<Example />);
+    const next = screen.getByRole("link", { name: "Next page" });
+    next.focus();
+    await userEvent.keyboard("{Enter}");
+    expect(document.activeElement?.getAttribute("aria-label")).toBe("Next page");
+    expect(document.activeElement?.getAttribute("aria-disabled")).toBe("true");
+  });
+
+  test("an alert dialog closed by its parent starts afresh", async () => {
+    let fail = (_: Error) => {};
+    function Example() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>Open</button>
+          <AlertDialog open={open} onOpenChange={setOpen} title="Delete?" description="Gone." confirmLabel="Delete it" onConfirm={() => {
+            setOpen(false);
+            return new Promise((_, reject) => (fail = reject));
+          }} />
+        </>
+      );
+    }
+    render(<Example />);
+    const openAgain = async () => {
+      await userEvent.click(screen.getByRole("button", { name: "Open" }));
+      return screen.findByRole("alertdialog");
+    };
+    await openAgain();
+    await userEvent.click(screen.getByRole("button", { name: "Delete it" }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    await openAgain();
+    expect(screen.getByRole("button", { name: "Cancel" }).getAttribute("aria-disabled")).toBeNull();
+    await act(async () => fail(new Error("late")));
+    expect(screen.queryByText("That didn't work. Try again.")).toBeNull();
+    expect(screen.getByRole("alertdialog")).toBeTruthy();
+  });
+
+  test("an alert dialog waits for anything that can be awaited", async () => {
+    const work = { then: (_: unknown, reject: (error: Error) => void) => reject(new Error("no")) } as unknown as Promise<void>;
+    render(<AlertDialog trigger={<Button>Delete</Button>} title="Delete?" description="Gone." confirmLabel="Delete it" onConfirm={() => work} />);
+    await userEvent.click(screen.getByRole("button", { name: "Delete" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Delete it" }));
+    expect(await screen.findByText("That didn't work. Try again.")).toBeTruthy();
+  });
+
+  test("a number out of range is sent as shown, so the browser can object", async () => {
+    show(<NumberField label="Guests" name="guests" max={10} />);
+    await userEvent.type(screen.getByLabelText("Guests"), "500");
+    await userEvent.tab();
+    expect((screen.getByLabelText("Guests") as HTMLInputElement).value).toBe("500");
+    expect(sent("guests")).toEqual(["500"]);
+    expect(form().checkValidity()).toBe(false);
+  });
+
+  test("a rating without a name adds nothing to the form", async () => {
+    show(<Rating label="Visit" />);
+    await userEvent.click(screen.getByRole("radio", { name: "3 of 5" }));
+    expect([...new FormData(form()).keys()]).toEqual([]);
+    await userEvent.click(screen.getByRole("radio", { name: "4 of 5" }));
+    expect(screen.getAllByRole<HTMLInputElement>("radio").filter((star) => star.checked)).toHaveLength(1);
+  });
+
+  test("a card shows a description alone, and progress of nothing isn't NaN", () => {
+    render(<><Card description="Only this" /><Progress label="Files" value={0} max={0} /></>);
+    expect(screen.getByText("Only this")).toBeTruthy();
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).toBe("0%");
+  });
 });

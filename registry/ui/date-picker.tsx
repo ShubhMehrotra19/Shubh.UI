@@ -2,7 +2,7 @@
 
 import { Popover } from "@base-ui/react/popover";
 import { useRef, useState } from "react";
-import { Calendar, dayOf, toField } from "@/registry/lib/calendar";
+import { Calendar, dayOf, inWords, toField, type Day } from "@/registry/lib/calendar";
 import { cn } from "@/registry/lib/cn";
 import { control, Field, useField, type FieldProps } from "@/registry/lib/field";
 import { Icon } from "@/registry/lib/icons";
@@ -11,14 +11,15 @@ import { useFormReset } from "@/registry/lib/use-form-reset";
 import { useOwnValue } from "@/registry/lib/use-own-value";
 
 export type DatePickerProps = FieldProps & {
-  value?: Date | null;
-  defaultValue?: Date;
+  /** A Date, or text such as `2026-02-06`. Use text for a day that comes from a server. */
+  value?: Day | null;
+  defaultValue?: Day;
   /** Gives `null` when the date is cleared. */
   onValueChange?: (value: Date | null) => void;
   /** The first day that can be chosen. The time of day is ignored. */
-  min?: Date;
+  min?: Day;
   /** The last day that can be chosen. The time of day is ignored. */
-  max?: Date;
+  max?: Day;
   placeholder?: string;
   /** Sent with a form as `2026-02-06`. */
   name?: string;
@@ -55,7 +56,8 @@ export function DatePicker({
 }: DatePickerProps) {
   const field = useField({ id, hint, error });
   const [open, setOpen] = useState(false);
-  const [chosen, setOwn] = useOwnValue(value, defaultValue ?? null);
+  const [day, setOwn] = useOwnValue<Day>(value, defaultValue ?? null);
+  const chosen = day ? dayOf(day) : null;
   const trigger = useRef<HTMLButtonElement>(null);
   useFormReset(field.id, () => setOwn(defaultValue ?? null));
   const focused = useRef<HTMLButtonElement>(null);
@@ -84,7 +86,7 @@ export function DatePicker({
           )}
         >
           <span id={`${field.id}-value`} className={cn("min-w-0 truncate", !chosen && "text-cr-muted")}>
-            {chosen ? chosen.toLocaleDateString(locale, { dateStyle: "long" }) : placeholder}
+            {chosen ? inWords(chosen, locale, { dateStyle: "long" }) : placeholder}
           </span>
           <Icon name="calendar" className="text-cr-muted" />
         </Popover.Trigger>
@@ -95,8 +97,8 @@ export function DatePicker({
                 from={chosen}
                 to={chosen}
                 focused={focused}
-                min={min && dayOf(min)}
-                max={max && dayOf(max)}
+                min={min ? dayOf(min) : undefined}
+                max={max ? dayOf(max) : undefined}
                 locale={locale}
                 weekStartsOn={weekStartsOn}
                 onChoose={choose}

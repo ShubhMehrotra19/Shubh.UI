@@ -1,5 +1,5 @@
 import { add, firstTime, RULES } from "@/lib/describe";
-import { originOf } from "@/lib/origin";
+import { caching, originOf } from "@/lib/origin";
 import { components, groups } from "@/lib/registry";
 import { site } from "@/lib/site";
 
@@ -15,5 +15,5 @@ export function GET(request: Request) {
     ...groups.map((group) => `## ${group}\n\n${components.filter((component) => component.group === group)
       .map(({ name, title, purpose }) => `- [${title}](${origin}/ai/${name}.md): ${purpose}`).join("\n")}`),
   ].join("\n\n");
-  return new Response(`${text}\n`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  return new Response(`${text}\n`, { headers: { ...caching, "Content-Type": "text/plain; charset=utf-8" } });
 }

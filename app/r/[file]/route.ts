@@ -1,9 +1,9 @@
 import { skill } from "@/lib/describe";
-import { originOf } from "@/lib/origin";
+import { caching, originOf } from "@/lib/origin";
 import { components, findComponent, theme } from "@/lib/registry";
 
 const item = (body: object, status = 200) =>
-  Response.json({ $schema: "https://ui.shadcn.com/schema/registry-item.json", type: "registry:item", ...body }, { status });
+  Response.json({ $schema: "https://ui.shadcn.com/schema/registry-item.json", type: "registry:item", ...body }, { status, headers: caching });
 const file = (path: string, content: string, target = path) => ({ path, type: "registry:file", target, content });
 
 /** What `npx shadcn add` reads: a component's files and packages, the theme, or the skill for AI tools. */

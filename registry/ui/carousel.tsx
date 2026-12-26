@@ -16,6 +16,7 @@ export type CarouselProps = {
 /** Slides to swipe, scroll or step through. It never moves by itself. */
 export function Carousel({ "aria-label": name, children, slideClassName, className }: CarouselProps) {
   const track = useRef<HTMLUListElement>(null);
+  const heading = useRef<number | null>(null);
   const slides = Children.toArray(children);
   const [current, setCurrent] = useState(0);
   const [ends, setEnds] = useState({ start: true, end: slides.length < 2 });
@@ -36,22 +37,38 @@ export function Carousel({ "aria-label": name, children, slideClassName, classNa
       setCurrent(end && moved > 2 ? gaps.length - 1 : gaps.indexOf(Math.min(...gaps)));
       setEnds({ start: moved <= 2, end });
     }
+    let rest: ReturnType<typeof setTimeout>;
+    function handleScroll() {
+      read();
+      clearTimeout(rest);
+      rest = setTimeout(() => (heading.current = null), 150);
+    }
     read();
-    list.addEventListener("scroll", read, { passive: true });
+    list.addEventListener("scroll", handleScroll, { passive: true });
     const observer = new ResizeObserver(read);
     observer.observe(list);
     return () => {
-      list.removeEventListener("scroll", read);
+      clearTimeout(rest);
+      list.removeEventListener("scroll", handleScroll);
       observer.disconnect();
     };
   }, [slides.length]);
 
+  /** Goes to the next slide edge from where the last press was heading, so quick presses all count. */
   function step(by: number) {
     const list = track.current;
-    if (!list) return;
-    const first = list.children[0]?.getBoundingClientRect();
-    const second = list.children[1]?.getBoundingClientRect();
-    if (first && second) list.scrollBy({ left: by * (second.left - first.left) });
+    const first = list?.children[0]?.getBoundingClientRect();
+    if (!list || !first) return;
+    const rtl = getComputedStyle(list).direction === "rtl";
+    const from = heading.current ?? Math.abs(list.scrollLeft);
+    const edges = [...list.children].map((slide) => {
+      const box = slide.getBoundingClientRect();
+      return Math.abs(rtl ? first.right - box.right : box.left - first.left);
+    });
+    const next = by > 0 ? edges.find((edge) => edge > from + 2) : edges.findLast((edge) => edge < from - 2);
+    if (next === undefined) return;
+    heading.current = Math.min(next, list.scrollWidth - list.clientWidth);
+    list.scrollTo({ left: rtl ? -heading.current : heading.current });
   }
 
   const arrow = (icon: "left" | "right", label: string, by: number, blocked: boolean) => (

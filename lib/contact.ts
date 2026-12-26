@@ -29,9 +29,9 @@ export function emailSettings() {
 const HOUR = 3_600_000;
 let sent: { visitor: string | null; time: number }[] = [];
 
-/** Who is asking, from headers the host sets itself. A visitor can write the start of `x-forwarded-for`, but not its end. */
+/** Who is asking. Vercel sets its own header; elsewhere, only the end of `x-forwarded-for` is written by the host. */
 export const visitorOf = (headers: Headers) =>
-  headers.get("x-vercel-forwarded-for") ?? headers.get("x-real-ip") ?? headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() ?? null;
+  (process.env.VERCEL ? headers.get("x-vercel-forwarded-for") : null) ?? headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() ?? null;
 
 /**
  * Five messages an hour from one visitor and fifty from everyone. Kept in memory, so it is a brake and not a wall.

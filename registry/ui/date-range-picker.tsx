@@ -2,7 +2,7 @@
 
 import { Popover } from "@base-ui/react/popover";
 import { useRef, useState } from "react";
-import { Calendar, dayOf, toField } from "@/registry/lib/calendar";
+import { Calendar, dayOf, inWords, toField, type Day } from "@/registry/lib/calendar";
 import { cn } from "@/registry/lib/cn";
 import { control, Field, useField, type FieldProps } from "@/registry/lib/field";
 import { Icon } from "@/registry/lib/icons";
@@ -13,12 +13,13 @@ import { useOwnValue } from "@/registry/lib/use-own-value";
 export type DateRange = { from: Date; to: Date };
 
 export type DateRangePickerProps = FieldProps & {
-  value?: DateRange | null;
-  defaultValue?: DateRange;
+  /** Each end is a Date, or text such as `2026-02-06`. Use text for days that come from a server. */
+  value?: { from: Day; to: Day } | null;
+  defaultValue?: { from: Day; to: Day };
   /** Runs when both days are chosen, and with `null` when they are cleared. */
   onValueChange?: (value: DateRange | null) => void;
-  min?: Date;
-  max?: Date;
+  min?: Day;
+  max?: Day;
   placeholder?: string;
   /** Sends the first day under this name, as `2026-02-06`. */
   fromName?: string;
@@ -54,12 +55,13 @@ export function DateRangePicker({
 }: DateRangePickerProps) {
   const field = useField({ id, hint, error });
   const [open, setOpen] = useState(false);
-  const [chosen, setOwn] = useOwnValue(value, defaultValue ?? null);
+  const [days, setOwn] = useOwnValue<{ from: Day; to: Day }>(value, defaultValue ?? null);
+  const chosen = days ? { from: dayOf(days.from), to: dayOf(days.to) } : null;
   /** The first day, while waiting for the last. */
   const [first, setFirst] = useState<Date | null>(null);
   const focused = useRef<HTMLButtonElement>(null);
   useFormReset(field.id, () => setOwn(defaultValue ?? null));
-  const inWords = (date: Date) => date.toLocaleDateString(locale, { dateStyle: "medium" });
+  const short = (date: Date) => inWords(date, locale, { dateStyle: "medium" });
 
   function finish(next: DateRange | null) {
     setOwn(next);
@@ -90,7 +92,7 @@ export function DateRangePicker({
           )}
         >
           <span id={`${field.id}-value`} className={cn("min-w-0 truncate", !chosen && "text-cr-muted")}>
-            {chosen ? `${inWords(chosen.from)} to ${inWords(chosen.to)}` : placeholder}
+            {chosen ? `${short(chosen.from)} to ${short(chosen.to)}` : placeholder}
           </span>
           <Icon name="calendar" className="text-cr-muted" />
         </Popover.Trigger>
@@ -101,8 +103,8 @@ export function DateRangePicker({
                 from={first ?? chosen?.from ?? null}
                 to={first ?? chosen?.to ?? null}
                 focused={focused}
-                min={min && dayOf(min)}
-                max={max && dayOf(max)}
+                min={min ? dayOf(min) : undefined}
+                max={max ? dayOf(max) : undefined}
                 locale={locale}
                 weekStartsOn={weekStartsOn}
                 onChoose={(day) => {
@@ -111,7 +113,7 @@ export function DateRangePicker({
                 }}
               />
               <p role="status" className="min-h-5 text-center text-sm text-cr-muted">
-                {first ? `From ${inWords(first)}. Now the last day.` : "Choose the first day."}
+                {first ? `From ${short(first)}. Now the last day.` : "Choose the first day."}
               </p>
               {chosen && !first && (
                 <button
