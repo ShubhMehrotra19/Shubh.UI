@@ -5,7 +5,7 @@
 
 # Crescent
 
-React and Tailwind CSS components that become code in your own project. There are 55, from buttons and forms to data tables and navigation, in light and dark.
+React and Tailwind CSS components that become code in your own project. There are 67, from buttons and forms to data tables and animated text, in light and dark.
 
 [See them all](https://shubh-ui.vercel.app/components) · [Read the guide](https://shubh-ui.vercel.app/docs)
 
@@ -85,4 +85,4 @@ The contact form needs a [Resend](https://resend.com) account. [.env.example](.e
 
 ## License
 
-[MIT](LICENSE). The website's font, Schibsted Grotesk, has [its own license](app/fonts/OFL.txt).
+[MIT](LICENSE). The components under Motion install [GSAP](https://gsap.com), which is free but has [its own license](https://gsap.com/standard-license). The website's font, Schibsted Grotesk, has [its own license](app/fonts/OFL.txt).

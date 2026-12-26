@@ -9,7 +9,7 @@ import ts from "typescript";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path) => readFileSync(join(root, path), "utf8").replace(/\r\n/g, "\n");
-const groups = ["Actions", "Forms", "Overlays", "Navigation", "Display"];
+const groups = ["Actions", "Forms", "Overlays", "Navigation", "Display", "Motion"];
 
 /** Base UI options that are rarely needed, or that Crescent sets itself. */
 const hidden = new Set(["render", "style", "className", "nativeButton", "actionsRef", "handle", "key", "ref", "children",

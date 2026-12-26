@@ -12,6 +12,10 @@ Element.prototype.scrollIntoView ??= () => {};
 Element.prototype.getAnimations ??= () => [];
 globalThis.PointerEvent ??= MouseEvent as unknown as typeof PointerEvent;
 
+globalThis.IntersectionObserver ??= Observer as unknown as typeof IntersectionObserver;
+// Asks for less motion, so components show their resting state. A test that wants motion says so.
+globalThis.matchMedia ??= ((query: string) => ({ matches: false, media: query, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })) as unknown as typeof matchMedia;
+
 afterEach(cleanup);
 
 // Someone using a component would see these in their own console.

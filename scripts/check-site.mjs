@@ -4,6 +4,7 @@
  */
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
+import { availableParallelism } from "node:os";
 import { chromium } from "playwright-core";
 
 const shots = process.argv[2];
@@ -75,7 +76,8 @@ async function look(path, width, scheme) {
     }
     scrollTo(0, 0);
   });
-  await page.waitForLoadState("networkidle");
+  // Asks the samples themselves: with several, the browser's own "network idle" may never come.
+  await page.waitForFunction(() => [...document.querySelectorAll("iframe[src]")].every(({ contentDocument: inside }) => inside?.readyState === "complete" && inside.URL !== "about:blank"));
   await page.waitForTimeout(300);
   await page.screenshot({ path: `${shots}/site-${path.replaceAll("/", "-").slice(1) || "home"}-${width}-${scheme}.png`, fullPage: true });
   await context.close();
@@ -179,6 +181,51 @@ async function scene() {
   await context.close();
 }
 
+/** The home page's motion: late, out of the way, and finished when it stops. */
+async function motion() {
+  const { context, page } = await open("/");
+  const site = [];
+  page.on("response", (response) => response.frame() === page.mainFrame() && response.url().endsWith(".js") && site.push(response.text().catch(() => "")));
+  await page.reload({ waitUntil: "networkidle" });
+  const loaded = async () => (await Promise.all(site)).some((code) => code.includes("GreenSock") || code.includes("_gsap"));
+  check(site.length > 0 && !(await loaded()), "the home page loads GSAP before it is needed");
+  const row = page.locator("#blocks + dl > div").last();
+  await page.locator("#motion").scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector("#blocks + dl > div:last-child").style.opacity === "0", null, { timeout: 5000 })
+    .catch(() => problems.push("the component list doesn't wait to rise"));
+  check(await loaded(), "the check can't recognize GSAP");
+  await row.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => [...document.querySelectorAll("#blocks + dl > div")].every((part) => !part.style.opacity && !part.style.transform), null, { timeout: 5000 })
+    .catch(() => problems.push("the component list doesn't finish rising"));
+
+  const frame = page.locator('iframe[title^="A list of moons"]');
+  await frame.scrollIntoViewIfNeeded();
+  const app = page.frameLocator('iframe[title^="A list of moons"]');
+  await app.getByRole("button", { name: "Size" }).click();
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: `${shots}/site-moons-moving.png` });
+  await page.waitForTimeout(1300);
+  const rows = await app.getByRole("list", { name: "Moons" }).getByRole("listitem").evaluateAll((all) => all.map((item) => [item.textContent, item.style.transform, item.getBoundingClientRect().top]));
+  check(rows[0][0].includes("Ganymede") && rows[0][0].includes("5,268") && rows.every(([, moved], index) => !moved && (!index || rows[index][2] > rows[index - 1][2])), `the moons don't sort by size: ${JSON.stringify(rows)}`);
+  check((await app.getByRole("heading", { level: 1 }).evaluate((node) => node.childElementCount)) === 0, "the revealed headline stays split");
+  await page.screenshot({ path: `${shots}/site-moons.png` });
+  await context.close();
+}
+
+async function lessMotion() {
+  const { context, page } = await open("/", { reducedMotion: "reduce" });
+  await page.locator("#blocks + dl > div").last().scrollIntoViewIfNeeded();
+  await page.locator('iframe[title^="A list of moons"]').scrollIntoViewIfNeeded();
+  const app = page.frameLocator('iframe[title^="A list of moons"]');
+  const ring = app.locator("[data-ring]");
+  await ring.waitFor();
+  await page.waitForTimeout(500);
+  check((await ring.evaluate((node) => getComputedStyle(node).transform)) === "none", "the moons go around for people who want less motion");
+  check(await page.evaluate(() => [...document.querySelectorAll("#blocks + dl > div")].every((part) => !part.style.opacity)), "the component list hides for people who want less motion");
+  check(!(await app.getByRole("button", { name: "Pause" }).isVisible()), "a pause button shows with nothing to pause");
+  await context.close();
+}
+
 async function addresses() {
   const status = async (path) => { const r = await fetch(url + path, { redirect: "manual" }); return `${r.status} ${r.headers.get("location") ?? ""}`.trim(); };
   for (const [path, expected] of [
@@ -244,18 +291,20 @@ try {
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
   browser = await chromium.launch({ executablePath: browserPath });
-  const half = Math.ceil(components.length / 2);
+  const roomy = availableParallelism() >= 12;
+  const lanes = roomy ? 5 : 2;
   // A few at a time, so the pages don't fight over the processor and time out.
   const looks = main.flatMap((path) => [360, 768, 1440].flatMap((width) => ["light", "dark"].map((mode) => [path, width, mode])));
-  await Promise.all(Array.from({ length: 5 }, async () => {
+  await Promise.all(Array.from({ length: roomy ? 9 : 5 }, async () => {
     for (let next; (next = looks.shift());) await settle(next.join(" "), look(...next));
   }));
   await Promise.all([
-    settle("samples", samples(components.slice(0, half))),
-    settle("samples", samples(components.slice(half))),
+    ...Array.from({ length: lanes }, (_, lane) => settle("samples", samples(components.filter((_, index) => index % lanes === lane)))),
     settle("component page", componentPage()),
     settle("search", searching()),
     settle("scene", scene()),
+    settle("motion", motion()),
+    settle("less motion", lessMotion()),
     settle("addresses", addresses()),
     settle("contact", contact()),
     settle("no scripts", withoutScripts()),

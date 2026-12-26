@@ -14,6 +14,7 @@ const parts = [
   { id: "start", title: "Start" },
   { id: "theming", title: "Theming" },
   { id: "dark-mode", title: "Dark mode" },
+  { id: "motion", title: "Motion" },
   { id: "ai", title: "AI tools" },
   { id: "rules", title: "Design rules" },
 ];
@@ -138,6 +139,21 @@ export default function GuidePage() {
           <p>
             If only part of a page is dark, menus and dialogs opened from it are still drawn at the end of the page.
             Pass that part as their <code className="site-code">container</code> and they match it.
+          </p>
+        </Part>
+
+        <Part id="motion" title="Motion">
+          <p>
+            Most components move with plain CSS. The ones under Motion in <a href="/components" className="site-focus site-link">the list</a> use
+            GSAP, which the command installs for you.
+          </p>
+          <p>
+            They stay still for people who ask their device for less motion, and anything that keeps moving has a pause
+            button. What a page shows first is never hidden to be animated in, so nobody waits for it.
+          </p>
+          <p>
+            GSAP is free, for commercial work too, but it isn&rsquo;t MIT like Crescent. It has <a href="https://gsap.com/standard-license" className="site-focus site-link">its own license</a>,
+            which mainly rules out no-code animation builders that compete with Webflow.
           </p>
         </Part>
 

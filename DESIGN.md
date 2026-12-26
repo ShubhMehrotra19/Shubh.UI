@@ -21,6 +21,7 @@ The frame around the components. It stays quiet so they bring the color. Its val
 - **Focus:** `site-focus`.
 - **Code:** `site-code`. Keywords are bold, comments are quiet, and there is no color.
 - **Loading:** nothing covers the page or plays before it. The first screen shows at once, and an empty sample shows the moon only after a noticeable wait.
+- **Motion:** one effect, the component list rising as you scroll to it (`Rise`). GSAP loads only when the list is close. Anything livelier belongs in a `Frame`.
 - **Actions:** `site-button` once per part of a page, `site-link` for the rest.
 
 ## The components
@@ -31,6 +32,7 @@ What people install. Their values are in `registry/theme/crescent.css` and start
 - **Shape:** 6px corners. Only floating things have a shadow.
 - **Type:** they inherit the project's font. Samples use a plain system font.
 - **Pictures keep their own colors.** The sun is yellow and the moon is gray in every theme; only the sky behind them follows the mode.
+- **Motion:** GSAP, through `registry/lib/motion.tsx`. Its hooks handle reduced motion, pausing and cleaning up. Whatever loops has a pause button.
 - **Focus:** `cr-focus`.
 
 On the site, show components only through `Frame`, which gives them a page and styles of their own. The one exception is the sun and moon toggle, which is part of the site.

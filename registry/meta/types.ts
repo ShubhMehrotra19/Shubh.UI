@@ -2,7 +2,7 @@
 export type Meta = {
   name: string;
   title: string;
-  group: "Actions" | "Forms" | "Overlays" | "Navigation" | "Display";
+  group: "Actions" | "Forms" | "Overlays" | "Navigation" | "Display" | "Motion";
   /** One sentence. */
   purpose: string;
   use: string[];
