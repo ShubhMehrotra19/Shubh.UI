@@ -245,8 +245,11 @@ try {
   }
   browser = await chromium.launch({ executablePath: browserPath });
   const half = Math.ceil(components.length / 2);
-  // Two rounds, so the pages don't fight over the processor and time out.
-  await Promise.all(main.flatMap((path) => [360, 768, 1440].flatMap((width) => ["light", "dark"].map((mode) => settle(`${path} ${width} ${mode}`, look(path, width, mode))))));
+  // A few at a time, so the pages don't fight over the processor and time out.
+  const looks = main.flatMap((path) => [360, 768, 1440].flatMap((width) => ["light", "dark"].map((mode) => [path, width, mode])));
+  await Promise.all(Array.from({ length: 5 }, async () => {
+    for (let next; (next = looks.shift());) await settle(next.join(" "), look(...next));
+  }));
   await Promise.all([
     settle("samples", samples(components.slice(0, half))),
     settle("samples", samples(components.slice(half))),

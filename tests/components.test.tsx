@@ -94,7 +94,7 @@ test("Tabs move with the arrow keys", async () => {
   const preview = screen.getByRole("tab", { name: "Preview" });
   expect(document.activeElement).toBe(preview);
   await waitFor(() => expect(preview.getAttribute("aria-selected")).toBe("true"));
-  expect(screen.getByRole("tabpanel").textContent).toBe("Result");
+  await waitFor(() => expect(screen.getByRole("tabpanel").textContent).toBe("Result"));
   expect(await violations()).toEqual([]);
 });
 
