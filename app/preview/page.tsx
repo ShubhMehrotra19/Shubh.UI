@@ -1,18 +1,12 @@
-import { Logo, Wordmark, type LogoVariant } from "@/components/brand/Logo";
+import { Logo, Wordmark } from "@/components/brand/Logo";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { LazySpecimens } from "./LazySpecimens";
-import { ThemeSwitch } from "./ThemeSwitch";
-
-const logos: { variant: LogoVariant; name: string; note: string }[] = [
-  { variant: "plain", name: "A. Plain crescent", note: "The simplest. One shape, one color." },
-  { variant: "moon", name: "B. Crescent and moon", note: "Uses the yellow, so it stands out most." },
-  { variant: "letter", name: "C. The letter c", note: "The moon is the first letter of the name." },
-];
 
 const colors: { name: string; use: string; className: string }[] = [
-  { name: "Primary", use: "The main button", className: "bg-cr-primary text-cr-on-primary" },
-  { name: "Moon", use: "Small highlights", className: "bg-cr-moon text-cr-on-moon" },
-  { name: "Ink", use: "Text", className: "bg-cr-ink text-cr-surface" },
-  { name: "Subtle", use: "Quiet buttons", className: "bg-cr-subtle text-cr-ink" },
+  { name: "Royal purple", use: "The main button", className: "bg-cr-primary text-cr-on-primary" },
+  { name: "Gold", use: "Highlights and offers", className: "bg-cr-gold text-cr-on-gold" },
+  { name: "Soft purple", use: "Other buttons", className: "bg-cr-soft text-cr-on-soft" },
+  { name: "Ink", use: "Text", className: "bg-cr-ink text-cr-canvas" },
   { name: "Surface", use: "Fields and dialogs", className: "bg-cr-surface text-cr-ink" },
   { name: "Danger", use: "Errors and deleting", className: "bg-cr-danger text-cr-on-danger" },
 ];
@@ -23,28 +17,27 @@ export default function PreviewPage() {
   return (
     <main className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
       <header className="flex flex-wrap items-center justify-between gap-4 py-6">
-        <h1 className="text-lg font-semibold">Crescent preview</h1>
-        <ThemeSwitch />
+        <Wordmark />
+        <ThemeToggle />
       </header>
 
-      <section aria-labelledby="logos" className="pt-12 sm:pt-16">
-        <h2 id="logos" className={heading}>Choose a logo</h2>
-        <ul className="mt-10 grid gap-x-10 gap-y-16 md:grid-cols-3">
-          {logos.map(({ variant, name, note }) => (
-            <li key={variant} className="min-w-0">
-              <Logo variant={variant} className="-ml-2 size-28 text-cr-primary sm:size-36 [.dark_&]:text-cr-ink" />
-              <Wordmark variant={variant} className="mt-10 flex text-4xl" />
-              <div className="mt-8 flex items-center gap-5">
-                <Logo variant={variant} className="size-8" />
-                <Logo variant={variant} className="size-6" />
-                <Logo variant={variant} className="size-4" />
-                <Wordmark variant={variant} mono className="ml-2 text-lg" />
-              </div>
-              <h3 className="mt-8 font-semibold">{name}</h3>
-              <p className="mt-1 text-sm text-cr-muted">{note}</p>
-            </li>
-          ))}
-        </ul>
+      <section aria-labelledby="logo" className="pt-12 sm:pt-16">
+        <h1 id="logo" className={heading}>The logo</h1>
+        <div className="mt-8 grid overflow-hidden rounded-cr md:grid-cols-[2fr_1fr]">
+          <div className="grid min-h-72 place-items-center bg-cr-primary p-8 text-cr-on-primary">
+            <Wordmark className="text-6xl sm:text-8xl" />
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-1">
+            <div className="grid min-h-36 place-items-center bg-cr-gold text-cr-on-gold">
+              <Logo className="size-16" />
+            </div>
+            <div className="flex min-h-36 items-center justify-center gap-5 bg-cr-ink text-cr-canvas">
+              <Logo className="size-10" />
+              <Logo className="size-6" />
+              <Logo className="size-4" />
+            </div>
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="colors" className="pt-24">

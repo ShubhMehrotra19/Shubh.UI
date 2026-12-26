@@ -23,15 +23,19 @@ const pairs: [string, string, number][] = [
   ["muted", "subtle", 4.5],
   ["on-primary", "primary", 4.5],
   ["on-primary", "primary-hover", 4.5],
-  ["on-moon", "moon", 4.5],
+  ["on-gold", "gold", 4.5],
+  ["on-gold", "gold-hover", 4.5],
+  ["on-soft", "soft", 4.5],
+  ["on-soft", "soft-hover", 4.5],
   ["on-danger", "danger", 4.5],
   ["danger", "surface", 4.5],
   ["danger", "canvas", 4.5],
+  ["primary", "canvas", 2.5],
   ["focus", "canvas", 3],
   ["focus", "surface", 3],
   ["control", "surface", 3],
   // The switch knob on its track, on and off.
-  ["moon", "primary", 3],
+  ["gold", "primary", 3],
   ["on-primary", "control", 3],
 ];
 

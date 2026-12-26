@@ -58,14 +58,15 @@ The components are also published in shadcn's registry format, so that route wor
 
 - Product: **Crescent**. Wordmark: lowercase "crescent". Page titles: "Crescent UI".
 - npm: `crescent-ui` (returned 404, so looks free, on 2026-12-26; `crescent` is taken). Procore has an internal-looking package, `@procore/crescent`; check for trademark and domain conflicts before publishing.
-- Logo: a crescent moon from two circles, readable at 16px and in one color. The preview page shows three variations: the plain crescent, the crescent holding a small yellow disc, and a crescent formed by the letter "c". Shubh picks one.
+- Logo, chosen by Shubh: a crescent turned to the side, which stands in for the first "c" of the wordmark. One shape, one color.
 
 ## Look
 
-- **Color:** deep teal for the brand and actions, white and cool near-white surfaces, near-black teal text, moonlight yellow only as a small highlight. All neutrals share the teal hue. Red is only for errors and destructive actions.
-- **Surfaces:** flat, with crisp small corners (about 6px). Only things that float (menus, dialogs, toasts) have a shadow, tinted teal.
+- **Color, chosen by Shubh:** royal purple for the brand and actions, gold for highlights and rare offers, ivory (light) or near black `#0A0A0A` (dark) for backgrounds, and `#A5A5A5` for quieter text on black. Red is only for errors and destructive actions. Purple is always solid, never a gradient or a glow.
+- **Buttons are colorful:** primary is purple, gold stands out from it, secondary is a soft purple. Quiet gray buttons are not a variant; `ghost` has no background.
+- **Surfaces:** flat, with crisp small corners (about 6px). Only things that float (menus, dialogs, toasts) have a shadow, tinted purple in light mode.
 - **Type:** Schibsted Grotesk for the site, and a monospaced font with slashed zeros for code *(call)*. Installed components inherit the project's own font.
-- **Modes:** light, dark and system, set before first paint.
+- **Modes:** light, dark and system, set before first paint. The switch is a small sky: a sun and clouds by day, a cratered crescent among stars by night, with "Match system" beside it.
 - **Theming:** every color, the corner size and the fonts are CSS variables under Tailwind 4's `@theme`. Rebranding means changing those few values. Components never contain raw color values.
 - **Living beside other themes** *(call)*: Crescent's variables and classes carry a `cr-` prefix, and files go in `components/crescent/`. Existing themes and shadcn components stay untouched, and a Crescent component never imports someone else's button. The theming docs show how to point Crescent's colors at an existing brand.
 - **Dark mode for users** *(call)*: installed components follow a `.dark` class, as most projects do. The theme switch and its first-paint script belong to the site; the docs give the few lines to copy.

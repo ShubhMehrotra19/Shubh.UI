@@ -78,6 +78,13 @@ function Specimens({ mode }: { mode: "light" | "dark" }) {
       </Tabs>
 
       <div className="mt-10 flex flex-wrap items-center gap-3">
+        <Button>Primary</Button>
+        <Button variant="gold">Gold</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="ghost">Ghost</Button>
+        <Button variant="danger">Danger</Button>
+      </div>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
         <Button size="sm">Small</Button>
         <Button>Medium</Button>
         <Button size="lg">Large</Button>

@@ -5,45 +5,54 @@
 .light,
 :root {
   color-scheme: light;
-  --cr-canvas: oklch(0.975 0.006 200);
-  --cr-surface: oklch(1 0 0);
-  --cr-subtle: oklch(0.945 0.012 200);
-  --cr-line: oklch(0.885 0.018 200);
-  --cr-control: oklch(0.6 0.04 200);
-  --cr-ink: oklch(0.24 0.04 205);
-  --cr-muted: oklch(0.47 0.04 203);
-  --cr-primary: oklch(0.41 0.075 200);
-  --cr-primary-hover: oklch(0.34 0.065 202);
-  --cr-on-primary: oklch(0.99 0.005 200);
-  --cr-moon: oklch(0.89 0.15 97);
-  --cr-on-moon: oklch(0.27 0.045 205);
-  --cr-danger: oklch(0.5 0.17 27);
-  --cr-on-danger: oklch(0.99 0.005 27);
-  --cr-focus: oklch(0.5 0.09 200);
-  --cr-veil: oklch(0.24 0.04 205 / 0.45);
-  --cr-shadow: oklch(0.3 0.06 205 / 0.22);
+  --cr-canvas: oklch(0.972 0.013 90);
+  --cr-surface: oklch(0.994 0.005 90);
+  --cr-subtle: oklch(0.938 0.016 90);
+  --cr-line: oklch(0.88 0.02 90);
+  --cr-control: oklch(0.58 0.02 90);
+  --cr-ink: oklch(0.17 0.012 300);
+  --cr-muted: oklch(0.46 0.018 90);
+  --cr-primary: oklch(0.43 0.205 293);
+  --cr-primary-hover: oklch(0.36 0.18 293);
+  --cr-on-primary: oklch(0.994 0.005 90);
+  --cr-soft: oklch(0.905 0.05 300);
+  --cr-soft-hover: oklch(0.865 0.075 300);
+  --cr-on-soft: oklch(0.36 0.18 293);
+  --cr-gold: oklch(0.82 0.145 85);
+  --cr-gold-hover: oklch(0.76 0.145 82);
+  --cr-on-gold: oklch(0.2 0.04 85);
+  --cr-danger: oklch(0.5 0.185 27);
+  --cr-on-danger: oklch(0.994 0.005 90);
+  --cr-focus: oklch(0.5 0.22 293);
+  --cr-veil: oklch(0.17 0.012 300 / 0.5);
+  --cr-shadow: oklch(0.25 0.06 295 / 0.22);
   --cr-radius: 0.375rem;
 }
 
+/* Near black (#0a0a0a), with #a5a5a5 for quieter text. */
 .dark {
   color-scheme: dark;
-  --cr-canvas: oklch(0.2 0.028 208);
-  --cr-surface: oklch(0.245 0.033 207);
-  --cr-subtle: oklch(0.295 0.038 206);
-  --cr-line: oklch(0.36 0.04 205);
-  --cr-control: oklch(0.6 0.045 203);
-  --cr-ink: oklch(0.96 0.01 200);
-  --cr-muted: oklch(0.77 0.03 200);
-  --cr-primary: oklch(0.5 0.088 198);
-  --cr-primary-hover: oklch(0.45 0.08 199);
-  --cr-on-primary: oklch(0.99 0.005 200);
-  --cr-moon: oklch(0.89 0.15 97);
-  --cr-on-moon: oklch(0.27 0.045 205);
-  --cr-danger: oklch(0.76 0.13 25);
-  --cr-on-danger: oklch(0.22 0.05 25);
-  --cr-focus: oklch(0.89 0.15 97);
-  --cr-veil: oklch(0.1 0.02 208 / 0.65);
-  --cr-shadow: oklch(0.08 0.02 208 / 0.6);
+  --cr-canvas: oklch(0.145 0 0);
+  --cr-surface: oklch(0.2 0 0);
+  --cr-subtle: oklch(0.255 0 0);
+  --cr-line: oklch(0.33 0 0);
+  --cr-control: oklch(0.58 0 0);
+  --cr-ink: oklch(0.972 0.013 90);
+  --cr-muted: oklch(0.722 0 0);
+  --cr-primary: oklch(0.5 0.24 293);
+  --cr-primary-hover: oklch(0.56 0.22 293);
+  --cr-on-primary: oklch(0.994 0.005 90);
+  --cr-soft: oklch(0.3 0.1 293);
+  --cr-soft-hover: oklch(0.36 0.125 293);
+  --cr-on-soft: oklch(0.9 0.055 300);
+  --cr-gold: oklch(0.82 0.145 85);
+  --cr-gold-hover: oklch(0.88 0.13 88);
+  --cr-on-gold: oklch(0.2 0.04 85);
+  --cr-danger: oklch(0.74 0.15 25);
+  --cr-on-danger: oklch(0.2 0.05 25);
+  --cr-focus: oklch(0.82 0.145 85);
+  --cr-veil: oklch(0 0 0 / 0.7);
+  --cr-shadow: oklch(0 0 0 / 0.7);
 }
 
 @theme inline {
@@ -57,8 +66,12 @@
   --color-cr-primary: var(--cr-primary);
   --color-cr-primary-hover: var(--cr-primary-hover);
   --color-cr-on-primary: var(--cr-on-primary);
-  --color-cr-moon: var(--cr-moon);
-  --color-cr-on-moon: var(--cr-on-moon);
+  --color-cr-soft: var(--cr-soft);
+  --color-cr-soft-hover: var(--cr-soft-hover);
+  --color-cr-on-soft: var(--cr-on-soft);
+  --color-cr-gold: var(--cr-gold);
+  --color-cr-gold-hover: var(--cr-gold-hover);
+  --color-cr-on-gold: var(--cr-on-gold);
   --color-cr-danger: var(--cr-danger);
   --color-cr-on-danger: var(--cr-on-danger);
   --color-cr-focus: var(--cr-focus);

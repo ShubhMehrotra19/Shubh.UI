@@ -88,7 +88,7 @@ async function checkSmallPhone() {
 async function checkModeAndDialog() {
   const { context, page, name } = await open(1280, 800, "light");
   await page.goto(url, { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: "Dark", exact: true }).click();
+  await page.getByRole("switch", { name: "Dark mode" }).click();
   await page.reload({ waitUntil: "networkidle" });
   if (!(await page.evaluate(() => document.documentElement.classList.contains("dark")))) problems.push(`${name}: the chosen mode is lost on reload`);
   await showComponents(page);

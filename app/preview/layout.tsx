@@ -3,7 +3,7 @@ import { themeScript } from "@/lib/theme";
 
 export const metadata: Metadata = {
   title: "Crescent UI preview",
-  description: "Three logos, the colors and the first five components, in light and dark.",
+  description: "The logo, the colors and the first five components, in light and dark.",
   robots: { index: false },
 };
 

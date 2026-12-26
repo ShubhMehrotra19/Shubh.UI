@@ -6,9 +6,20 @@
 @source "./loading.tsx";
 @source "./not-found.tsx";
 @source "../components/brand";
+@source "../components/site";
 
 @theme inline {
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+
+  /* The light and dark switch: a small sky. */
+  --color-sky-day: oklch(0.78 0.09 285);
+  --color-sky-night: oklch(0.21 0.08 290);
+  --color-cloud: oklch(0.985 0.008 90);
+  --color-sun: oklch(0.82 0.16 80);
+  --color-sun-glow: oklch(0.89 0.14 92);
+  --color-moon: oklch(0.93 0.025 90);
+  --color-moon-shade: oklch(0.28 0.07 290);
+  --color-moon-crater: oklch(0.79 0.03 88);
 }
 
 html,

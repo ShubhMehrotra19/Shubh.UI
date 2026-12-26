@@ -5,7 +5,8 @@ import { cn } from "@/registry/lib/cn";
 
 const variants = {
   primary: "bg-cr-primary text-cr-on-primary hover:bg-cr-primary-hover",
-  secondary: "bg-cr-subtle text-cr-ink hover:bg-cr-line",
+  gold: "bg-cr-gold text-cr-on-gold hover:bg-cr-gold-hover",
+  secondary: "bg-cr-soft text-cr-on-soft hover:bg-cr-soft-hover",
   ghost: "text-cr-ink hover:bg-cr-subtle",
   danger: "bg-cr-danger text-cr-on-danger hover:opacity-90",
 };
@@ -17,7 +18,7 @@ const sizes = {
 };
 
 export type ButtonProps = ComponentProps<"button"> & {
-  /** Use one primary button per view. */
+  /** Use one primary button per view. Gold is for the rare offer that should stand out from it. */
   variant?: keyof typeof variants;
   size?: keyof typeof sizes;
   /** Shows that work is under way and ignores presses, but keeps focus and the label. */
