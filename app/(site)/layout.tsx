@@ -33,8 +33,9 @@ const ahead = JSON.stringify({ prerender: [{ where: { href_matches: "/*" }, eage
 /**
  * Plays the home page's opening once a visit, and ends it as soon as someone does anything. It runs
  * before the first paint. A page prepared ahead of a click is someone already looking around.
+ * It listens with `capture`, since React stops some events from going further while it starts.
  */
-const opening = `(function(){try{var page=document.documentElement,seen=sessionStorage.getItem("opened");sessionStorage.setItem("opened","1");if(seen||document.prerendering||location.pathname!=="/"||location.hash)return;page.classList.add("site-opening");["pointerdown","keydown","wheel","touchstart"].forEach(function(type){addEventListener(type,function(){page.classList.remove("site-opening")},{once:true,passive:true})})}catch(e){}})()`;
+const opening = `(function(){try{var page=document.documentElement,seen=sessionStorage.getItem("opened");sessionStorage.setItem("opened","1");if(seen||document.prerendering||location.pathname!=="/"||location.hash)return;page.classList.add("site-opening");["pointerdown","keydown","wheel","touchstart"].forEach(function(type){addEventListener(type,function(){page.classList.remove("site-opening")},{once:true,passive:true,capture:true})})}catch(e){}})()`;
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
