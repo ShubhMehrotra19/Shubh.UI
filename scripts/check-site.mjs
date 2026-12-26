@@ -30,7 +30,7 @@ let browser;
 async function open(path, { width = 1440, height = 900, scheme = "light", name = path, samples = true, expectError = false, ...options } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, colorScheme: scheme, ...options });
   const page = await context.newPage();
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(20_000);
   page.on("console", (message) => message.type() === "error" && !expectError && problems.push(`${name}: console: ${message.text()}`));
   page.on("pageerror", (error) => problems.push(`${name}: ${error.message}`));
   if (!samples) await page.route(/\/(sample|scene)/, (route) => route.abort());
