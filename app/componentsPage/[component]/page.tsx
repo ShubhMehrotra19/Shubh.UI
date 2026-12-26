@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { use, useState, type JSX } from "react";
 import Footer from "@/components/LandingPageComponents/footer/Footer";
 import Navbar from "@/components/navbar/Navbar";
 import Navbar1 from "@/componentLibrary/Navbars/Navbar1/Navbar1";
@@ -100,7 +100,8 @@ const ViewCode = ({ componentCode }: { componentCode: JSX.Element }) => (
 );
 
 
-function Page({ params }: { params: { component: string } }) {
+function Page({ params }: { params: Promise<{ component: string }> }) {
+  const { component } = use(params);
   const componentArray = [
     {
       key: "Navbar",
@@ -230,25 +231,25 @@ function Page({ params }: { params: { component: string } }) {
     }
   ];
 
-  // Filter componentArray based on params.component
-  const filteredComponents = componentArray.filter(item => item.key === params.component);
+  // Filter componentArray based on component
+  const filteredComponents = componentArray.filter(item => item.key === component);
 
   return (
     <>
       <Navbar />
       <section className="max-w-7xl mx-auto mb-12">
         <h2 className="mb-4 md:text-4xl text-2xl font-bold leading-tight tracking-tight sm:text-4xl font-heading mt-12">
-          {params.component} Component
+          {component} Component
         </h2>
         <p className="mx-auto md:mx-0 max-w-5xl text-left text-slate-400 md:text-xl text-sm mb-24">
-          Welcome to the {params.component} component page! This is where you
+          Welcome to the {component} component page! This is where you
           can find all the information you need to get started with this
           component. Just,{" "}
           <span className="text-blue-600 font-bold">Copy-Paste</span> your
           chosen component code in your project!
         </p>
         {filteredComponents.map(({ components }) => (
-          <div key={params.component}>
+          <div key={component}>
             {components.map(({ key: componentKey, componentProp, ComponentCode }) => (
               <ComponentLayout
                 key={componentKey}

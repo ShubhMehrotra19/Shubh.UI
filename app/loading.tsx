@@ -1,23 +1,10 @@
-"use client";
-import React from "react";
-import { ThreeCircles } from "react-loader-spinner";
-interface Props {}
-
-function Loading(props: Props) {
-  const {} = props;
+export default function Loading() {
   return (
-    <div className="h-screen flex justify-center items-center z-50">
-      <ThreeCircles
-        visible={true}
-        height={65}
-        width={65}
-        color="#212121"
-        ariaLabel="three-circles-loading"
-        wrapperStyle={{}}
-        wrapperClass=""
-      />
+    <div role="status" className="mx-auto max-w-7xl animate-pulse px-5 py-24">
+      <span className="sr-only">Loading</span>
+      <div className="h-12 w-2/3 rounded-md bg-slate-200" />
+      <div className="mt-6 h-5 w-1/2 rounded-md bg-slate-200" />
+      <div className="mt-16 h-80 rounded-md bg-slate-100" />
     </div>
   );
 }
-
-export default Loading;
