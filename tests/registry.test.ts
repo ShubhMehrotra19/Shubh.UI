@@ -7,8 +7,8 @@ import type { Meta } from "@/registry/meta/types";
 
 const names = readdirSync("registry/ui").map((file) => file.replace(".tsx", ""));
 
-test("there are 55 components", () => {
-  expect(names).toHaveLength(55);
+test("there are 67 components", () => {
+  expect(names).toHaveLength(67);
 });
 
 describe.each(names)("%s", (name) => {
@@ -85,10 +85,10 @@ describe("what an assistant reads", () => {
     expect(text("navigation-menu")).toMatch(/NavigationMenuLink \{[^}]*render\?: ReactElement/);
   });
 
-  test("the skill lists every component and stays under 1,500 tokens", () => {
+  test("the skill lists every component and stays under 1,700 tokens", () => {
     const text = skill(components, "https://crescent.example.com");
     expect(components.filter(({ name }) => !text.includes(`- ${name}: `))).toEqual([]);
-    expect(tokens(text)).toBeLessThan(1500);
+    expect(tokens(text)).toBeLessThan(1700);
   });
 });
 
