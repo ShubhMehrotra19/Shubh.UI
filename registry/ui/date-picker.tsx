@@ -238,7 +238,7 @@ function Calendar({
                       aria-disabled={outside(date) || undefined}
                       data-chosen={isChosen ? "" : undefined}
                       onClick={() => outside(date) || onChoose(date)}
-                      className="cr-focus grid size-9 cursor-pointer place-items-center rounded-cr tabular-nums focus-visible:relative hover:bg-cr-subtle aria-[current=date]:font-bold aria-[current=date]:text-cr-primary aria-[current=date]:underline aria-[current=date]:underline-offset-4 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 data-chosen:bg-cr-primary data-chosen:text-cr-on-primary pointer-coarse:size-10 forced-colors:data-chosen:bg-[Highlight] forced-colors:data-chosen:text-[HighlightText]"
+                      className="cr-focus grid size-9 cursor-pointer place-items-center rounded-cr tabular-nums focus-visible:relative hover:bg-cr-subtle aria-[current=date]:font-bold aria-[current=date]:underline aria-[current=date]:underline-offset-4 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 data-chosen:bg-cr-primary data-chosen:text-cr-on-primary pointer-coarse:size-10 forced-colors:data-chosen:bg-[Highlight] forced-colors:data-chosen:text-[HighlightText]"
                     >
                       {date.getDate()}
                     </button>
