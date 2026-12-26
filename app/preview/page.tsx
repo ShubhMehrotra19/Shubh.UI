@@ -70,7 +70,7 @@ export default function PreviewPage() {
         <h2 id="components" className="text-display">The components</h2>
         <p className="mt-6 max-w-[34rem] text-site-quiet">
           These keep their own colors, corners and spacing, and use a plain system font, just as
-          they would in a new project.
+          they would in a new project. <a href="/preview/components" className="site-focus text-site-ink underline underline-offset-4">See all 25</a>.
         </p>
         <LazySpecimens />
       </section>

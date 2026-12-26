@@ -17,7 +17,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={schibsted.variable} suppressHydrationWarning>
-      <body className="font-sans">{children}</body>
+      {/* Menus and dialogs are drawn straight into the body, and are samples, not part of the site. */}
+      <body className="font-sans has-data-site:font-sample">{children}</body>
     </html>
   );
 }

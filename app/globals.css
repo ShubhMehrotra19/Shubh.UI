@@ -2,6 +2,7 @@
 @import "../registry/theme/crescent.css";
 
 @source "../registry";
+@source "./layout.tsx";
 @source "./preview";
 @source "./loading.tsx";
 @source "./not-found.tsx";
