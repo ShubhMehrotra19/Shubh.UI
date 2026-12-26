@@ -1,0 +1,143 @@
+@import "tailwindcss" source(none);
+@import "../../registry/theme/crescent.css";
+
+@source ".";
+@source "../../components";
+/* The one component that is part of the site itself. */
+@source "../../registry/ui/theme-toggle.tsx";
+
+/*
+ * The website's own design: black, gray and ivory, square corners and one
+ * typeface. See DESIGN.md. Components bring their own look from crescent.css,
+ * and the two never share a value.
+ */
+:root {
+  --site-page: oklch(0.963 0.016 90);
+  --site-raised: oklch(0.985 0.009 90);
+  --site-line: oklch(0.87 0.02 90);
+  --site-ink: oklch(0.145 0 0);
+  --site-quiet: oklch(0.45 0.012 90);
+}
+
+/* #0a0a0a, with #a5a5a5 for quieter text. */
+.dark {
+  --site-page: oklch(0.145 0 0);
+  --site-raised: oklch(0.19 0 0);
+  --site-line: oklch(0.3 0 0);
+  --site-ink: oklch(0.963 0.016 90);
+  --site-quiet: oklch(0.722 0 0);
+}
+
+@theme inline {
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+
+  --color-site-page: var(--site-page);
+  --color-site-raised: var(--site-raised);
+  --color-site-line: var(--site-line);
+  --color-site-ink: var(--site-ink);
+  --color-site-quiet: var(--site-quiet);
+
+  --text-display: clamp(2.75rem, 7vw, 5.5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.05em;
+  --text-display--font-weight: 500;
+  --text-title: clamp(1.75rem, 3vw, 2.5rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.03em;
+  --text-title--font-weight: 500;
+  --text-heading: 1.1875rem;
+  --text-heading--line-height: 1.35;
+  --text-heading--letter-spacing: -0.012em;
+  --text-heading--font-weight: 600;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: 0em;
+  --text-body--font-weight: 400;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-small--letter-spacing: 0.005em;
+  --text-small--font-weight: 500;
+}
+
+@utility site-focus {
+  &:focus-visible {
+    outline: 2px solid var(--site-ink);
+    outline-offset: 3px;
+  }
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+/* The moon in an empty sample. It comes up only if the wait is long enough to notice. */
+@utility site-waiting {
+  color: var(--site-quiet);
+  animation: site-waiting 0.9s ease-in-out 0.4s infinite alternate backwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 0.4;
+  }
+}
+
+@keyframes site-waiting {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+/* Code stays black and gray, like everything else on the site. */
+@utility site-code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  font-variant-numeric: slashed-zero;
+  tab-size: 2;
+
+  & .k {
+    font-weight: 700;
+  }
+  & .c {
+    color: var(--site-quiet);
+  }
+  & .s {
+    text-decoration: underline;
+    text-decoration-color: var(--site-line);
+    text-underline-offset: 0.25em;
+  }
+}
+
+/* The two ways to act on the site: a filled block, and underlined words. */
+@utility site-button {
+  display: inline-flex;
+  align-items: center;
+  height: 2.75rem;
+  padding-inline: 1.25rem;
+  background: var(--site-ink);
+  color: var(--site-page);
+  white-space: nowrap;
+  cursor: pointer;
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+}
+
+@utility site-link {
+  text-decoration: underline;
+  text-decoration-color: var(--site-quiet);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+  &:hover {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+}

@@ -1,0 +1,24 @@
+/* Only what a sample needs: Tailwind, Crescent's theme and its components. As in a user's project. */
+@import "tailwindcss" source(none);
+@import "../../registry/theme/crescent.css";
+
+@source "../../registry";
+@source ".";
+
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Settles in, since inside the site it arrives a moment after the page. */
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    animation: sample-arrives 0.2s cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+@keyframes sample-arrives {
+  from {
+    opacity: 0;
+  }
+}
